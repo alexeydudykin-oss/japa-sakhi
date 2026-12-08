@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E7C7B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japa Sakhi"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}</style>
+<title>Japa Sakhi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-shaped app column centred on desktop, full-bleed on phones; five-tab bottom bar; bead ring as the hero. */
+:root{
+  --bg:#EAF1EE; --surface:#FFFFFF; --surface2:#DCE8E4; --fg:#0D2A2E; --muted:#4F6B6D; --line:#C3D5D0;
+  --accent:#0E7C7B; --accent-fg:#FFFFFF; --gold:#B87A12; --plum:#5A3B7A; --bead:#B9CCC7; --bead-on:#0E7C7B; --good:#2E8B57;
+  --font-d:'Cormorant Garamond','Georgia',serif; --font-b:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 10px 30px rgba(13,42,46,.12);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#071619; --surface:#0E2428; --surface2:#16343A; --fg:#E8F1EE; --muted:#93B0AE; --line:#1F4047;
+  --accent:#3FC1B5; --accent-fg:#052327; --gold:#E3B04B; --plum:#B79AD8; --bead:#24474D; --bead-on:#E3B04B; --good:#6FD39B;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#071619; --surface:#0E2428; --surface2:#16343A; --fg:#E8F1EE; --muted:#93B0AE; --line:#1F4047;
+  --accent:#3FC1B5; --accent-fg:#052327; --gold:#E3B04B; --plum:#B79AD8; --bead:#24474D; --bead-on:#E3B04B; --good:#6FD39B;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:15px;line-height:1.5;margin:0;
+  display:flex;justify-content:center;align-items:stretch;padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-d);font-weight:600;margin:0;text-wrap:balance}
+.app{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+@media (min-width:600px){body{align-items:center;background:var(--surface2)}.app{height:min(880px,100%);border-radius:28px;box-shadow:var(--shadow);border:1px solid var(--line)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px max(16px,env(safe-area-inset-left,0px)) 4px max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--font-d);font-size:24px;font-weight:700;letter-spacing:.2px}
+.brand svg{width:26px;height:26px}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line)}
+.iconbtn svg{width:20px;height:20px;stroke:var(--fg);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.screen{flex:1;overflow-y:auto;padding:8px 16px 24px;min-height:0;overscroll-behavior:contain}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:11px;color:var(--muted);font-weight:600}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--surface2);color:var(--fg)}
+.pill.good{color:var(--good)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:4px}
+.seg button{padding:9px 6px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:700;background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.block{width:100%}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+/* japa */
+.ring{position:relative;width:min(100%,330px);aspect-ratio:1;margin:6px auto 0}
+.ring svg.beads{position:absolute;inset:0;width:100%;height:100%}
+.ring .bead{fill:var(--bead);transition:fill .2s}
+.ring .bead.on{fill:var(--bead-on)}
+.ring .sumeru{fill:var(--gold)}
+.center{position:absolute;inset:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.big{font-family:var(--font-d);font-size:76px;line-height:.95;font-weight:700;font-variant-numeric:tabular-nums}
+.big small{font-size:22px;color:var(--muted);font-weight:600}
+.rounds{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .3s}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;position:relative;flex:none}
+.mic svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mic.live::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--accent);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.mic.live::after{animation:none}}
+.tapzone{width:100%;min-height:96px;border-radius:22px;background:var(--surface2);border:1px dashed var(--line);display:grid;place-items:center;font-weight:700;color:var(--muted);user-select:none;-webkit-tap-highlight-color:transparent}
+.tapzone:active{background:var(--accent);color:var(--accent-fg)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tools button{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:700;font-size:13px}
+.note{border-left:3px solid var(--gold);padding:10px 12px;background:var(--surface);border-radius:0 12px 12px 0;font-size:13px;color:var(--muted)}
+.note b{color:var(--fg)}
+.levels{display:flex;gap:6px;flex-wrap:wrap}
+/* inspiration */
+.verse{font-family:var(--font-d);font-size:20px;line-height:1.3;font-style:italic;margin:6px 0}
+.ref a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.placeholder{border:1px dashed var(--gold)}
+/* affirmation */
+.aff{background:linear-gradient(160deg,var(--surface2),var(--surface));padding:24px 20px;border-radius:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.aff p{font-family:var(--font-d);font-size:27px;line-height:1.2;font-weight:600;margin:0;text-wrap:balance;position:relative}
+.aff .feather{position:absolute;right:-26px;top:-18px;width:130px;opacity:.22;transform:rotate(18deg)}
+/* stats */
+.week{display:flex;align-items:flex-end;gap:8px;height:130px}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.week i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--surface2)}
+.week i.hit{background:var(--accent)}
+.week i.today{background:var(--gold)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis .card b{display:block;font-family:var(--font-d);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+/* settings */
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set small{display:block;color:var(--muted);font-size:12.5px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--surface2);position:relative;flex:none;border:1px solid var(--line)}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(18px);background:var(--accent-fg)}
+input[type=number]{width:84px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+/* sheet */
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet>div{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+/* driving */
+.drive{position:absolute;inset:0;z-index:30;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.drive .big{font-size:150px;color:#E3B04B}
+.drive .r{font-size:34px;font-family:var(--font-d);font-weight:600}
+.drive .btn{background:#222;color:#fff}
+.toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;font-size:13.5px;z-index:40;max-width:90%;text-align:center}
+.bar{position:relative}.bar>i{position:absolute;left:0;top:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px}
+.chart.dense{gap:3px}
+.chart .c{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chart .stk{display:flex;flex-direction:column;width:100%;border-radius:6px 6px 2px 2px;overflow:hidden;min-height:3px}
+.chart .stk b{display:block}
+.chart .stk .bd{background:var(--gold)}.chart .stk .ap{background:var(--accent)}
+.chart .c.now .stk{outline:2px solid var(--fg);outline-offset:1px}
+.ob{position:absolute;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+.ob h1{font-size:34px;line-height:1.05;margin:10px 0 12px}
+.ob p{margin:0 0 12px;font-size:16px}
+.ob .dots{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.ob .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.ob .dots i.on{background:var(--accent);width:22px;border-radius:99px}
+.qr{width:210px;height:210px;max-width:100%;margin:14px auto;border:2px dashed var(--gold);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:14px;font-size:13px}
+.qr img{width:100%;height:100%;object-fit:contain}
+.demo{border:1px dashed var(--plum);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.demo b{color:var(--plum)}
+</style>
+
+</head><body>
+<div class="app" id="app"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- i18n ---------- */
+const T={
+ru:{tabs:["Джапа","Вдохновение","Аффирмации","Статистика","Настройки"],
+ voice:"По голосу",tap:"Вручную",listening:"Слушаю…",paused:"Пауза",start:"Начать слушать",stop:"Остановить",
+ rep:"повторение",today:"Сегодня",roundsWord:"кругов",goal:"Цель дня",of:"из",
+ demoTitle:"Демо-режим",demoTxt:"В прототипе распознавание речи имитируется. В настоящем приложении оно работает на устройстве, без интернета.",
+ sim:"Имитировать мантру",auto:"Авто-демо",autoStop:"Стоп демо",
+ offline:"Всё на устройстве · без интернета",
+ extra:"Запас на круг",extraD:"Добавочные повторения к каждому кругу, чтобы быть уверенным, что прочитано не меньше 108",
+ plus:"+1",minus:"−1",setCount:"Задать число",addRounds:"Добавить круги",drive:"Вождение",voiceSamples:"Мои образцы голоса",
+ values:"Для чего это приложение",
+ valuesTxt:"Лучшая джапа — на чётках, внимательно, без других дел. Мы искренне рекомендуем именно так. Но когда руки заняты, вы за рулём, кормите малыша, ведёте дом, меняете подгузник или болеете, а также когда это дополнительные круги, приложение послушает и посчитает. Оно существует, чтобы поднимать ваш уровень, а не опускать его.",
+ headset:"Для точности лучше наушники или bluetooth-гарнитура. Это не обязательно.",
+ vsTitle:"Образцы вашего голоса",vsTxt:"Запишите 1–3 стиля чтения. Образцы хранятся только на этом устройстве.",
+ styles:{loud:"Вслух, обычным голосом",whisper:"Шёпотом, вполголоса",fast:"Быстро, как на 16 кругах",chant:"Медленно, нараспев"},
+ rec:"Записать",recording:"Запись…",saved:"Готово",again:"Переписать",close:"Закрыть",
+ sampleHint:"Примерно 10 повторений",
+ mantra:"Харе Кришна Харе Кришна Кришна Кришна Харе Харе / Харе Рама Харе Рама Рама Рама Харе Харе",
+ inspire:"Вдохновение",inspireSub:"Шлоки и слова о джапе. Каждая запись со ссылкой на источник.",
+ all:"Все",cats:{gita:"Бхагавад-гита",sb:"Бхагавatam",cc:"Чайтанья-чаритамрита",pr:"Прабхупада"},
+ open:"Открыть на Ведабазе",para:"Пересказ",
+ affTitle:"Аффирмации джапы",next:"Следующая",fav:"В избранное",favd:"В избранном",favs:"Избранное",
+ affCats:{all:"Все",focus:"Внимание",steady:"Постоянство",busy:"Занятые руки",hard:"Трудные дни"},
+ stats:"Статистика",streak:"Дней подряд",week:"Эта неделя",total:"Кругов за неделю",best:"Лучший день",days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
+ exampleData:"Примерные данные для показа",
+ set:"Настройки",lang:"Язык",theme:"Тема",themes:["Авто","Светлая","Тёмная"],
+ goalTitle:"Моя норма",goalD:"Круги в день",
+ sounds:"Сигналы",tick:"Микро-звук на каждое повторение",tickD:"Тихий щелчок, чтобы проверять счёт",
+ roundS:"Звук на каждый круг",roundD:"Мягкая флейта на 108",goalS:"Звук цели дня",goalD2:"Крик павлина, когда норма выполнена",
+ vib:"Вибрация",vibD:"Вместо звука, когда рядом спит малыш",
+ reminders:"Напоминание",remD:"Каждый день в",
+ support:"Поддержка",donate:"Сделать пожертвование",donateD:"Откроется ваша страница пожертвований",
+ updates:"Проверить обновления",updD:"Версия 0.1 · проверяет только файл версии",checking:"Проверяю…",upToDate:"У вас последняя версия",
+ privacy:"Конфиденциальность",privTxt:"Голос не покидает телефон. Анализ полностью на устройстве. Сеть нужна только для проверки обновлений и открытия ссылок.",
+ roundDone:"Круг завершён",goalDone:"Норма дня выполнена. Харибол!",driveExit:"Выйти",
+ volNote:"Кнопки громкости заработают в приложении для телефона.",
+ beadsAdd:"Читал на чётках",beadsHint:"Внимательная джапа на чётках лучше всего. Впишите сюда круги, прочитанные на чётках: они попадут в статистику и в норму дня.",beadsRounds:"кругов на чётках",addBeads:"Добавить",
+ beads:"На чётках",app:"В приложении",range:{week:"Неделя",month:"Месяц",year:"Год"},months:["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],
+ share:"Доля чёток",legend:"Золотым выделены круги на чётках",
+ mantraFull:"Харе Кришна Харе Кришна Кришна Кришна Харе Харе Харе Рама Харе Рама Рама Рама Харе Харе",
+ recIntro:"Повтори мантру в своём обычном темпе",recOne:"Эти 16 слов — одно повторение. После каждого повторения нажимай кнопку.",recBtn:"Повторение закончено",recStart:"Начать запись",recUndo:"Отменить последнее",recCancel:"Отмена",recNeed:"Нужно примерно 10 повторений",
+ recDemo:"В прототипе микрофон не включается. В настоящем приложении запись идёт на устройстве, а ваши нажатия показывают, где заканчивается каждое повторение.",
+ guide:"Как пользоваться приложением",noProf:"Образцы голоса ещё не записаны. Без них счёт менее точный.",
+ listenTip:"Телефон поближе, наушники с микрофоном помогают. Если счёт сбился, поправьте кнопками −1 и +1. В версии для браузера не блокируйте экран: при блокировке запись останавливается.",
+ micDenied:"Нет доступа к микрофону. Разрешите его в настройках браузера.",micUnsupp:"Этот браузер не поддерживает микрофон.",micNone:"Микрофон не найден.",micOther:"Не удалось включить микрофон.",micLost:"Микрофон отключился. Включите счёт заново.",
+ recFailQuiet:"Звук почти не слышен. Подойдите ближе к микрофону и повторите.",recFailUneven:"Повторения сильно отличаются по длине. Читайте ровно, в своём обычном темпе, и повторите.",recWarn:"темп неровный",
+ recTip:"Читайте как обычно, не быстрее и не медленнее. Тишина вокруг и телефон на расстоянии вытянутой руки помогут.",
+ donateInfo:"Спасибо за поддержку! Пожертвования помогают развивать приложение.",qrSoon:"Здесь будет QR-код",linkSoon:"Ссылка для пожертвований скоро появится.",
+ tgTitle:"Связь",tgTxt:"Вопросы и предложения направляйте мне, постараюсь ответить.",
+ newVer:"Доступна версия",updNow:"Обновить",noNet:"Нет сети. Проверьте позже.",
+obNext:"Далее",obBack:"Назад",obSkip:"Пропустить",obRec:"Записать образцы голоса",obLater:"Позже",
+ ob:[
+ {h:"Харе Кришна",p:["Когда у моей жены Олеси родилась малышка, обязанностей стало очень много, а здоровье было далеко от идеала. Сидеть с чётками почти не было возможности.","Так появилась идея этого приложения: облегчить джапу тем, у кого маленькие дети, кто болеет, кто читает дополнительные круги на ходу или за рулём."]},
+ {h:"Стандарты вверх, а не вниз",p:["Это приложение создано, чтобы повышать ваши стандарты, а не понижать их.","Помните: именно внимательное воспевание святого имени помогает быстро прогрессировать. Лучше всего читать на чётках, не отвлекаясь на другие дела. Если такой возможности нет или круги дополнительные, приложение послушает и посчитает."]},
+ {h:"Шаг 1. Запишите образцы голоса",p:["Повторяйте мантру так, как вы обычно читаете джапу. Приложение скажет: повтори мантру из 16 слов, это одно повторение.","Читайте в своём обычном темпе и нажимайте кнопку после каждого повторения. Так приложение поймёт, где оно заканчивается. На каждый образец нужно примерно 10 повторений. Можно записать от 1 до 3 стилей: вслух, шёпотом, быстро, нараспев."],mantra:1},
+ {h:"Шаг 2. Читайте голосом или счётчиком",p:["Включите «По голосу» и читайте. Приложение считает повторения само, работает с заблокированным экраном и полностью без интернета.","Можно считать и нажатием на экран. Голос и счётчик суммируются, их можно сочетать. Для точности лучше наушники или гарнитура, но это не обязательно."]},
+ {h:"Шаг 3. Записывайте круги на чётках",p:["Круги, прочитанные на чётках, вписываются вручную и попадают в статистику за неделю, месяц и год.","В статистике они выделены золотым цветом, а круги через приложение другим. Так видно, как много вы читаете именно на чётках."]},
+ {h:"С уважением",p:["Пусть это приложение послужит вам, и вы сможете спрогрессировать и развить привязанность к святому имени.","Со всем уважением, Алексей Дудыкин.","Это подношение моему дорогому учителю Бхакти Бхагаватамрита Кешава Махараджу."],last:1}
+ ]},
+en:{tabs:["Japa","Inspire","Affirm","Stats","Settings"],
+ voice:"By voice",tap:"Manual",listening:"Listening…",paused:"Paused",start:"Start listening",stop:"Stop",
+ rep:"repetition",today:"Today",roundsWord:"rounds",goal:"Daily goal",of:"of",
+ demoTitle:"Demo mode",demoTxt:"Speech recognition is simulated in this prototype. In the real app it runs on the device with no internet.",
+ sim:"Simulate a mantra",auto:"Auto demo",autoStop:"Stop demo",
+ offline:"All on device · no internet",
+ extra:"Buffer per round",extraD:"Extra repetitions added to every round, so you can be sure at least 108 were said",
+ plus:"+1",minus:"−1",setCount:"Set number",addRounds:"Add rounds",drive:"Driving",voiceSamples:"My voice samples",
+ values:"What this app is for",
+ valuesTxt:"The best japa is on beads, attentively, with no other activity. We sincerely recommend that. But when your hands are busy, you are driving, feeding a baby, running the home, changing a diaper, or unwell, and also for additional rounds, the app listens and counts. It exists to raise your standards, not lower them.",
+ headset:"Earphones or a bluetooth headset help accuracy. They are optional.",
+ vsTitle:"Your voice samples",vsTxt:"Record 1–3 reading styles. Samples stay on this device only.",
+ styles:{loud:"Aloud, normal voice",whisper:"Whispered, low voice",fast:"Fast, as on 16 rounds",chant:"Slow, sung"},
+ rec:"Record",recording:"Recording…",saved:"Saved",again:"Re-record",close:"Close",
+ sampleHint:"About 10 repetitions",
+ mantra:"Hare Krishna Hare Krishna Krishna Krishna Hare Hare / Hare Rama Hare Rama Rama Rama Hare Hare",
+ inspire:"Inspiration",inspireSub:"Verses and words about japa. Every entry links to its source.",
+ all:"All",cats:{gita:"Bhagavad-gita",sb:"Srimad-Bhagavatam",cc:"Caitanya-caritamrta",pr:"Prabhupada"},
+ open:"Open on Vedabase",para:"Paraphrase",
+ affTitle:"Japa affirmations",next:"Next",fav:"Favorite",favd:"Favorited",favs:"Favorites",
+ affCats:{all:"All",focus:"Attention",steady:"Steadiness",busy:"Busy hands",hard:"Hard days"},
+ stats:"Statistics",streak:"Day streak",week:"This week",total:"Rounds this week",best:"Best day",days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+ exampleData:"Example data for preview",
+ set:"Settings",lang:"Language",theme:"Theme",themes:["Auto","Light","Dark"],
+ goalTitle:"My standard",goalD:"Rounds per day",
+ sounds:"Signals",tick:"Micro sound on each repetition",tickD:"A quiet click to check the count",
+ roundS:"Sound on each round",roundD:"Soft flute at 108",goalS:"Daily goal sound",goalD2:"Peacock call when your standard is done",
+ vib:"Vibration",vibD:"Instead of sound when a baby sleeps nearby",
+ reminders:"Reminder",remD:"Every day at",
+ support:"Support",donate:"Make a donation",donateD:"Opens your donation page",
+ updates:"Check for updates",updD:"Version 0.1 · reads a version file only",checking:"Checking…",upToDate:"You have the latest version",
+ privacy:"Privacy",privTxt:"Your voice never leaves the phone. Analysis runs fully on the device. The network is used only to check for updates and open links.",
+ roundDone:"Round complete",goalDone:"Daily standard done. Haribol!",driveExit:"Exit",
+ volNote:"Volume buttons will work in the phone app.",
+ beadsAdd:"Chanted on beads",beadsHint:"Attentive japa on beads is best. Enter the rounds you chanted on beads here: they count toward your daily standard and the statistics.",beadsRounds:"rounds on beads",addBeads:"Add",
+ beads:"On beads",app:"In the app",range:{week:"Week",month:"Month",year:"Year"},months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+ share:"Beads share",legend:"Gold marks rounds chanted on beads",
+ mantraFull:"Hare Krishna Hare Krishna Krishna Krishna Hare Hare Hare Rama Hare Rama Rama Rama Hare Hare",
+ recIntro:"Chant the mantra at your usual pace",recOne:"These 16 words are one repetition. Tap the button after every repetition.",recBtn:"Repetition finished",recStart:"Start recording",recUndo:"Undo last",recCancel:"Cancel",recNeed:"About 10 repetitions needed",
+ recDemo:"The microphone is not used in this prototype. In the real app the recording happens on the device and your taps mark where each repetition ends.",
+ guide:"How to use the app",noProf:"No voice samples recorded yet. Counting is less accurate without them.",
+ listenTip:"Keep the phone close; earphones with a mic help. If the count drifts, fix it with −1 and +1. In the browser version do not lock the screen: recording stops when it locks.",
+ micDenied:"No microphone access. Allow it in the browser settings.",micUnsupp:"This browser does not support the microphone.",micNone:"No microphone found.",micOther:"Could not start the microphone.",micLost:"The microphone disconnected. Start counting again.",
+ recFailQuiet:"The sound is barely audible. Move closer to the microphone and try again.",recFailUneven:"The repetitions differ a lot in length. Chant evenly at your usual pace and try again.",recWarn:"uneven pace",
+ recTip:"Chant as usual, neither faster nor slower. A quiet room and the phone at arm's length help.",
+ donateInfo:"Thank you for your support! Donations help the app grow.",qrSoon:"QR code goes here",linkSoon:"The donation link will appear soon.",
+ tgTitle:"Contact",tgTxt:"Send questions and suggestions to me, I will try to answer.",
+ newVer:"Version available",updNow:"Update",noNet:"No network. Check later.",
+obNext:"Next",obBack:"Back",obSkip:"Skip",obRec:"Record my voice samples",obLater:"Later",
+ ob:[
+ {h:"Hare Krishna",p:["When my wife Olesya gave birth to our little girl, there were many duties, and my health was far from ideal. There was hardly any chance to sit with beads.","That is how this app began: to ease japa for people with small children, for the unwell, and for those who chant extra rounds on the go or at the wheel."]},
+ {h:"Standards up, not down",p:["This app was made to raise your standards, not lower them.","Remember: it is attentive chanting of the holy name that brings quick progress. It is best to chant on beads without other activities. If that is not possible, or the rounds are extra, the app will listen and count."]},
+ {h:"Step 1. Record your voice samples",p:["Chant the mantra the way you usually chant japa. The app will say: repeat the 16-word mantra, this is one repetition.","Chant at your usual pace and tap the button after each repetition. That is how the app learns where one ends. Each sample needs about 10 repetitions. You can record 1 to 3 styles: aloud, whispered, fast, sung."],mantra:1},
+ {h:"Step 2. Chant by voice or with the counter",p:["Switch on By voice and chant. The app counts repetitions itself, works with the screen locked and fully offline.","You can also count with taps. Voice and counter add up, so you can combine them. Earphones or a headset help accuracy, but they are optional."]},
+ {h:"Step 3. Log rounds on beads",p:["Rounds you chant on beads are entered by hand and appear in statistics for the week, month and year.","In statistics they are gold, and rounds through the app have another colour, so you can see how much you chant on beads."]},
+ {h:"With respect",p:["May this app serve you, and may you progress and develop attachment to the holy name.","With all respect, Aleksey Dudykin.","This is an offering to my dear teacher Bhakti Bhagavatamrita Keshava Maharaja."],last:1}
+ ]}
+};
+T.ru.cats.sb="Шримад-Бхагаватам";
+
+/* ---------- inspiration data (verse refs are real; Prabhupada entries are placeholders to fill from Vedabase) ---------- */
+const V=[
+{c:"gita",ref:"BG 10.25",url:"https://vedabase.io/en/library/bg/10/25/",sa:"yajñānāṁ japa-yajño 'smi",
+ ru:"Из всех жертвоприношений Кришна называет Себя жертвой в форме джапы.",en:"Of all sacrifices, Krishna says He is the sacrifice of japa."},
+{c:"sb",ref:"SB 12.3.51",url:"https://vedabase.io/en/library/sb/12/3/51/",sa:"kaler doṣa-nidhe rājann asti hy eko mahān guṇaḥ\nkīrtanād eva kṛṣṇasya mukta-saṅgaḥ paraṁ vrajet",
+ ru:"У века Кали много недостатков, но есть одно великое достоинство: воспевая Кришну, можно освободиться от привязанностей.",en:"The age of Kali has many faults, yet one great quality: by chanting Krishna's names one becomes free from attachment."},
+{c:"sb",ref:"SB 1.1.14",url:"https://vedabase.io/en/library/sb/1/1/14/",sa:"āpannaḥ saṁsṛtiṁ ghorāṁ yan-nāma vivaśo gṛṇan\ntataḥ sadyo vimucyeta yad bibheti svayaṁ bhayam",
+ ru:"Даже бессознательно произнесённое имя освобождает от страшного круговорота рождений и смертей.",en:"Even chanting the name helplessly frees one from the terrible cycle of birth and death."},
+{c:"cc",ref:"CC Adi 17.21",url:"https://vedabase.io/en/library/cc/adi/17/21/",sa:"harer nāma harer nāma harer nāmaiva kevalam\nkalau nāsty eva nāsty eva nāsty eva gatir anyathā",
+ ru:"В Кали-югу нет иного пути, кроме святого имени Господа. Это повторено трижды.",en:"In Kali-yuga there is no other way than the holy name of the Lord. It is stated three times."},
+{c:"cc",ref:"CC Antya 20.21",url:"https://vedabase.io/en/library/cc/antya/20/21/",sa:"tṛṇād api su-nīcena taror iva sahiṣṇunā\namāninā māna-dena kīrtanīyaḥ sadā hariḥ",
+ ru:"Скромнее травинки, терпеливее дерева, без гордости и с уважением к другим можно всегда воспевать имя Хари.",en:"Humbler than a blade of grass, more tolerant than a tree, free of pride and respectful to others, one can chant the name of Hari always."},
+{c:"pr",ph:true,ref:"Vedabase · Letters",url:"https://vedabase.io/en/library/letters/",
+ ru:"Место для выдержки из письма Шрилы Прабхупады: точная цитата, адресат и дата будут вставлены после сверки по Ведабазе.",en:"Slot for an excerpt from a letter of Srila Prabhupada: exact quote, recipient and date to be inserted after checking against Vedabase."},
+{c:"pr",ph:true,ref:"Vedabase · Purports",url:"https://vedabase.io/en/library/",
+ ru:"Место для комментария Шрилы Прабхупады о джапе (стих, сила, внимание, 16 кругов): цитата со ссылкой на стих будет вставлена после сверки.",en:"Slot for a purport of Srila Prabhupada on japa (verse, attention, 16 rounds): quote with verse link to be inserted after checking."}
+];
+/* ---------- affirmations (original wording) ---------- */
+const A=[
+{k:"focus",ru:"Я читаю имя. Имя слышит меня.",en:"I chant the name. The name hears me."},
+{k:"focus",ru:"Каждое повторение — это встреча, а не цифра.",en:"Every repetition is a meeting, not a number."},
+{k:"focus",ru:"Я возвращаю ум к слогам, спокойно и снова.",en:"I bring the mind back to the syllables, calmly, again."},
+{k:"steady",ru:"Сегодня я делаю свою норму, потому что обещал.",en:"Today I complete my standard because I gave my word."},
+{k:"steady",ru:"Маленький шаг каждый день сильнее вспышки раз в месяц.",en:"A small step every day outweighs a burst once a month."},
+{k:"steady",ru:"Мой стандарт — это мой выбор, а не груз.",en:"My standard is my choice, not a burden."},
+{k:"busy",ru:"Руки заняты заботой, язык занят именем.",en:"My hands serve, my tongue chants."},
+{k:"busy",ru:"Эти круги дополняют чётки, а не заменяют их.",en:"These rounds add to my beads, they do not replace them."},
+{k:"busy",ru:"Дорога, кухня, колыбель: везде можно вспомнить.",en:"Road, kitchen, cradle: everywhere I can remember."},
+{k:"hard",ru:"Даже слабое имя остаётся именем.",en:"Even a weak chant is still the name."},
+{k:"hard",ru:"Я болен, но не отложил главное. Я делаю, сколько могу.",en:"I am unwell, yet I did not put the essential aside. I do what I can."},
+{k:"hard",ru:"Завтра чётки снова будут в моих руках.",en:"Tomorrow the beads will be in my hands again."}
+];
+
+/* ---------- state ---------- */
+const CONFIG={VERSION:"0.2.0",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
+const S={lang:"ru",tab:0,mode:"voice",listening:false,rep:0,rounds:0,beads:0,goal:16,extra:2,
+ snd:{tick:true,round:true,goal:true,vib:false},driving:false,sheet:null,profiles:{},hist:{},
+ fav:new Set(),affCat:"all",affIdx:0,inspCat:"all",theme:0,toast:"",upd:"",
+ onboard:true,step:0,range:"week",rec:null,micErr:"",newVer:""};
+const LS="jp-state-v1";
+function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+let curDay=dkey();
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep"].forEach(k=>{if(j[k]!==undefined)S[k]=j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
+ const h=S.hist[curDay]||{a:0,b:0};S.rounds=h.a;S.beads=h.b}
+function save(){S.hist[curDay]={a:S.rounds,b:S.beads};try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard}))}catch(e){}}
+function rollover(){const k=dkey();if(k!==curDay){save();curDay=k;const h=S.hist[k]||{a:0,b:0};S.rounds=h.a;S.beads=h.b;S.rep=0}}
+load();
+const t=()=>T[S.lang];
+const target=()=>108+S.extra;const REC_N=10;
+/* ---------- on-device syllable counter (no network, audio is never stored) ---------- */
+function Core(cfg){this.cfg=cfg;this.sm=[];this.floor=null;this.init=[];this.valley=0;this.lastPeak=-1e9;this.lastPeakT=0;this.acc=0;this.p1=true;this.p2=true;this.muteUntil=0;this.onPeak=null;this.onRep=null;this.peaks=[];this.lvl=0}
+Core.prototype.frame=function(db,t){
+ const sm=this.sm;
+ if(this.floor===null){this.init.push(db);if(this.init.length<10)return;this.floor=Math.min.apply(null,this.init);this.valley=this.floor}
+ const n=sm.length;const a=n>=2?(db+sm[n-1].raw+sm[n-2].raw)/3:db;
+ sm.push({raw:db,s:a,t:t});if(sm.length>7)sm.shift();
+ if(a<this.floor)this.floor=a;else if(a<this.floor+6)this.floor+=0.01;
+ this.valley=Math.min(this.valley,a);
+ this.lvl=Math.max(0,Math.min(1,(a-this.floor)/35));
+ const thr=Math.max(this.floor+7,-66);
+ if(sm.length===7){const c=sm[3];let ok=c.s>=thr&&t>=this.muteUntil;
+  if(ok)for(let i=0;i<7;i++){if(i<3&&sm[i].s>=c.s){ok=false;break}if(i>3&&sm[i].s>c.s){ok=false;break}}
+  if(ok&&c.t-this.lastPeak>=90&&c.s-this.valley>=3){
+   this.lastPeak=c.t;this.lastPeakT=t;this.valley=a;this.acc++;this.p1=false;this.p2=false;
+   this.peaks.push(c.t);if(this.peaks.length>200)this.peaks.shift();
+   if(this.onPeak)this.onPeak(c.t);
+   const P=this.cfg.P;if(this.acc>=P){this.acc-=P;if(this.onRep)this.onRep()}}}
+ if(this.acc>0){const g=t-this.lastPeakT,P=this.cfg.P;
+  if(!this.p1&&g>this.cfg.pauseMs){this.p1=true;
+   if(this.acc>=0.7*P){this.acc=0;if(this.onRep)this.onRep()}else if(this.acc<0.35*P){this.acc=0}}
+  if(!this.p2&&g>this.cfg.pauseMs*2.2){this.p2=true;this.acc=0}}
+};
+const Mic={stream:null,timer:null,core:null,src:null,an:null};
+function profList(){return Object.keys(S.profiles).map(k=>S.profiles[k])}
+function curCfg(){const l=profList();const p=l.length?l[0]:{P:32,pauseMs:800};return{P:p.P,pauseMs:p.pauseMs}}
+let lastPick=0;
+function autoPick(core){const l=profList();if(l.length<2)return;const now=performance.now();if(now-lastPick<4000)return;lastPick=now;
+ const w=core.peaks.filter(x=>x>now-8000);if(w.length<8)return;const rate=w.length/(((w[w.length-1]-w[0])/1000)||1);
+ let best=l[0],bd=1e9;l.forEach(p=>{const d=Math.abs(Math.log(rate/p.rate));if(d<bd){bd=d;best=p}});core.cfg.P=best.P;core.cfg.pauseMs=best.pauseMs}
+async function micStart(o){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("unsupported");
+ micStop();
+ const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true,channelCount:1}});
+ const c=ac();if(!c){stream.getTracks().forEach(x=>x.stop());throw new Error("unsupported")}
+ const src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=0;src.connect(an);
+ const fa=new Float32Array(an.frequencyBinCount),bw=c.sampleRate/an.fftSize,lo=Math.max(1,Math.floor(300/bw)),hi=Math.ceil(3400/bw);
+ const core=new Core(o.cfg);core.onPeak=o.onPeak||null;core.onRep=o.onRep||null;
+ Mic.stream=stream;Mic.src=src;Mic.an=an;Mic.core=core;
+ Mic.timer=setInterval(()=>{an.getFloatFrequencyData(fa);let p=0;for(let i=lo;i<=hi;i++)p+=Math.pow(10,fa[i]/10);
+  core.frame(10*Math.log10(p+1e-12),performance.now());
+  const l=document.getElementById("lvl")||document.getElementById("lvl2");if(l)l.style.width=Math.round(core.lvl*100)+"%";
+  if(o.auto)autoPick(core)},20);
+ if(c.state==="suspended")c.resume();
+ stream.getAudioTracks().forEach(tr=>tr.addEventListener("ended",()=>{if(Mic.stream===stream&&S.listening){S.listening=false;S.micErr=t().micLost;micStop();render()}}));
+}
+function micStop(){if(Mic.timer){clearInterval(Mic.timer);Mic.timer=null}if(Mic.stream){Mic.stream.getTracks().forEach(x=>x.stop());Mic.stream=null}try{if(Mic.src)Mic.src.disconnect()}catch(e){}Mic.src=null;Mic.an=null;Mic.core=null}
+function micMsg(e){const n=e&&e.name,m=e&&e.message;if(n==="NotAllowedError"||n==="SecurityError")return t().micDenied;if(m==="unsupported")return t().micUnsupp;if(n==="NotFoundError")return t().micNone;return t().micOther}
+let wl=null;async function wakeOn(){try{if(navigator.wakeLock)wl=await navigator.wakeLock.request("screen")}catch(e){}}
+function wakeOff(){try{if(wl)wl.release()}catch(e){}wl=null}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.listening){wakeOn();if(ctx&&ctx.state==="suspended")ctx.resume();
+ if(!Mic.stream||Mic.stream.getAudioTracks().every(x=>x.readyState==="ended"))setListening(true)}});
+
+
+/* ---------- sound (synthesised placeholders; real flute and peacock samples come later) ---------- */
+let ctx=null;
+function ac(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx}catch(e){return null}}
+function tone(f,start,dur,vol,type,vib){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(f,c.currentTime+start);
+ if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=f*0.012;l.connect(lg);lg.connect(o.frequency);l.start(c.currentTime+start);l.stop(c.currentTime+start+dur+.1)}
+ g.gain.setValueAtTime(0,c.currentTime+start);g.gain.linearRampToValueAtTime(vol,c.currentTime+start+Math.min(.08,dur/3));
+ g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+start+dur);o.connect(g);g.connect(c.destination);o.start(c.currentTime+start);o.stop(c.currentTime+start+dur+.05)}
+function sTick(){if(S.snd.tick){tone(1500,0,.05,.035,"sine");if(Mic.core)Mic.core.muteUntil=performance.now()+90}if(S.snd.vib&&navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
+function sRound(){if(S.snd.round){[659,784,880,784].forEach((f,i)=>tone(f,i*.22,.5,.12,"sine",true))}
+ if(S.snd.vib&&navigator.vibrate)try{navigator.vibrate([80,60,80])}catch(e){}}
+function sGoal(){if(!S.snd.goal)return;const c=ac();if(!c)return;
+ [0,.55].forEach(d=>{const o=c.createOscillator(),g=c.createGain(),bp=c.createBiquadFilter();o.type="sawtooth";
+  o.frequency.setValueAtTime(520,c.currentTime+d);o.frequency.exponentialRampToValueAtTime(1150,c.currentTime+d+.4);
+  bp.type="bandpass";bp.frequency.value=1400;bp.Q.value=2.5;
+  g.gain.setValueAtTime(0,c.currentTime+d);g.gain.linearRampToValueAtTime(.18,c.currentTime+d+.06);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d+.5);
+  o.connect(bp);bp.connect(g);g.connect(c.destination);o.start(c.currentTime+d);o.stop(c.currentTime+d+.6)})}
+
+/* ---------- icons ---------- */
+const I={
+ beads:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="12" cy="21" r="0"/><circle cx="5" cy="8" r=".8"/><circle cx="19" cy="8" r=".8"/><circle cx="5" cy="16" r=".8"/><circle cx="19" cy="16" r=".8"/></svg>',
+ book:'<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H12v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.500-1.500H12v16h6.500c.8 0 1.500-.7 1.500-1.500z"/></svg>',
+ feather:'<svg viewBox="0 0 24 24"><path d="M12 22V9"/><ellipse cx="12" cy="8" rx="5" ry="6.500"/><ellipse cx="12" cy="8" rx="2.200" ry="3"/></svg>',
+ chart:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+ mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+ moon:'<svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>',
+ car:'<svg viewBox="0 0 24 24"><path d="M3 15v-3l2-5h14l2 5v3zM3 15v3h3v-3M18 15v3h3v-3"/><circle cx="7.500" cy="12.500" r=".6"/><circle cx="16.500" cy="12.500" r=".6"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>'
+};
+const logo='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 30V14" stroke="var(--gold)"/><ellipse cx="16" cy="10" rx="6.500" ry="8" stroke="var(--accent)"/><ellipse cx="16" cy="10" rx="3" ry="4" stroke="var(--gold)"/><circle cx="16" cy="10" r="1" fill="var(--plum)" stroke="none"/></svg>';
+const featherBig='<svg class="feather" viewBox="0 0 100 160" fill="none" stroke="var(--accent)" stroke-width="3"><path d="M50 160V60" stroke="var(--gold)"/><ellipse cx="50" cy="50" rx="38" ry="48"/><ellipse cx="50" cy="50" rx="24" ry="30" stroke="var(--gold)"/><ellipse cx="50" cy="50" rx="11" ry="14" stroke="var(--plum)"/></svg>';
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function toast(m){S.toast=m;const old=$(".toast");if(old)old.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;$("#app").appendChild(d);setTimeout(()=>d.remove(),2400)}
+function ringSvg(){let s='<svg class="beads" viewBox="0 0 200 200" aria-hidden="true">';
+ for(let i=0;i<108;i++){const a=(i/108)*Math.PI*2-Math.PI/2+(Math.PI*2/108)*1.5;const x=100+86*Math.cos(a),y=100+86*Math.sin(a);
+  s+=`<circle class="bead" data-i="${i}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.7"/>`}
+ s+='<circle class="sumeru" cx="100" cy="12" r="5.5"/><path d="M100 17v6" stroke="var(--gold)" stroke-width="1.5"/><circle cx="100" cy="26" r="1.5" fill="var(--gold)"/></svg>';return s}
+
+/* ---------- counting ---------- */
+function addRep(n){
+ n=n||1;
+ for(let k=0;k<n;k++){
+  S.rep++;
+  if(S.rep>=target()){S.rep=0;S.rounds++;rollover();
+   if(S.rounds+S.beads===S.goal){sGoal();toast(t().goalDone)}else{sRound();toast(t().roundDone+" · "+S.rounds)}
+  }else sTick();
+ }
+ updateJapa();
+}
+function updateJapa(){
+ const c=$("#cnt");if(!c)return;save();
+ c.innerHTML=S.rep+'<small>/'+target()+'</small>';
+ const tot=S.rounds+S.beads;
+ $("#rd").textContent=tot+" "+t().of+" "+S.goal+" "+t().roundsWord;
+ $("#gb").style.width=Math.min(100,tot/S.goal*100)+"%";
+ $("#gbb").style.width=Math.min(100,S.beads/S.goal*100)+"%";
+ $("#sp").innerHTML='<span><i class="dot" style="background:var(--gold)"></i>'+t().beads+": "+S.beads+'</span><span><i class="dot" style="background:var(--accent)"></i>'+t().app+": "+S.rounds+"</span>";
+ const on=Math.floor(S.rep/target()*108);
+ document.querySelectorAll(".bead").forEach(b=>b.classList.toggle("on",+b.dataset.i<on));
+ const dc=$("#dcnt");if(dc){dc.textContent=S.rep;$("#drd").textContent=(S.rounds+S.beads)+" / "+S.goal}
+}
+async function setListening(v){
+ if(v){S.micErr="";S.listening=true;render();
+  try{await micStart({cfg:curCfg(),auto:true,onRep:()=>addRep(1)});wakeOn()}catch(e){S.listening=false;S.micErr=micMsg(e);render()}}
+ else{micStop();wakeOff();S.listening=false;render()}}
+
+/* ---------- views ---------- */
+function vJapa(){const x=t();
+ const prof=Object.keys(S.profiles).length;
+ const body=S.mode==="voice"
+ ? `<div class="row" style="justify-content:center;gap:16px"><button class="mic ${S.listening?"live":""}" data-a="listen" aria-label="${S.listening?x.stop:x.start}">${S.listening?I.stop:I.mic}</button><div><b>${S.listening?x.listening:x.paused}</b><div class="small muted">${x.offline}</div></div></div>
+    ${S.listening?`<div class="bar" aria-hidden="true"><i id="lvl" style="background:var(--good);width:0%"></i></div>`:""}
+    ${S.micErr?`<div class="note"><b>${S.micErr}</b></div>`:""}
+    ${prof?"":`<div class="note">${x.noProf}<br><button class="btn sm ghost" data-a="voices" style="margin-top:8px">${x.voiceSamples}</button></div>`}
+    <div class="small muted" style="text-align:center">${x.listenTip}</div>`
+ : `<button class="tapzone" data-a="plus">${x.tap}: ${x.plus}</button><div class="small muted" style="text-align:center">${x.volNote}</div>`;
+ return `<div class="stack">
+ <div class="seg" role="group"><button data-a="mode" data-v="voice" aria-pressed="${S.mode==="voice"}">${x.voice}</button><button data-a="mode" data-v="tap" aria-pressed="${S.mode==="tap"}">${x.tap}</button></div>
+ <div class="ring">${ringSvg()}<div class="center"><div class="big" id="cnt"></div><div class="rounds muted small" id="rd"></div></div></div>
+ <div><div class="bar" aria-hidden="true"><i id="gb" style="background:var(--accent)"></i><i id="gbb" style="background:var(--gold)"></i></div><div class="row between small muted" style="margin-top:6px"><span>${x.today}</span><span>${x.goal}: ${S.goal}</span></div><div class="row small" id="sp" style="gap:16px;margin-top:4px"></div></div>
+ ${body}
+ <div class="tools">
+  <button data-a="minus">${x.minus}</button><button data-a="plus">${x.plus}</button><button data-a="setcount">${x.setCount}</button><button data-a="drive">${x.drive}</button>
+ </div>
+ <div class="row" style="flex-wrap:wrap"><button class="btn sm ghost" data-a="addround">${x.addRounds} +1</button><button class="btn sm ghost" data-a="voices">${x.voiceSamples}</button></div>
+ <div class="card row between"><div><b>${x.extra}: +${S.extra}</b><div class="small muted">${x.extraD}</div></div>
+  <div class="row"><button class="iconbtn" data-a="extra" data-v="-1" aria-label="-">−</button><button class="iconbtn" data-a="extra" data-v="1" aria-label="+">+</button></div></div>
+ <div class="card" style="border-color:var(--gold)"><div class="row between"><b style="color:var(--gold)">${x.beadsAdd}</b><span class="pill">${S.beads} ${x.beadsRounds}</span></div><div class="small muted" style="margin:4px 0 10px">${x.beadsHint}</div><div class="row"><button class="iconbtn" data-a="beads" data-v="-1" aria-label="-1">−</button><button class="iconbtn" data-a="beads" data-v="1" aria-label="+1">+</button><input id="bIn" type="number" min="1" max="108" value="1" aria-label="${x.beadsAdd}"><button class="btn sm gold" data-a="beadsadd">${x.addBeads}</button></div></div>
+ <div class="note"><b>${x.values}.</b> ${x.valuesTxt}<br><span style="display:block;margin-top:6px">${x.headset}</span></div>
+ </div>`}
+function vInspire(){const x=t();const cats=["all","gita","sb","cc","pr"];
+ const list=V.filter(v=>S.inspCat==="all"||v.c===S.inspCat);
+ return `<div class="stack"><div><h2 style="font-size:30px">${x.inspire}</h2><div class="muted small">${x.inspireSub}</div></div>
+ <div class="chips">${cats.map(c=>`<button class="chip" data-a="icat" data-v="${c}" aria-pressed="${S.inspCat===c}">${c==="all"?x.all:x.cats[c]}</button>`).join("")}</div>
+ ${list.map(v=>`<article class="card ${v.ph?"placeholder":""}"><div class="eyebrow">${x.cats[v.c]}</div>
+  ${v.sa?`<div class="verse">${esc(v.sa).replace(/\n/g,"<br>")}</div>`:""}
+  <div class="small"><span class="muted">${v.ph?"":x.para+": "}</span>${esc(v[S.lang])}</div>
+  <div class="ref small" style="margin-top:8px"><a href="${v.url}" target="_blank" rel="noopener">${v.ref} · ${x.open}</a></div></article>`).join("")}
+ </div>`}
+function vAff(){const x=t();const cats=["all","focus","steady","busy","hard"];
+ const list=A.filter(a=>S.affCat==="all"||a.k===S.affCat);const a=list[S.affIdx%list.length];const idx=A.indexOf(a);const f=S.fav.has(idx);
+ return `<div class="stack"><h2 style="font-size:30px">${x.affTitle}</h2>
+ <div class="chips">${cats.map(c=>`<button class="chip" data-a="acat" data-v="${c}" aria-pressed="${S.affCat===c}">${x.affCats[c]}</button>`).join("")}</div>
+ <div class="aff">${featherBig}<p>${esc(a[S.lang])}</p>
+  <div class="row between"><button class="btn sm ghost" data-a="fav" data-v="${idx}">${I.heart.replace("<svg","<svg width='16' height='16' fill='"+(f?"currentColor":"none")+"' stroke='currentColor' stroke-width='1.8'")} ${f?x.favd:x.fav}</button><button class="btn sm" data-a="nextaff">${x.next}</button></div></div>
+ <div class="eyebrow">${x.favs}</div>
+ ${S.fav.size?[...S.fav].map(i=>`<div class="card small">${esc(A[i][S.lang])}</div>`).join(""):""}
+ </div>`}
+function dayVal(d){const k=dkey(d);if(k===curDay)return{a:S.rounds,b:S.beads};return S.hist[k]||{a:0,b:0}}
+function statData(){rollover();const r=S.range,x=t();const now=new Date();let labels=[],b=[],a=[],nowI=0;
+ if(r==="week"){const dow=(now.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);const fut=i>dow;const v=fut?{a:0,b:0}:dayVal(d);labels.push(x.days[i]);b.push(v.b);a.push(v.a)}nowI=dow}
+ else if(r==="month"){for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const v=dayVal(d);b.push(v.b);a.push(v.a);labels.push(i%5===0?String(d.getDate()):"")}nowI=29}
+ else{const y=now.getFullYear();for(let m=0;m<12;m++){let sb=0,sa=0;for(const k in S.hist){if(+k.slice(0,4)===y&&+k.slice(5,7)===m+1){const v=k===curDay?{a:S.rounds,b:S.beads}:S.hist[k];sb+=v.b;sa+=v.a}}b.push(sb);a.push(sa);labels.push(x.months[m])}nowI=now.getMonth()}
+ return{n:b.length,labels,b,a,now:nowI}}
+function streak(){rollover();let n=0,first=true;const d=new Date();for(let i=0;i<4000;i++){const v=dayVal(d);if(v.a+v.b>=S.goal)n++;else if(!first)break;first=false;d.setDate(d.getDate()-1)}return n}
+function vStats(){const x=t();const d=statData();
+ const tb=d.b.reduce((p,c)=>p+c,0),ta=d.a.reduce((p,c)=>p+c,0),tt=tb+ta;const mx=Math.max(...d.b.map((v,i)=>v+d.a[i]),1);
+ return `<div class="stack"><h2 style="font-size:30px">${x.stats}</h2>
+ <div class="seg" role="group">${["week","month","year"].map(k=>`<button data-a="range" data-v="${k}" aria-pressed="${S.range===k}">${x.range[k]}</button>`).join("")}</div>
+ <div class="kpis"><div class="card"><b style="color:var(--gold)">${tb}</b><span class="small muted">${x.beads}</span></div><div class="card"><b style="color:var(--accent)">${ta}</b><span class="small muted">${x.app}</span></div>
+ <div class="card"><b>${tt}</b><span class="small muted">${x.roundsWord} · ${tt?Math.round(tb/tt*100):0}% ${x.beads.toLowerCase()}</span></div><div class="card"><b>${streak()}</b><span class="small muted">${x.streak}</span></div></div>
+ <div class="card"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><div class="eyebrow">${x.range[S.range]}</div><div class="small muted"><i class="dot" style="background:var(--gold)"></i>${x.beads} <i class="dot" style="background:var(--accent);margin-left:8px"></i>${x.app}</div></div>
+ <div class="chart ${d.n>12?"dense":""}">${d.labels.map((l,i)=>{const bb=d.b[i],aa=d.a[i];return `<div class="c ${i===d.now?"now":""}"><div class="stk" style="height:${Math.max(2,(bb+aa)/mx*100)}%"><b class="bd" style="flex:${bb}"></b><b class="ap" style="flex:${aa}"></b></div><span>${l}</span></div>`}).join("")}</div>
+ <div class="small muted" style="margin-top:10px">${x.legend}</div></div></div>`}
+function sw(k,l,d){return `<div class="set"><div><b>${l}</b><small>${d}</small></div><button class="sw" role="switch" aria-checked="${S.snd[k]}" aria-label="${l}" data-a="snd" data-v="${k}"></button></div>`}
+function vSet(){const x=t();
+ return `<div class="stack"><h2 style="font-size:30px">${x.set}</h2>
+ <div class="card"><div class="set"><b>${x.lang}</b><div class="seg" style="min-width:150px"><button data-a="lang" data-v="ru" aria-pressed="${S.lang==="ru"}">RU</button><button data-a="lang" data-v="en" aria-pressed="${S.lang==="en"}">EN</button></div></div>
+ <div class="set"><b>${x.theme}</b><div class="seg" style="min-width:210px">${x.themes.map((n,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${S.theme===i}">${n}</button>`).join("")}</div></div>
+ <div class="set"><div><b>${x.goalTitle}</b><small>${x.goalD}</small></div><div class="levels">${[4,8,16].map(n=>`<button class="chip" data-a="goal" data-v="${n}" aria-pressed="${S.goal===n}">${n}</button>`).join("")}<input id="goalIn" type="number" min="1" max="108" value="${S.goal}" aria-label="${x.goalTitle}" data-a="goalin"></div></div></div>
+ <div class="card"><div class="eyebrow">${x.sounds}</div>${sw("tick",x.tick,x.tickD)}${sw("round",x.roundS,x.roundD)}${sw("goal",x.goalS,x.goalD2)}${sw("vib",x.vib,x.vibD)}</div>
+ <div class="card"><div class="eyebrow">${x.support}</div>
+  <div class="set"><div><b>${x.donate}</b><small>${x.donateD}</small></div><button class="btn sm gold" data-a="donate">${I.heart.replace("<svg","<svg width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.8'")}</button></div>
+  <div class="set"><div><b>${x.updates}</b><small>${S.upd||("v"+CONFIG.VERSION)}</small></div>${S.newVer?`<button class="btn sm" data-a="doupd">${x.updNow}</button>`:`<button class="btn sm ghost" data-a="upd">OK</button>`}</div></div>
+ <div class="card"><div class="eyebrow">${x.tgTitle}</div><p class="small" style="margin:6px 0 10px">${x.tgTxt}</p><a class="btn block" href="https://t.me/${CONFIG.TELEGRAM}" target="_blank" rel="noopener">@${CONFIG.TELEGRAM}</a></div>
+ <button class="btn ghost block" data-a="guide">${x.guide}</button>
+ <div class="note"><b>${x.privacy}.</b> ${x.privTxt}</div></div>`}
+
+function vSheet(){const x=t();
+ if(S.rec){const r=S.rec;
+  return `<div class="sheet"><div data-stop="1"><div class="eyebrow">${x.styles[r.k]}</div><h2 style="font-size:27px;margin:4px 0 10px">${x.recIntro}</h2>
+  <div class="card" style="border-color:var(--gold)"><div class="small muted">${x.recOne}</div><div class="verse" style="font-size:23px;font-style:normal">${x.mantraFull}</div></div>
+  <div class="row between" style="margin:14px 0 6px"><b>${r.on?x.recording:x.recNeed}</b><span class="pill">${r.n} ${x.of} ${REC_N}</span></div>
+  <div class="bar"><i style="width:${r.n/REC_N*100}%"></i></div>
+  ${r.on?`<button class="btn block" data-a="rtap" style="min-height:96px;margin-top:14px;font-size:18px">${x.recBtn}</button><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="rundo">${x.recUndo}</button><button class="btn ghost sm" data-a="rcancel">${x.recCancel}</button></div>`
+  :`<button class="btn block" data-a="rbegin" style="margin-top:14px">${x.recStart}</button><button class="btn ghost block" data-a="rcancel" style="margin-top:8px">${x.recCancel}</button>`}
+  ${r.on?`<div class="bar" aria-hidden="true" style="margin-top:12px"><i id="lvl2" style="background:var(--good);width:0%"></i></div>`:""}${r.msg?`<div class="note" style="margin-top:12px"><b>${r.msg}</b></div>`:""}<div class="small muted" style="margin-top:10px">${x.recTip}</div></div></div>`}
+ if(S.sheet==="donate"){return `<div class="sheet" data-a="closesheet"><div data-stop="1"><h2 style="font-size:28px">${x.donate}</h2><p class="muted small">${x.donateInfo}</p><div class="qr">${CONFIG.DONATE_QR?`<img src="${CONFIG.DONATE_QR}" alt="QR">`:`<span>${x.qrSoon}</span>`}</div>${CONFIG.DONATE_URL?`<a class="btn block gold" href="${CONFIG.DONATE_URL}" target="_blank" rel="noopener">${x.donate}</a>`:`<div class="note">${x.linkSoon}</div>`}<button class="btn ghost block" style="margin-top:8px" data-a="closesheet">${x.close}</button></div></div>`}
+ if(S.sheet==="voices"){
+ return `<div class="sheet" data-a="closesheet"><div data-stop="1"><h2 style="font-size:28px">${x.vsTitle}</h2><p class="muted small">${x.vsTxt}</p>
+ <div class="stack">${Object.keys(x.styles).map(k=>{const done=!!S.profiles[k];
+  return `<div class="card"><div class="row between"><div><b>${x.styles[k]}</b><div class="small muted">${done?x.saved:x.sampleHint}</div></div>
+  <button class="btn sm ${done?"ghost":""}" data-a="rec" data-v="${k}">${done?x.again:x.rec}</button></div></div>`}).join("")}
+ <div class="card small muted">${x.mantraFull}</div><button class="btn block" data-a="closesheet">${x.close}</button></div></div></div>`}return""}
+function vOnboard(){if(!S.onboard)return"";const x=t(),st=x.ob[S.step],n=x.ob.length;
+ return `<div class="ob"><div class="row between"><div class="brand">${logo}<span>Japa Sakhi</span></div>${st.last?"":`<button class="btn sm ghost" data-a="obskip">${x.obSkip}</button>`}</div>
+ <div style="flex:1"><h1>${st.h}</h1>${st.p.map(p=>`<p>${p}</p>`).join("")}${st.mantra?`<div class="card" style="border-color:var(--gold)"><div class="verse" style="font-size:22px;font-style:normal;margin:0">${x.mantraFull}</div></div>`:""}</div>
+ <div class="dots">${x.ob.map((_,i)=>`<i class="${i===S.step?"on":""}"></i>`).join("")}</div>
+ ${st.last?`<button class="btn block" data-a="obrec">${x.obRec}</button><button class="btn ghost block" style="margin-top:8px" data-a="obskip">${x.obLater}</button>`
+ :`<div class="row"><button class="btn ghost" data-a="obback" ${S.step?"":"disabled style='opacity:.4'"}>${x.obBack}</button><button class="btn" style="flex:1" data-a="obnext">${x.obNext}</button></div>`}</div>`}
+function vDrive(){return S.driving?`<div class="drive"><div class="r">${t().drive}</div><div class="big" id="dcnt">${S.rep}</div><div class="r" id="drd"></div>
+ <div class="small" style="opacity:.7">${t().offline}</div><button class="btn" data-a="exitdrive" style="min-height:64px;padding:0 40px;font-size:18px">${t().driveExit}</button></div>`:""}
+
+/* ---------- render ---------- */
+function applyTheme(){const r=document.documentElement;if(S.theme===0)r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme===1?"light":"dark")}
+function render(){
+ save();
+ const x=t();const scr=$(".screen");const st=scr?scr.scrollTop:0;
+ const views=[vJapa,vInspire,vAff,vStats,vSet];
+ const tabIcons=[I.beads,I.book,I.feather,I.chart,I.gear];
+ $("#app").innerHTML=`<header class="top"><div class="brand">${logo}<span>Japa Sakhi</span></div><span class="pill good">${x.offline}</span></header>
+ <main class="screen" id="scr">${views[S.tab]()}</main>
+ <nav class="tabs" role="tablist">${x.tabs.map((n,i)=>`<button class="tab" role="tab" aria-selected="${S.tab===i}" data-a="tab" data-v="${i}">${tabIcons[i]}<span>${n}</span></button>`).join("")}</nav>${vSheet()}${vDrive()}${vOnboard()}`;
+ $(".screen").scrollTop=st;updateJapa();
+ document.documentElement.lang=S.lang;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-a]");if(!el)return;
+ if(el.classList.contains("sheet")&&e.target.closest("[data-stop]"))return;
+ const a=el.dataset.a,v=el.dataset.v;ac();
+ switch(a){
+  case"tab":S.tab=+v;render();break;
+  case"obnext":S.step=Math.min(t().ob.length-1,S.step+1);render();break;
+  case"obback":S.step=Math.max(0,S.step-1);render();break;
+  case"obskip":S.onboard=false;render();break;
+  case"obrec":S.onboard=false;S.sheet="voices";render();break;
+  case"guide":S.onboard=true;S.step=0;render();break;
+  case"range":S.range=v;render();break;
+  case"beads":S.beads=Math.max(0,S.beads+ +v);render();break;
+  case"beadsadd":{const n=Math.max(1,Math.min(108,+($("#bIn").value)||1));const before=S.rounds+S.beads;S.beads+=n;
+    if(before<S.goal&&S.rounds+S.beads>=S.goal){sGoal();toast(t().goalDone)}else{sRound();toast(t().beads+" +"+n)}render();break}
+  case"mode":S.mode=v;if(v==="tap")setListening(false);else render();break;
+  case"listen":setListening(!S.listening);break;
+  case"sim":addRep(1);break;
+  case"plus":addRep(1);break;
+  case"minus":S.rep=Math.max(0,S.rep-1);updateJapa();break;
+  case"setcount":{const m=S.lang==="ru"?"Число повторений в круге (0–":"Repetitions in this round (0–";
+    S.sheet="setc";const n=document.createElement("div");n.className="sheet";n.innerHTML=`<div data-stop="1"><h2 style="font-size:26px">${t().setCount}</h2><div class="row" style="margin:12px 0"><input id="scIn" type="number" min="0" max="${target()-1}" value="${S.rep}" aria-label="${t().setCount}"><button class="btn" id="scOk">OK</button></div></div>`;
+    $("#app").appendChild(n);n.addEventListener("click",ev=>{if(ev.target===n){n.remove();S.sheet=null}});
+    n.querySelector("#scOk").onclick=()=>{S.rep=Math.max(0,Math.min(target()-1,+n.querySelector("#scIn").value||0));n.remove();S.sheet=null;updateJapa()};break}
+  case"addround":S.rounds++;sRound();toast(t().roundDone+" · "+S.rounds);updateJapa();break;
+  case"extra":S.extra=Math.max(0,Math.min(20,S.extra+ +v));render();break;
+  case"drive":S.driving=true;if(!S.listening)setListening(true);else render();break;
+  case"exitdrive":S.driving=false;render();break;
+  case"voices":S.sheet="voices";render();break;
+  case"closesheet":S.sheet=null;render();break;
+  case"rec":micStop();wakeOff();S.listening=false;S.rec={k:v,n:0,on:false,taps:[],peaks:[],msg:""};render();break;
+  case"rbegin":recBegin();break;
+  case"rtap":recTap();break;
+  case"rundo":if(S.rec.taps.length){S.rec.taps.pop();S.rec.n=S.rec.taps.length}render();break;
+  case"rcancel":micStop();S.rec=null;render();break;
+  case"icat":S.inspCat=v;render();break;
+  case"acat":S.affCat=v;S.affIdx=0;render();break;
+  case"nextaff":S.affIdx++;render();break;
+  case"fav":{const i=+v;S.fav.has(i)?S.fav.delete(i):S.fav.add(i);render();break}
+  case"snd":S.snd[v]=!S.snd[v];if(v==="round"&&S.snd.round)sRound();if(v==="goal"&&S.snd.goal)sGoal();if(v==="tick"&&S.snd.tick)sTick();render();break;
+  case"goal":S.goal=+v;render();break;
+  case"lang":S.lang=v;try{localStorage.setItem("jp-lang",v)}catch(er){}render();break;
+  case"theme":S.theme=+v;applyTheme();render();break;
+  case"upd":checkUpdate(false);break;
+  case"doupd":applyUpdate();break;
+  case"donate":S.sheet="donate";render();break;
+ }
+});
+document.addEventListener("change",e=>{if(e.target.id==="goalIn"){S.goal=Math.max(1,Math.min(108,+e.target.value||16));render()}});
+document.addEventListener("keydown",e=>{if(e.key===" "&&S.tab===0&&S.mode==="tap"&&e.target===document.body){e.preventDefault();addRep(1)}});
+/* ---------- voice sample recording ---------- */
+async function recBegin(){const r=S.rec;r.msg="";
+ try{await micStart({cfg:{P:1e9,pauseMs:1e9},onPeak:tm=>{r.peaks.push(tm)}});r.on=true;render()}catch(e){r.msg=micMsg(e);render()}}
+function recTap(){const r=S.rec;if(!r||!r.on)return;const now=performance.now();if(Mic.core)Mic.core.muteUntil=now+90;r.taps.push(now);r.n=r.taps.length;
+ try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}
+ if(r.n>=REC_N){recFinish();return}render()}
+function computeProfile(pk,tp){
+ if(tp.length<5||!pk.length)return{err:"recFailQuiet"};
+ const t0=pk[0],te=tp[tp.length-1];const inr=pk.filter(x=>x>=t0&&x<=te);const reps=tp.length,P=inr.length/reps;
+ if(P<6)return{err:"recFailQuiet"};
+ const cnt=[];let lo=t0;for(const tt of tp){cnt.push(pk.filter(x=>x>=lo&&x<tt).length);lo=tt}
+ const mean=cnt.reduce((a,b)=>a+b,0)/cnt.length,sd=Math.sqrt(cnt.reduce((a,b)=>a+(b-mean)*(b-mean),0)/cnt.length),cv=sd/Math.max(mean,1);
+ if(cv>0.45)return{err:"recFailUneven"};
+ const g=[];for(let i=1;i<inr.length;i++)g.push(inr[i]-inr[i-1]);g.sort((a,b)=>a-b);const m=g[Math.floor(g.length/2)]||150;
+ return{p:{P:+P.toFixed(2),pauseMs:Math.round(Math.max(450,Math.min(1400,m*2.6))),rate:+(inr.length/((te-t0)/1000)).toFixed(2),cv:+cv.toFixed(2)},warn:cv>0.25}}
+function recFinish(){const r=S.rec;micStop();const res=computeProfile(r.peaks,r.taps);
+ if(res.err){r.on=false;r.taps=[];r.peaks=[];r.n=0;r.msg=t()[res.err];render();return}
+ S.profiles[r.k]=res.p;S.rec=null;save();toast(t().saved+(res.warn?" · "+t().recWarn:""));render()}
+/* ---------- updates ---------- */
+async function checkUpdate(silent){if(!silent){S.upd=t().checking;render()}
+ try{const r=await fetch(CONFIG.UPDATE_URL+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();
+  if(j&&j.version&&j.version!==CONFIG.VERSION){S.newVer=j.version;S.upd=t().newVer+" "+j.version}else if(!silent)S.upd=t().upToDate}
+ catch(e){if(!silent)S.upd=t().noNet}
+ if(!silent||S.tab===4)render()}
+async function applyUpdate(){try{const reg=await navigator.serviceWorker.getRegistration();if(reg){navigator.serviceWorker.addEventListener("controllerchange",()=>location.reload());await reg.update();setTimeout(()=>location.reload(),2500)}else location.reload()}catch(e){location.reload()}}
+
+applyTheme();
+render();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(()=>{});
+setTimeout(()=>checkUpdate(true),4000);
+})();
+</script>
+</body></html>
