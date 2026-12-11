@@ -4,7 +4,67 @@
 <meta name="theme-color" content="#0E7C7B"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Japa Sakhi"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}/* ===== v0.3 ===== */
+.tab{font-size:10px;padding:9px 0 8px}
+.txt{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+input[type=time]{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+select{max-width:55%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+.updbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--gold);color:#fff;font-weight:600;font-size:13.5px}
+.lvn{font-family:var(--font-d);font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.card.live .bar{height:10px}
+.chart2{display:flex;gap:8px;height:150px;align-items:flex-end}
+.chart2.dense{gap:3px}
+.chart2 .c{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;height:100%}
+.chart2 .stkw{position:relative;height:128px;width:100%;display:flex;align-items:flex-end}
+.chart2 .stk{display:flex;flex-direction:column;width:100%;border-radius:6px 6px 2px 2px;overflow:hidden;min-height:2px}
+.chart2 .stk b{display:block}
+.chart2 .stk .bd{background:var(--gold)}.chart2 .stk .ap{background:var(--accent)}.chart2 .stk .cn{background:var(--plum)}
+.chart2 .c.now .stk{outline:2px solid var(--fg);outline-offset:1px}
+.chart2 .stk.hit{box-shadow:0 0 0 2px var(--good)}
+.chart2 .lab,.chart2 .c>span{height:14px;line-height:14px;white-space:nowrap}
+.gm{position:absolute;left:-2px;right:-2px;height:0;border-top:2px dashed var(--fg);opacity:.55;pointer-events:none}
+.gmk{display:inline-block;width:18px;border-top:2px dashed var(--fg);opacity:.55;vertical-align:middle}
+.chart3{display:flex;gap:4px;align-items:flex-end;height:46px}.chart3 .c{flex:1;height:100%;display:flex;align-items:flex-end}.chart3 .m{width:100%;min-height:2px;background:var(--fg);opacity:.6;border-radius:3px 3px 1px 1px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sit{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);text-align:center;color:var(--muted)}
+.sit svg{width:30px;height:30px;stroke:currentColor;fill:none}
+.sit b{font-size:12px;line-height:1.2;color:var(--fg)}.sit small{font-size:11px}
+.sit[aria-pressed="true"]{border-color:var(--accent);background:var(--surface2);color:var(--accent)}
+.srow{display:flex;gap:10px;align-items:center;margin-top:12px}
+.sic{width:30px;height:30px;flex:none;display:grid;place-items:center;color:var(--accent)}.sic svg{width:24px;height:24px;stroke:currentColor;fill:none}
+.sbody{flex:1;min-width:0}
+.heat{display:grid;grid-template-columns:repeat(28,1fr);gap:2px;margin-top:5px}
+.heat i{aspect-ratio:1;border-radius:2px;background:var(--surface2)}.heat i.on{background:var(--accent)}
+.wline{display:flex;flex-wrap:wrap;gap:2px 8px;margin-bottom:6px}
+.wd{display:inline-flex;flex-direction:column;align-items:center;text-align:center;max-width:40vw}
+.wd i{font-style:normal;font-size:11px;color:var(--muted);line-height:1.15}
+.wd b{font-family:var(--font-d);font-size:19px;font-weight:600;line-height:1.2}
+/* little Krishna */
+.kfab{width:42px;height:42px;border-radius:50%;background:var(--surface);border:2px solid var(--gold);padding:2px;overflow:hidden;flex:none}
+.brand span{white-space:nowrap}
+.kfab svg,.kx svg{width:100%;height:100%;display:block}
+.kpop{position:absolute;right:10px;bottom:calc(132px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:8px;z-index:25;max-width:92%;opacity:0;transform:translateY(20px)}
+.kpop.in{opacity:1;transform:none;transition:.35s}.kpop.out{opacity:0;transform:translateY(20px);transition:.4s}
+.kx{width:84px;flex:none;order:2}
+.kbub{order:1;background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:13.5px;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:210px}
+.kbig{width:min(260px,70vw);margin:6px auto;cursor:pointer}.kbig svg{width:100%;display:block;overflow:visible}
+.kline{min-height:40px;padding:8px 12px;background:var(--surface);border-radius:14px;border:1px solid var(--line)}
+.kbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.kr{overflow:visible}
+.k-head{transform-origin:110px 130px;animation:ksway 3.4s ease-in-out infinite}
+@keyframes ksway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.k-eye{transform-box:fill-box;transform-origin:center;animation:kblink 5s infinite}
+@keyframes kblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.k-body{transform-origin:110px 250px;animation:kbob 3.4s ease-in-out infinite}
+@keyframes kbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.k-dance .k-body{animation:kdance .75s ease-in-out infinite}
+@keyframes kdance{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-9px)}}
+.k-wave .wv{transform-box:fill-box;transform-origin:center;animation:kwave .8s ease-in-out infinite}
+@keyframes kwave{0%,100%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
+.k-flute .fl{animation:kflute 1.4s ease-in-out infinite}
+@keyframes kflute{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.kr *{animation:none!important}}
+</style>
 <title>Japa Sakhi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
@@ -38,7 +98,7 @@ h1,h2,h3{font-family:var(--font-d);font-weight:600;margin:0;text-wrap:balance}
 .iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line)}
 .iconbtn svg{width:20px;height:20px;stroke:var(--fg);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .screen{flex:1;overflow-y:auto;padding:8px 16px 24px;min-height:0;overscroll-behavior:contain}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:11px;color:var(--muted);font-weight:600}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-selected="true"]{color:var(--accent)}
@@ -149,7 +209,7 @@ input[type=number]{width:84px;padding:9px 10px;border-radius:10px;border:1px sol
 "use strict";
 /* ---------- i18n ---------- */
 const T={
-ru:{tabs:["Джапа","Вдохновение","Аффирмации","Статистика","Настройки"],
+ru:{tabs:["Джапа","Садхана","Вдохновение","Аффирмации","Статистика","Настройки"],
  voice:"По голосу",tap:"Вручную",listening:"Слушаю…",paused:"Пауза",start:"Начать слушать",stop:"Остановить",
  rep:"повторение",today:"Сегодня",roundsWord:"кругов",goal:"Цель дня",of:"из",
  demoTitle:"Демо-режим",demoTxt:"В прототипе распознавание речи имитируется. В настоящем приложении оно работает на устройстве, без интернета.",
@@ -202,11 +262,11 @@ obNext:"Далее",obBack:"Назад",obSkip:"Пропустить",obRec:"З�
  {h:"Харе Кришна",p:["Когда у моей жены Олеси родилась малышка, обязанностей стало очень много, а здоровье было далеко от идеала. Сидеть с чётками почти не было возможности.","Так появилась идея этого приложения: облегчить джапу тем, у кого маленькие дети, кто болеет, кто читает дополнительные круги на ходу или за рулём."]},
  {h:"Стандарты вверх, а не вниз",p:["Это приложение создано, чтобы повышать ваши стандарты, а не понижать их.","Помните: именно внимательное воспевание святого имени помогает быстро прогрессировать. Лучше всего читать на чётках, не отвлекаясь на другие дела. Если такой возможности нет или круги дополнительные, приложение послушает и посчитает."]},
  {h:"Шаг 1. Запишите образцы голоса",p:["Повторяйте мантру так, как вы обычно читаете джапу. Приложение скажет: повтори мантру из 16 слов, это одно повторение.","Читайте в своём обычном темпе и нажимайте кнопку после каждого повторения. Так приложение поймёт, где оно заканчивается. На каждый образец нужно примерно 10 повторений. Можно записать от 1 до 3 стилей: вслух, шёпотом, быстро, нараспев."],mantra:1},
- {h:"Шаг 2. Читайте голосом или счётчиком",p:["Включите «По голосу» и читайте. Приложение считает повторения само, работает с заблокированным экраном и полностью без интернета.","Можно считать и нажатием на экран. Голос и счётчик суммируются, их можно сочетать. Для точности лучше наушники или гарнитура, но это не обязательно."]},
+ {h:"Шаг 2. Читайте голосом или счётчиком",p:["Включите «По голосу» и читайте. Приложение считает повторения само и полностью без интернета. Важно: в версии для браузера экран должен оставаться включённым, при блокировке телефон останавливает микрофон. Наушники с микрофоном помогают читать на ходу.","Можно считать и нажатием на экран. Голос и счётчик суммируются, их можно сочетать. Для точности лучше наушники или гарнитура, но это не обязательно."]},
  {h:"Шаг 3. Записывайте круги на чётках",p:["Круги, прочитанные на чётках, вписываются вручную и попадают в статистику за неделю, месяц и год.","В статистике они выделены золотым цветом, а круги через приложение другим. Так видно, как много вы читаете именно на чётках."]},
  {h:"С уважением",p:["Пусть это приложение послужит вам, и вы сможете спрогрессировать и развить привязанность к святому имени.","Со всем уважением, Алексей Дудыкин.","Это подношение моему дорогому учителю Бхакти Бхагаватамрита Кешава Махараджу."],last:1}
  ]},
-en:{tabs:["Japa","Inspire","Affirm","Stats","Settings"],
+en:{tabs:["Japa","Sadhana","Inspire","Affirm","Stats","Settings"],
  voice:"By voice",tap:"Manual",listening:"Listening…",paused:"Paused",start:"Start listening",stop:"Stop",
  rep:"repetition",today:"Today",roundsWord:"rounds",goal:"Daily goal",of:"of",
  demoTitle:"Demo mode",demoTxt:"Speech recognition is simulated in this prototype. In the real app it runs on the device with no internet.",
@@ -259,7 +319,7 @@ obNext:"Next",obBack:"Back",obSkip:"Skip",obRec:"Record my voice samples",obLate
  {h:"Hare Krishna",p:["When my wife Olesya gave birth to our little girl, there were many duties, and my health was far from ideal. There was hardly any chance to sit with beads.","That is how this app began: to ease japa for people with small children, for the unwell, and for those who chant extra rounds on the go or at the wheel."]},
  {h:"Standards up, not down",p:["This app was made to raise your standards, not lower them.","Remember: it is attentive chanting of the holy name that brings quick progress. It is best to chant on beads without other activities. If that is not possible, or the rounds are extra, the app will listen and count."]},
  {h:"Step 1. Record your voice samples",p:["Chant the mantra the way you usually chant japa. The app will say: repeat the 16-word mantra, this is one repetition.","Chant at your usual pace and tap the button after each repetition. That is how the app learns where one ends. Each sample needs about 10 repetitions. You can record 1 to 3 styles: aloud, whispered, fast, sung."],mantra:1},
- {h:"Step 2. Chant by voice or with the counter",p:["Switch on By voice and chant. The app counts repetitions itself, works with the screen locked and fully offline.","You can also count with taps. Voice and counter add up, so you can combine them. Earphones or a headset help accuracy, but they are optional."]},
+ {h:"Step 2. Chant by voice or with the counter",p:["Switch on By voice and chant. The app counts repetitions itself and fully offline. Note: in the browser version keep the screen on; when the phone locks it stops the microphone. Earphones with a mic help when you are on the move.","You can also count with taps. Voice and counter add up, so you can combine them. Earphones or a headset help accuracy, but they are optional."]},
  {h:"Step 3. Log rounds on beads",p:["Rounds you chant on beads are entered by hand and appear in statistics for the week, month and year.","In statistics they are gold, and rounds through the app have another colour, so you can see how much you chant on beads."]},
  {h:"With respect",p:["May this app serve you, and may you progress and develop attachment to the holy name.","With all respect, Aleksey Dudykin.","This is an offering to my dear teacher Bhakti Bhagavatamrita Keshava Maharaja."],last:1}
  ]}
@@ -300,28 +360,86 @@ const A=[
 ];
 
 /* ---------- state ---------- */
-const CONFIG={VERSION:"0.2.0",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
+const CONFIG={VERSION:"0.3.0",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
 const S={lang:"ru",tab:0,mode:"voice",listening:false,rep:0,rounds:0,beads:0,goal:16,extra:2,
  snd:{tick:true,round:true,goal:true,vib:false},driving:false,sheet:null,profiles:{},hist:{},
  fav:new Set(),affCat:"all",affIdx:0,inspCat:"all",theme:0,toast:"",upd:"",
- onboard:true,step:0,range:"week",rec:null,micErr:"",newVer:""};
+ onboard:true,step:0,range:"week",rec:null,micErr:"",newVer:"",
+ cnt:0,mind:0,rm:60,rmode:"hybrid",strict:1,geo:null,dev:"",devs:[],ekAll:false,geoQ:"",
+ sad:{items:["japa","arati","tilaka","prasad"],log:{}},kr:{lvl:"active",fed:[],last:0},kv:{gar:false,line:""},rem:{japa:false,jt:"05:00",ek:true,fest:true},cloud:{url:"",email:"",last:""}};
 const LS="jp-state-v1";
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 let curDay=dkey();
-function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep"].forEach(k=>{if(j[k]!==undefined)S[k]=j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
- const h=S.hist[curDay]||{a:0,b:0};S.rounds=h.a;S.beads=h.b}
-function save(){S.hist[curDay]={a:S.rounds,b:S.beads};try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard}))}catch(e){}}
-function rollover(){const k=dkey();if(k!==curDay){save();curDay=k;const h=S.hist[k]||{a:0,b:0};S.rounds=h.a;S.beads=h.b;S.rep=0}}
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep","rm","rmode","strict","geo","sad","kr","rem","cloud","dev"].forEach(k=>{if(j[k]!==undefined)S[k]=(S[k]&&typeof S[k]==="object"&&!Array.isArray(S[k])&&j[k]&&typeof j[k]==="object")?Object.assign(S[k],j[k]):j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
+ curDay=dkey(new Date(Date.now()-S.rm*60000));const h=S.hist[curDay]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0}
+function save(){S.hist[curDay]={a:S.rounds,b:S.beads,c:S.cnt,m:S.mind};try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard,rm:S.rm,rmode:S.rmode,strict:S.strict,geo:S.geo,sad:S.sad,kr:S.kr,rem:S.rem,cloud:S.cloud,dev:S.dev}))}catch(e){}}
+function rollover(){const k=dkey(new Date(Date.now()-S.rm*60000));if(k!==curDay){save();curDay=k;const h=S.hist[k]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0;S.rep=0;return true}return false}
 load();
 const t=()=>T[S.lang];
 const target=()=>108+S.extra;const REC_N=10;
 /* ---------- on-device syllable counter (no network, audio is never stored) ---------- */
-function Core(cfg){this.cfg=cfg;this.sm=[];this.floor=null;this.init=[];this.valley=0;this.lastPeak=-1e9;this.lastPeakT=0;this.acc=0;this.p1=true;this.p2=true;this.muteUntil=0;this.onPeak=null;this.onRep=null;this.peaks=[];this.lvl=0}
-Core.prototype.frame=function(db,t){
+const MA={ins:0.9,del:0.9,thr:0.6,minCov:0.85};
+function vdist(a,b){let s=0;for(let i=0;i<a.length;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s/a.length)/8}
+function Matcher(tpls,thr){this.thr=thr||MA.thr;this.tpls=tpls.map(t=>({t:t,L:t.length}));this.reset()}
+Matcher.prototype.reset=function(){this.q=1e9;this.tpls.forEach(o=>{o.col=new Float32Array(o.L+1).fill(1e9);o.col[0]=0;o.len=new Int16Array(o.L+1)})};
+Matcher.prototype.push=function(v){let hit=false;
+ for(const o of this.tpls){const L=o.L,old=o.col,ol=o.len,nc=new Float32Array(L+1),nl=new Int16Array(L+1);
+  for(let j=1;j<=L;j++){let best=old[j-1]+vdist(v,o.t[j-1]),bl=ol[j-1]+1;
+   const ins=old[j]+MA.ins;if(ins<best){best=ins;bl=ol[j]+1}
+   const del=nc[j-1]+MA.del;if(del<best){best=del;bl=nl[j-1]}
+   nc[j]=best;nl[j]=bl}
+  o.col=nc;o.len=nl;
+  for(let j=Math.ceil(L*0.5);j<=L;j++){const q=nc[j]/j;if(q<this.q)this.q=q}
+  if(nc[L]/L<=this.thr&&nl[L]>=MA.minCov*L)hit=true}
+ if(hit)this.reset();return hit};
+function dtwCost(a,b){const n=a.length,m=b.length;let prev=new Float32Array(m+1).fill(1e9);prev[0]=0;
+ for(let j=1;j<=m;j++)prev[j]=prev[j-1]+MA.del;
+ for(let i=1;i<=n;i++){const cur=new Float32Array(m+1);cur[0]=prev[0]+MA.ins;
+  for(let j=1;j<=m;j++)cur[j]=Math.min(prev[j-1]+vdist(a[i-1],b[j-1]),prev[j]+MA.ins,cur[j-1]+MA.del);prev=cur}
+ return prev[m]/Math.max(n,m)}
+function Core(cfg){this.cfg=cfg;this.cfg.P0=cfg.P;this.sm=[];this.floor=null;this.init=[];this.valley=0;this.lastPeak=-1e9;this.lastPeakT=0;this.acc=0;this.p1=true;this.p2=true;this.muteUntil=0;this.onPeak=null;this.onRep=null;this.peaks=[];this.lvl=0;this.ioi=[];this.pl=[];this.rej=0;
+ this.mode=cfg.mode||"hybrid";this.mt=(this.mode!=="rhythm"&&cfg.tpl&&cfg.tpl.length)?new Matcher(cfg.tpl,cfg.thr):null}
+Core.prototype.rep=function(n){n=n||1;for(let i=0;i<n;i++)if(this.onRep)this.onRep()};
+Core.prototype.gate=function(){ /* is the sound since the last repetition japa-like? */
+ const c=this.cfg,st=c.strict==null?1:c.strict;if(st<=0)return true;
+ const iv=this.ioi.slice(-Math.max(6,Math.min(24,Math.round(this.acc))));
+ if(iv.length>=6){const s=iv.slice().sort((a,b)=>a-b),m=s[s.length>>1];
+  const mean=iv.reduce((a,b)=>a+b,0)/iv.length,sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)*(b-mean),0)/iv.length);
+  if(sd/mean>(st>1?0.75:1.0))return false;
+  if(c.ioi&&(m<c.ioi*0.45||m>c.ioi*2.2))return false}
+ if(this.mt){const lim=this.mt.thr*(st>1?0.85:1.0);if(this.mt.q>lim)return false}
+ return true};
+Core.prototype.onSyl=function(ct,t,vec,lv,flat){
+ const c=this.cfg,st=c.strict==null?1:c.strict;
+ /* non-speech filters: a cough, sneeze, clap or breath is much louder or much noisier than a chanted syllable */
+ if(st>0){
+  if(this.pl.length>=8){const s=this.pl.slice().sort((a,b)=>a-b),m=s[s.length>>1];if(lv>m+14){this.rej++;return}}
+  if(flat!=null&&flat>0.35){this.rej++;return}}
+ this.pl.push(lv);if(this.pl.length>24)this.pl.shift();
+ if(this.lastPeakT)this.ioi.push(ct-this.lastPeak);if(this.ioi.length>60)this.ioi.shift();
+ this.lastPeak=ct;this.lastPeakT=t;this.acc++;this.p1=false;this.p2=false;
+ this.peaks.push(ct);if(this.peaks.length>200)this.peaks.shift();
+ if(this.onPeak)this.onPeak(ct,vec);
+ const P=c.P;
+ if(this.mt&&vec&&this.mt.push(vec)&&this.acc>=0.5*P){this.acc=0;this.p1=true;this.rep();return}
+ if(this.mode==="phonetic"&&this.mt)return;
+ if(this.acc>=P*(this.mt?1.12:1)){if(this.gate()){this.acc-=P;if(this.mt)this.mt.reset();this.rep()}else{this.acc=0;if(this.mt)this.mt.reset()}}};
+Core.prototype.pauseCheck=function(t){
+ if(this.acc<=0)return;const g=t-this.lastPeakT,c=this.cfg,P=c.P,pmin=this.mt?0.85:0.7;
+ if(!this.p1&&g>c.pauseMs){this.p1=true;
+  if(this.mode==="phonetic"&&this.mt){/* strict: only template matches count */this.acc=0;this.mt.reset();return}
+  if(this.acc>=pmin*P){
+   if(!this.gate()){this.acc=0;if(this.mt)this.mt.reset();return}
+   const n=Math.max(1,Math.floor(this.acc/P+(1-pmin)));
+   if(n===1&&this.acc>=0.8*P&&this.acc<=1.2*P&&c.adapt!==false)c.P=Math.max(c.P0*0.85,Math.min(c.P0*1.15,P*0.9+this.acc*0.1));
+   this.acc=0;if(this.mt)this.mt.reset();this.rep(n)}
+  else if(this.acc<0.35*P){this.acc=0}}
+ if(!this.p2&&g>c.pauseMs*2.2){this.p2=true;this.acc=0;if(this.mt)this.mt.reset()}};
+Core.prototype.frame=function(db,t,vec,flat){
  const sm=this.sm;
  if(this.floor===null){this.init.push(db);if(this.init.length<10)return;this.floor=Math.min.apply(null,this.init);this.valley=this.floor}
  const n=sm.length;const a=n>=2?(db+sm[n-1].raw+sm[n-2].raw)/3:db;
- sm.push({raw:db,s:a,t:t});if(sm.length>7)sm.shift();
+ sm.push({raw:db,s:a,t:t,v:vec,f:flat});if(sm.length>7)sm.shift();
  if(a<this.floor)this.floor=a;else if(a<this.floor+6)this.floor+=0.01;
  this.valley=Math.min(this.valley,a);
  this.lvl=Math.max(0,Math.min(1,(a-this.floor)/35));
@@ -329,33 +447,35 @@ Core.prototype.frame=function(db,t){
  if(sm.length===7){const c=sm[3];let ok=c.s>=thr&&t>=this.muteUntil;
   if(ok)for(let i=0;i<7;i++){if(i<3&&sm[i].s>=c.s){ok=false;break}if(i>3&&sm[i].s>c.s){ok=false;break}}
   if(ok&&c.t-this.lastPeak>=90&&c.s-this.valley>=3){
-   this.lastPeak=c.t;this.lastPeakT=t;this.valley=a;this.acc++;this.p1=false;this.p2=false;
-   this.peaks.push(c.t);if(this.peaks.length>200)this.peaks.shift();
-   if(this.onPeak)this.onPeak(c.t);
-   const P=this.cfg.P;if(this.acc>=P){this.acc-=P;if(this.onRep)this.onRep()}}}
- if(this.acc>0){const g=t-this.lastPeakT,P=this.cfg.P;
-  if(!this.p1&&g>this.cfg.pauseMs){this.p1=true;
-   if(this.acc>=0.7*P){this.acc=0;if(this.onRep)this.onRep()}else if(this.acc<0.35*P){this.acc=0}}
-  if(!this.p2&&g>this.cfg.pauseMs*2.2){this.p2=true;this.acc=0}}
-};
+   this.valley=a;let v=null;
+   if(sm[2].v&&sm[3].v&&sm[4].v){v=sm[3].v.map((x,i)=>(sm[2].v[i]+sm[3].v[i]+sm[4].v[i])/3);const m=v.reduce((p,q)=>p+q,0)/v.length;v=v.map(x=>x-m)}
+   const fl=(sm[2].f!=null&&sm[4].f!=null)?(sm[2].f+sm[3].f+sm[4].f)/3:null;
+   this.onSyl(c.t,t,v,c.s,fl)}}
+ this.pauseCheck(t)};
+
 const Mic={stream:null,timer:null,core:null,src:null,an:null};
 function profList(){return Object.keys(S.profiles).map(k=>S.profiles[k])}
-function curCfg(){const l=profList();const p=l.length?l[0]:{P:32,pauseMs:800};return{P:p.P,pauseMs:p.pauseMs}}
+function curCfg(){const l=profList();const p=l.length?l[0]:{P:32,pauseMs:800};const tpl=[];let thr=0;l.forEach(q=>{if(q.tpl)q.tpl.forEach(x=>tpl.push(x));if(q.thr)thr=Math.max(thr,q.thr)});return{P:p.P,pauseMs:p.pauseMs,tpl:tpl.length?tpl:null,thr:thr||0.6,ioi:p.ioi,mode:S.rmode,strict:S.strict}}
+const hasTpl=()=>profList().some(p=>p.tpl&&p.tpl.length);
 let lastPick=0;
 function autoPick(core){const l=profList();if(l.length<2)return;const now=performance.now();if(now-lastPick<4000)return;lastPick=now;
  const w=core.peaks.filter(x=>x>now-8000);if(w.length<8)return;const rate=w.length/(((w[w.length-1]-w[0])/1000)||1);
- let best=l[0],bd=1e9;l.forEach(p=>{const d=Math.abs(Math.log(rate/p.rate));if(d<bd){bd=d;best=p}});core.cfg.P=best.P;core.cfg.pauseMs=best.pauseMs}
+ let best=l[0],bd=1e9;l.forEach(p=>{const d=Math.abs(Math.log(rate/p.rate));if(d<bd){bd=d;best=p}});core.cfg.P=best.P;core.cfg.pauseMs=best.pauseMs;core.cfg.ioi=best.ioi}
 async function micStart(o){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("unsupported");
  micStop();
- const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true,channelCount:1}});
+ const ac0={echoCancellation:true,noiseSuppression:false,autoGainControl:true,channelCount:1};let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:S.dev?Object.assign({deviceId:{exact:S.dev}},ac0):ac0})}catch(e){if(S.dev&&e&&e.name==="OverconstrainedError"){S.dev="";stream=await navigator.mediaDevices.getUserMedia({audio:ac0})}else throw e}
  const c=ac();if(!c){stream.getTracks().forEach(x=>x.stop());throw new Error("unsupported")}
  const src=c.createMediaStreamSource(stream),an=c.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=0;src.connect(an);
  const fa=new Float32Array(an.frequencyBinCount),bw=c.sampleRate/an.fftSize,lo=Math.max(1,Math.floor(300/bw)),hi=Math.ceil(3400/bw);
+ const EDG=[250,420,620,850,1150,1550,2050,2700,3500].map(f=>Math.max(1,Math.round(f/bw)));
  const core=new Core(o.cfg);core.onPeak=o.onPeak||null;core.onRep=o.onRep||null;
  Mic.stream=stream;Mic.src=src;Mic.an=an;Mic.core=core;
- Mic.timer=setInterval(()=>{an.getFloatFrequencyData(fa);let p=0;for(let i=lo;i<=hi;i++)p+=Math.pow(10,fa[i]/10);
-  core.frame(10*Math.log10(p+1e-12),performance.now());
+ Mic.timer=setInterval(()=>{an.getFloatFrequencyData(fa);let p=0,lg=0,nn=0;const bands=new Array(8);
+  for(let i=lo;i<=hi;i++){const pw=Math.pow(10,fa[i]/10);p+=pw;lg+=Math.log(pw+1e-20);nn++}
+  for(let b=0;b<8;b++){let q=0;for(let i=EDG[b];i<EDG[b+1];i++)q+=Math.pow(10,fa[i]/10);bands[b]=10*Math.log10(q+1e-14)}
+  core.frame(10*Math.log10(p+1e-12),performance.now(),bands,Math.exp(lg/nn)/(p/nn+1e-20));
   const l=document.getElementById("lvl")||document.getElementById("lvl2");if(l)l.style.width=Math.round(core.lvl*100)+"%";
   if(o.auto)autoPick(core)},20);
  if(c.state==="suspended")c.resume();
@@ -418,22 +538,22 @@ function addRep(n){
  for(let k=0;k<n;k++){
   S.rep++;
   if(S.rep>=target()){S.rep=0;S.rounds++;rollover();
-   if(S.rounds+S.beads===S.goal){sGoal();toast(t().goalDone)}else{sRound();toast(t().roundDone+" · "+S.rounds)}
+   if(tot()===S.goal){sGoal();toast(t().goalDone);kSay("goal")}else{sRound();toast(t().roundDone+" · "+S.rounds);if(Math.random()<.2)kSay("round")}
   }else sTick();
  }
  updateJapa();
 }
 function updateJapa(){
- const c=$("#cnt");if(!c)return;save();
+ rollover();save();updateLive();const c=$("#cnt");if(!c)return;
  c.innerHTML=S.rep+'<small>/'+target()+'</small>';
- const tot=S.rounds+S.beads;
+ const tot=S.rounds+S.beads+S.cnt;
  $("#rd").textContent=tot+" "+t().of+" "+S.goal+" "+t().roundsWord;
  $("#gb").style.width=Math.min(100,tot/S.goal*100)+"%";
  $("#gbb").style.width=Math.min(100,S.beads/S.goal*100)+"%";
- $("#sp").innerHTML='<span><i class="dot" style="background:var(--gold)"></i>'+t().beads+": "+S.beads+'</span><span><i class="dot" style="background:var(--accent)"></i>'+t().app+": "+S.rounds+"</span>";
+ $("#sp").innerHTML='<span><i class="dot" style="background:var(--gold)"></i>'+t().beads+": "+S.beads+'</span><span><i class="dot" style="background:var(--accent)"></i>'+t().app+": "+S.rounds+"</span>"+(S.cnt?'<span><i class="dot" style="background:var(--plum)"></i>'+L("Счётчик","Counter")+": "+S.cnt+"</span>":"");
  const on=Math.floor(S.rep/target()*108);
  document.querySelectorAll(".bead").forEach(b=>b.classList.toggle("on",+b.dataset.i<on));
- const dc=$("#dcnt");if(dc){dc.textContent=S.rep;$("#drd").textContent=(S.rounds+S.beads)+" / "+S.goal}
+ const dc=$("#dcnt");if(dc){dc.textContent=S.rep;$("#drd").textContent=tot()+" / "+S.goal}
 }
 async function setListening(v){
  if(v){S.micErr="";S.listening=true;render();
@@ -448,9 +568,9 @@ function vJapa(){const x=t();
     ${S.listening?`<div class="bar" aria-hidden="true"><i id="lvl" style="background:var(--good);width:0%"></i></div>`:""}
     ${S.micErr?`<div class="note"><b>${S.micErr}</b></div>`:""}
     ${prof?"":`<div class="note">${x.noProf}<br><button class="btn sm ghost" data-a="voices" style="margin-top:8px">${x.voiceSamples}</button></div>`}
-    <div class="small muted" style="text-align:center">${x.listenTip}</div>`
+    <div class="small muted" style="text-align:center">${x.listenTip}</div>${prof&&!hasTpl()?`<div class="note"><b>${L("Обновите образцы голоса","Re-record voice samples")}.</b> ${L("Новые режимы распознавания учатся на ваших образцах. Запишите их заново, это займёт минуту.","The new recognition modes learn from your samples. Record them again, it takes a minute.")}</div>`:""}`
  : `<button class="tapzone" data-a="plus">${x.tap}: ${x.plus}</button><div class="small muted" style="text-align:center">${x.volNote}</div>`;
- return `<div class="stack">
+ return `<div class="stack">${vBanner()}
  <div class="seg" role="group"><button data-a="mode" data-v="voice" aria-pressed="${S.mode==="voice"}">${x.voice}</button><button data-a="mode" data-v="tap" aria-pressed="${S.mode==="tap"}">${x.tap}</button></div>
  <div class="ring">${ringSvg()}<div class="center"><div class="big" id="cnt"></div><div class="rounds muted small" id="rd"></div></div></div>
  <div><div class="bar" aria-hidden="true"><i id="gb" style="background:var(--accent)"></i><i id="gbb" style="background:var(--gold)"></i></div><div class="row between small muted" style="margin-top:6px"><span>${x.today}</span><span>${x.goal}: ${S.goal}</span></div><div class="row small" id="sp" style="gap:16px;margin-top:4px"></div></div>
@@ -458,10 +578,12 @@ function vJapa(){const x=t();
  <div class="tools">
   <button data-a="minus">${x.minus}</button><button data-a="plus">${x.plus}</button><button data-a="setcount">${x.setCount}</button><button data-a="drive">${x.drive}</button>
  </div>
- <div class="row" style="flex-wrap:wrap"><button class="btn sm ghost" data-a="addround">${x.addRounds} +1</button><button class="btn sm ghost" data-a="voices">${x.voiceSamples}</button></div>
+ <div class="row" style="flex-wrap:wrap"><button class="btn sm ghost" data-a="addround">${x.addRounds} +1</button><button class="btn sm ghost" data-a="subround">−1 ${L("круг","round")}</button><button class="btn sm ghost" data-a="voices">${x.voiceSamples}</button></div>
  <div class="card row between"><div><b>${x.extra}: +${S.extra}</b><div class="small muted">${x.extraD}</div></div>
   <div class="row"><button class="iconbtn" data-a="extra" data-v="-1" aria-label="-">−</button><button class="iconbtn" data-a="extra" data-v="1" aria-label="+">+</button></div></div>
  <div class="card" style="border-color:var(--gold)"><div class="row between"><b style="color:var(--gold)">${x.beadsAdd}</b><span class="pill">${S.beads} ${x.beadsRounds}</span></div><div class="small muted" style="margin:4px 0 10px">${x.beadsHint}</div><div class="row"><button class="iconbtn" data-a="beads" data-v="-1" aria-label="-1">−</button><button class="iconbtn" data-a="beads" data-v="1" aria-label="+1">+</button><input id="bIn" type="number" min="1" max="108" value="1" aria-label="${x.beadsAdd}"><button class="btn sm gold" data-a="beadsadd">${x.addBeads}</button></div></div>
+ <div class="card" style="border-color:var(--plum)"><div class="row between"><b style="color:var(--plum)">${L("Электронный счётчик","Electronic counter")}</b><span class="pill">${S.cnt} ${x.beadsRounds}</span></div><div class="small muted" style="margin:4px 0 10px">${L("Круги, прочитанные на электронном счётчике (кольцо, браслет, приложение). Здесь просто учёт, приложение не слушает.","Rounds chanted with an electronic counter (ring, bracelet, app). This is just a log; the app does not listen.")}</div><div class="row"><button class="iconbtn" data-a="cnt" data-v="-1" aria-label="-1">−</button><button class="iconbtn" data-a="cnt" data-v="1" aria-label="+1">+</button><input id="cIn" type="number" min="1" max="108" value="1" aria-label="${L("Электронный счётчик","Electronic counter")}"><button class="btn sm" data-a="cntadd">${x.addBeads}</button></div></div>
+ <div class="card"><div class="row between"><b>✦ ${L("Внимательные круги","Mindful rounds")}</b><span class="pill">${S.mind}</span></div><div class="small muted" style="margin:4px 0 10px">${L("Отметьте круги, прочитанные с полным вниманием. Это главный показатель: цель в том, чтобы их становилось больше.","Mark rounds chanted with full attention. This is the key measure: aim to have more of them.")}</div><div class="row"><button class="iconbtn" data-a="mind" data-v="-1" aria-label="-1">−</button><button class="iconbtn" data-a="mind" data-v="1" aria-label="+1">+</button></div></div>
  <div class="note"><b>${x.values}.</b> ${x.valuesTxt}<br><span style="display:block;margin-top:6px">${x.headset}</span></div>
  </div>`}
 function vInspire(){const x=t();const cats=["all","gita","sb","cc","pr"];
@@ -512,7 +634,7 @@ function vSet(){const x=t();
  <button class="btn ghost block" data-a="guide">${x.guide}</button>
  <div class="note"><b>${x.privacy}.</b> ${x.privTxt}</div></div>`}
 
-function vSheet(){const x=t();
+function vSheet(){const x=t();const s2=vSheet2();if(s2)return s2;
  if(S.rec){const r=S.rec;
   return `<div class="sheet"><div data-stop="1"><div class="eyebrow">${x.styles[r.k]}</div><h2 style="font-size:27px;margin:4px 0 10px">${x.recIntro}</h2>
   <div class="card" style="border-color:var(--gold)"><div class="small muted">${x.recOne}</div><div class="verse" style="font-size:23px;font-style:normal">${x.mantraFull}</div></div>
@@ -542,9 +664,9 @@ function applyTheme(){const r=document.documentElement;if(S.theme===0)r.removeAt
 function render(){
  save();
  const x=t();const scr=$(".screen");const st=scr?scr.scrollTop:0;
- const views=[vJapa,vInspire,vAff,vStats,vSet];
- const tabIcons=[I.beads,I.book,I.feather,I.chart,I.gear];
- $("#app").innerHTML=`<header class="top"><div class="brand">${logo}<span>Japa Sakhi</span></div><span class="pill good">${x.offline}</span></header>
+ rollover();const views=[vJapa,vSadhana,vInspire,vAff,vStats,vSet];
+ const tabIcons=[I.beads,SAD[1].ic,I.book,I.feather,I.chart,I.gear];
+ $("#app").innerHTML=`<header class="top"><div class="brand">${logo}<span>Japa Sakhi</span></div><div class="row" style="gap:8px"><span class="pill good">${L("офлайн","offline")}</span>${S.onboard?"":kFab()}</div></header>${updBanner()}
  <main class="screen" id="scr">${views[S.tab]()}</main>
  <nav class="tabs" role="tablist">${x.tabs.map((n,i)=>`<button class="tab" role="tab" aria-selected="${S.tab===i}" data-a="tab" data-v="${i}">${tabIcons[i]}<span>${n}</span></button>`).join("")}</nav>${vSheet()}${vDrive()}${vOnboard()}`;
  $(".screen").scrollTop=st;updateJapa();
@@ -565,8 +687,8 @@ document.addEventListener("click",e=>{
   case"guide":S.onboard=true;S.step=0;render();break;
   case"range":S.range=v;render();break;
   case"beads":S.beads=Math.max(0,S.beads+ +v);render();break;
-  case"beadsadd":{const n=Math.max(1,Math.min(108,+($("#bIn").value)||1));const before=S.rounds+S.beads;S.beads+=n;
-    if(before<S.goal&&S.rounds+S.beads>=S.goal){sGoal();toast(t().goalDone)}else{sRound();toast(t().beads+" +"+n)}render();break}
+  case"beadsadd":{const n=Math.max(1,Math.min(108,+($("#bIn").value)||1));const before=tot();S.beads+=n;
+    if(before<S.goal&&tot()>=S.goal){sGoal();toast(t().goalDone);kSay("goal")}else{sRound();toast(t().beads+" +"+n)}render();break}
   case"mode":S.mode=v;if(v==="tap")setListening(false);else render();break;
   case"listen":setListening(!S.listening);break;
   case"sim":addRep(1);break;
@@ -581,8 +703,8 @@ document.addEventListener("click",e=>{
   case"drive":S.driving=true;if(!S.listening)setListening(true);else render();break;
   case"exitdrive":S.driving=false;render();break;
   case"voices":S.sheet="voices";render();break;
-  case"closesheet":S.sheet=null;render();break;
-  case"rec":micStop();wakeOff();S.listening=false;S.rec={k:v,n:0,on:false,taps:[],peaks:[],msg:""};render();break;
+  case"closesheet":if(S.kirt)kirtanStop();S.sheet=null;render();break;
+  case"rec":micStop();wakeOff();S.listening=false;S.rec={k:v,n:0,on:false,taps:[],peaks:[],pv:[],msg:""};render();break;
   case"rbegin":recBegin();break;
   case"rtap":recTap();break;
   case"rundo":if(S.rec.taps.length){S.rec.taps.pop();S.rec.n=S.rec.taps.length}render();break;
@@ -598,13 +720,14 @@ document.addEventListener("click",e=>{
   case"upd":checkUpdate(false);break;
   case"doupd":applyUpdate();break;
   case"donate":S.sheet="donate";render();break;
+  default:extraClick(a,v,el);
  }
 });
 document.addEventListener("change",e=>{if(e.target.id==="goalIn"){S.goal=Math.max(1,Math.min(108,+e.target.value||16));render()}});
 document.addEventListener("keydown",e=>{if(e.key===" "&&S.tab===0&&S.mode==="tap"&&e.target===document.body){e.preventDefault();addRep(1)}});
 /* ---------- voice sample recording ---------- */
 async function recBegin(){const r=S.rec;r.msg="";
- try{await micStart({cfg:{P:1e9,pauseMs:1e9},onPeak:tm=>{r.peaks.push(tm)}});r.on=true;render()}catch(e){r.msg=micMsg(e);render()}}
+ try{await micStart({cfg:{P:1e9,pauseMs:1e9,strict:0,mode:"rhythm"},onPeak:(tm,v)=>{r.peaks.push(tm);r.pv.push(v)}});r.on=true;render()}catch(e){r.msg=micMsg(e);render()}}
 function recTap(){const r=S.rec;if(!r||!r.on)return;const now=performance.now();if(Mic.core)Mic.core.muteUntil=now+90;r.taps.push(now);r.n=r.taps.length;
  try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}
  if(r.n>=REC_N){recFinish();return}render()}
@@ -616,10 +739,10 @@ function computeProfile(pk,tp){
  const mean=cnt.reduce((a,b)=>a+b,0)/cnt.length,sd=Math.sqrt(cnt.reduce((a,b)=>a+(b-mean)*(b-mean),0)/cnt.length),cv=sd/Math.max(mean,1);
  if(cv>0.45)return{err:"recFailUneven"};
  const g=[];for(let i=1;i<inr.length;i++)g.push(inr[i]-inr[i-1]);g.sort((a,b)=>a-b);const m=g[Math.floor(g.length/2)]||150;
- return{p:{P:+P.toFixed(2),pauseMs:Math.round(Math.max(450,Math.min(1400,m*2.6))),rate:+(inr.length/((te-t0)/1000)).toFixed(2),cv:+cv.toFixed(2)},warn:cv>0.25}}
+ return{p:{P:+P.toFixed(2),pauseMs:Math.round(Math.max(450,Math.min(1400,m*2.6))),rate:+(inr.length/((te-t0)/1000)).toFixed(2),cv:+cv.toFixed(2),ioi:Math.round(m)},warn:cv>0.25}}
 function recFinish(){const r=S.rec;micStop();const res=computeProfile(r.peaks,r.taps);
- if(res.err){r.on=false;r.taps=[];r.peaks=[];r.n=0;r.msg=t()[res.err];render();return}
- S.profiles[r.k]=res.p;S.rec=null;save();toast(t().saved+(res.warn?" · "+t().recWarn:""));render()}
+ if(res.err){r.on=false;r.taps=[];r.peaks=[];r.pv=[];r.n=0;r.msg=t()[res.err];render();return}
+ try{const bt=buildTpl(r,res.p.P);if(bt){res.p.tpl=bt.tpl;res.p.thr=bt.thr}}catch(e){}S.profiles[r.k]=res.p;S.rec=null;save();toast(t().saved+(res.warn?" · "+t().recWarn:""));render()}
 /* ---------- updates ---------- */
 async function checkUpdate(silent){if(!silent){S.upd=t().checking;render()}
  try{const r=await fetch(CONFIG.UPDATE_URL+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();
@@ -627,6 +750,524 @@ async function checkUpdate(silent){if(!silent){S.upd=t().checking;render()}
  catch(e){if(!silent)S.upd=t().noNet}
  if(!silent||S.tab===4)render()}
 async function applyUpdate(){try{const reg=await navigator.serviceWorker.getRegistration();if(reg){navigator.serviceWorker.addEventListener("controllerchange",()=>location.reload());await reg.update();setTimeout(()=>location.reload(),2500)}else location.reload()}catch(e){location.reload()}}
+
+/* ================= v0.3 additions ================= */
+const L=(ru,en)=>S.lang==="ru"?ru:(en===undefined?ru:en);
+const Z=()=>({a:0,b:0,c:0,m:0});
+const tot=()=>S.rounds+S.beads+S.cnt;
+function lnow(){return new Date(Date.now()-S.rm*60000)}
+function today(){return dkey(lnow())}
+function hhmm(min){min=((min%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,"0")+":"+String(min%60).padStart(2,"0")}
+function dv(d){const k=dkey(d);if(k===curDay)return{a:S.rounds,b:S.beads,c:S.cnt,m:S.mind};return Object.assign(Z(),S.hist[k]||{})}
+/* ---------- Jyotish: tithi, sunrise, Vaishnava ekadashi (computed on device) ---------- */
+const Jy=(function(){
+ const R=Math.PI/180;
+ const norm=x=>{x%=360;return x<0?x+360:x};
+ const T=jd=>(jd-2451545)/36525;
+ const jdMs=ms=>ms/86400000+2440587.5;
+ function sunLon(jd){const t=T(jd);const L0=280.46646+36000.76983*t+0.0003032*t*t;const M=(357.52911+35999.05029*t-0.0001537*t*t)*R;
+  const C=(1.914602-0.004817*t-0.000014*t*t)*Math.sin(M)+(0.019993-0.000101*t)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  const om=(125.04-1934.136*t)*R;return norm(L0+C-0.00569-0.00478*Math.sin(om))}
+ const MT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487],[2,1,0,-2,-399],[0,0,2,-2,-381],[1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],[0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]];
+ function moonLon(jd){const t=T(jd),t2=t*t,t3=t2*t,t4=t3*t;
+  const Lp=norm(218.3164477+481267.88123421*t-0.0015786*t2+t3/538841-t4/65194000);
+  const D=norm(297.8501921+445267.1114034*t-0.0018819*t2+t3/545868-t4/113065000)*R;
+  const M=norm(357.5291092+35999.0502909*t-0.0001536*t2+t3/24490000)*R;
+  const Mp=norm(134.9633964+477198.8675055*t+0.0087414*t2+t3/69699-t4/14712000)*R;
+  const F=norm(93.2720950+483202.0175233*t-0.0036539*t2-t3/3526000+t4/863310000)*R;
+  const A1=norm(119.75+131.849*t)*R,A2=norm(53.09+479264.290*t)*R,E=1-0.002516*t-0.0000074*t2;
+  let s=0;for(let i=0;i<MT.length;i++){const q=MT[i];const am=Math.abs(q[1]);const e=am===1?E:am===2?E*E:1;s+=q[4]*e*Math.sin(q[0]*D+q[1]*M+q[2]*Mp+q[3]*F)}
+  s+=3958*Math.sin(A1)+1962*Math.sin(Lp*R-F)+318*Math.sin(A2);
+  return norm(Lp+s/1e6)}
+ const phase=ms=>{const jd=jdMs(ms);return norm(moonLon(jd)-sunLon(jd))};
+ const tithiNum=ms=>Math.floor(phase(ms)/12)+1;
+ const ayan=ms=>23.853+(jdMs(ms)-2451545)/365.25*0.013969;
+ const wrap=x=>norm(x+180)-180;
+ /* time when phase reaches target (deg), searching near guess ms */
+ function solvePhase(target,guess){let t=guess;for(let i=0;i<12;i++){const d=wrap(target-phase(t));t+=d/12.19*86400000;if(Math.abs(d)<0.0005)break}return t}
+ function tithiEnd(ms){const p=phase(ms);const next=(Math.floor(p/12)+1)*12;return solvePhase(norm(next),ms+(wrap(next-p))/12.19*86400000)}
+ function prevNewMoon(ms){const p=phase(ms);return solvePhase(0,ms-p/12.19*86400000)}
+ function nextNewMoon(ms){const p=phase(ms);return solvePhase(0,ms+(360-p)/12.19*86400000)}
+ function sunrise(y,m,d,lat,lon){
+  const noonUt=Date.UTC(y,m-1,d,12,0,0)-lon/15*3600000;let ut=noonUt-6*3600000;
+  for(let k=0;k<3;k++){const jd=jdMs(ut),t=T(jd);
+   const L0=280.46646+36000.76983*t+0.0003032*t*t,M=(357.52911+35999.05029*t-0.0001537*t*t),e=0.016708634-t*(0.000042037+0.0000001267*t);
+   const Cc=(1.914602-0.004817*t-0.000014*t*t)*Math.sin(M*R)+(0.019993-0.000101*t)*Math.sin(2*M*R)+0.000289*Math.sin(3*M*R);
+   const om=125.04-1934.136*t,lam=(L0+Cc)-0.00569-0.00478*Math.sin(om*R);
+   const e0=23+(26+(21.448-t*(46.815+t*(0.00059-t*0.001813)))/60)/60,eps=e0+0.00256*Math.cos(om*R);
+   const dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R)),yy=Math.tan(eps*R/2)**2;
+   const eq=4/R*(yy*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*yy*Math.sin(M*R)*Math.cos(2*L0*R)-0.5*yy*yy*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R));
+   let c=Math.cos(90.833*R)/(Math.cos(lat*R)*Math.cos(dec))-Math.tan(lat*R)*Math.tan(dec);c=Math.max(-1,Math.min(1,c));
+   const ha=Math.acos(c)/R;const minutes=720-4*(lon+ha)-eq;
+   ut=Date.UTC(y,m-1,d,0,0,0)+minutes*60000;
+  }
+  return ut}
+ const MONTHS=["Chaitra","Vaishakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashvina","Kartika","Margashirsha","Pausha","Magha","Phalguna"];
+ const SIGN2MONTH={11:0,0:1,1:2,2:3,3:4,4:5,5:6,6:7,7:8,8:9,9:10,10:11};
+ const NAMES=[["Kamada","Varuthini"],["Mohini","Apara"],["Pandava Nirjala","Yogini"],["Sayana","Kamika"],["Pavitropana","Annada"],["Parshva","Indira"],["Pashankusha","Rama"],["Utthana","Utpanna"],["Mokshada","Saphala"],["Putrada","Shat Tila"],["Bhaimi","Vijaya"],["Amalaki","Papamochani"]];
+ const sidSign=ms=>Math.floor(norm(sunLon(jdMs(ms))-ayan(ms))/30);
+ function ekName(ms,krishna){const n1=prevNewMoon(ms+3600000*6);const n1b=prevNewMoon(ms);
+  const nm=n1b;const n2=nextNewMoon(nm+86400000);const s1=sidSign(nm+60000),s2=sidSign(n2-60000);
+  if(s1===s2)return krishna?"Parama":"Padmini";
+  return NAMES[SIGN2MONTH[s1]][krishna?1:0]}
+ /* find Vaishnava ekadashi fasting days in [startMs,endMs], tz = IANA name */
+ function localParts(ms,tz){const f=new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms));const a=f.split("-");return[+a[0],+a[1],+a[2]]}
+ function ekadashis(startMs,endMs,lat,lon,tz){
+  const days=[];let cur=startMs-86400000;const lim=endMs+3*86400000;let guard=0;
+  let [y,m,d]=localParts(cur,tz);let key=Date.UTC(y,m-1,d);
+  while(key<=lim&&guard++<800){const dt=new Date(key);const yy=dt.getUTCFullYear(),mm=dt.getUTCMonth()+1,dd=dt.getUTCDate();
+   const sr=sunrise(yy,mm,dd,lat,lon);days.push({y:yy,m:mm,d:dd,sr,ts:tithiNum(sr),ta:tithiNum(sr-96*60000)});key+=86400000}
+  const set={};
+  for(let i=0;i<days.length-1;i++){const a=days[i],b=days[i+1];const ek=x=>x===11||x===26;
+   if(ek(a.ts)){const viddha=(a.ta===10||a.ta===25);
+    if(!viddha){if(ek(b.ts))continue;if((b.ts===12||b.ts===27)&&(b.ta===11||b.ta===26))set[i+1]=1;else set[i]=1}else set[i+1]=1}
+   else if((a.ts===10||a.ts===25)&&(b.ts===12||b.ts===27))set[i+1]=1}
+  const out=[];Object.keys(set).map(Number).sort((p,q)=>p-q).forEach(i=>{const dd=days[i];if(!dd||dd.sr<startMs-86400000||dd.sr>endMs)return;
+   const krishna=dd.ts>=16||(dd.ts===12&&false);
+   const ekt=(dd.ts===11||dd.ts===26)?dd.ts:(i>0&&(days[i-1].ts===11||days[i-1].ts===26)?days[i-1].ts:dd.ts===12?11:26);
+   const kr=(ekt===26)||(dd.ts>=27)||(dd.ts===26);
+   const next=days[i+1];const srN=next?next.sr:dd.sr+86400000;
+   const dvEnd=tithiEnd(srN+60000),len=(()=>{const ss=sunset(dd.y,dd.m,dd.d,lat,lon,dd.sr);return ss-dd.sr})();
+   out.push({y:dd.y,m:dd.m,d:dd.d,sr:dd.sr,name:ekName(dd.sr-12*3600000*(dd.ts===12||dd.ts===27?2:1),kr),krishna:kr,paranStart:srN,paranEnd:Math.min(srN+len/3,dvEnd)})});
+  return out}
+ function sunset(y,m,d,lat,lon,sr){/* symmetric estimate around solar noon */
+  const noonUt=Date.UTC(y,m-1,d,12,0,0)-lon/15*3600000;const guess=noonUt;return sr+2*(guess-sr)}
+ return{sunLon,moonLon,phase,tithiNum,tithiEnd,sunrise,ekadashis,prevNewMoon,nextNewMoon,sidSign}
+})();
+
+/* ---------- regions ---------- */
+const REG=[
+["Москва","Moscow",55.7558,37.6173,"Europe/Moscow"],["Санкт-Петербург","Saint Petersburg",59.9343,30.3351,"Europe/Moscow"],["Краснодар","Krasnodar",45.0355,38.9753,"Europe/Moscow"],["Сочи","Sochi",43.5855,39.7231,"Europe/Moscow"],["Казань","Kazan",55.7887,49.1221,"Europe/Moscow"],["Нижний Новгород","Nizhny Novgorod",56.3269,44.0059,"Europe/Moscow"],["Ростов-на-Дону","Rostov-on-Don",47.2357,39.7015,"Europe/Moscow"],["Воронеж","Voronezh",51.6720,39.1843,"Europe/Moscow"],["Калининград","Kaliningrad",54.7104,20.4522,"Europe/Kaliningrad"],["Самара","Samara",53.1959,50.1002,"Europe/Samara"],["Екатеринбург","Yekaterinburg",56.8389,60.6057,"Asia/Yekaterinburg"],["Челябинск","Chelyabinsk",55.1644,61.4368,"Asia/Yekaterinburg"],["Омск","Omsk",54.9885,73.3242,"Asia/Omsk"],["Новосибирск","Novosibirsk",55.0084,82.9357,"Asia/Novosibirsk"],["Красноярск","Krasnoyarsk",56.0153,92.8932,"Asia/Krasnoyarsk"],["Иркутск","Irkutsk",52.2978,104.2964,"Asia/Irkutsk"],["Хабаровск","Khabarovsk",48.4802,135.0719,"Asia/Vladivostok"],["Владивосток","Vladivostok",43.1155,131.8855,"Asia/Vladivostok"],
+["Киев","Kyiv",50.4501,30.5234,"Europe/Kyiv"],["Минск","Minsk",53.9006,27.5590,"Europe/Minsk"],["Кишинёв","Chisinau",47.0105,28.8638,"Europe/Chisinau"],["Тбилиси","Tbilisi",41.7151,44.8271,"Asia/Tbilisi"],["Ереван","Yerevan",40.1792,44.4991,"Asia/Yerevan"],["Баку","Baku",40.4093,49.8671,"Asia/Baku"],["Ташкент","Tashkent",41.2995,69.2401,"Asia/Tashkent"],["Алматы","Almaty",43.2389,76.8897,"Asia/Almaty"],["Астана","Astana",51.1694,71.4491,"Asia/Almaty"],["Бишкек","Bishkek",42.8746,74.5698,"Asia/Bishkek"],
+["Рига","Riga",56.9496,24.1052,"Europe/Riga"],["Вильнюс","Vilnius",54.6872,25.2797,"Europe/Vilnius"],["Таллин","Tallinn",59.4370,24.7536,"Europe/Tallinn"],["Варшава","Warsaw",52.2297,21.0122,"Europe/Warsaw"],["Берлин","Berlin",52.52,13.405,"Europe/Berlin"],["Лондон","London",51.5074,-0.1278,"Europe/London"],["Париж","Paris",48.8566,2.3522,"Europe/Paris"],["Мадрид","Madrid",40.4168,-3.7038,"Europe/Madrid"],["Рим","Rome",41.9028,12.4964,"Europe/Rome"],["Прага","Prague",50.0755,14.4378,"Europe/Prague"],["Афины","Athens",37.9838,23.7275,"Europe/Athens"],["Стамбул","Istanbul",41.0082,28.9784,"Europe/Istanbul"],["Тель-Авив","Tel Aviv",32.0853,34.7818,"Asia/Jerusalem"],["Дубай","Dubai",25.2048,55.2708,"Asia/Dubai"],
+["Нью-Дели","New Delhi",28.6139,77.2090,"Asia/Kolkata"],["Вриндаван","Vrindavan",27.5800,77.7000,"Asia/Kolkata"],["Маяпур","Mayapur",23.4300,88.3900,"Asia/Kolkata"],["Мумбаи","Mumbai",19.0760,72.8777,"Asia/Kolkata"],["Бангкок","Bangkok",13.7563,100.5018,"Asia/Bangkok"],["Денпасар (Бали)","Denpasar (Bali)",-8.6705,115.2126,"Asia/Makassar"],["Пекин","Beijing",39.9042,116.4074,"Asia/Shanghai"],["Токио","Tokyo",35.6762,139.6503,"Asia/Tokyo"],["Сидней","Sydney",-33.8688,151.2093,"Australia/Sydney"],
+["Нью-Йорк","New York",40.7128,-74.0060,"America/New_York"],["Чикаго","Chicago",41.8781,-87.6298,"America/Chicago"],["Лос-Анджелес","Los Angeles",34.0522,-118.2437,"America/Los_Angeles"],["Торонто","Toronto",43.6532,-79.3832,"America/Toronto"],["Мехико","Mexico City",19.4326,-99.1332,"America/Mexico_City"],["Сан-Паулу","Sao Paulo",-23.5505,-46.6333,"America/Sao_Paulo"],["Буэнос-Айрес","Buenos Aires",-34.6037,-58.3816,"America/Argentina/Buenos_Aires"]];
+function geoName(g){return g.name||(g.lat.toFixed(2)+", "+g.lon.toFixed(2))}
+/* ---------- calendar: ekadashi + festivals (computed on the device) ---------- */
+const FEST=[
+ {id:"ramanavami",ru:"Рама-навами",en:"Rama Navami",mo:0,ti:9,pv:"noon"},
+ {id:"nrisimha",ru:"Нрисимха-чатурдаши",en:"Nrisimha Chaturdashi",mo:1,ti:14,pv:"sunset"},
+ {id:"ratha",ru:"Ратха-ятра",en:"Ratha-yatra",mo:3,ti:2,pv:"sunrise"},
+ {id:"janma",ru:"Кришна-джанмаштами",en:"Krishna Janmashtami",mo:4,ti:23,pv:"midnight"},
+ {id:"radha",ru:"Радхаштами",en:"Radhashtami",mo:5,ti:8,pv:"noon"},
+ {id:"dipa",ru:"Дипавали",en:"Dipavali",mo:6,ti:30,pv:"sunset"},
+ {id:"govardhan",ru:"Говардхана-пуджа",en:"Govardhana Puja",mo:7,ti:1,pv:"sunrise"},
+ {id:"nityananda",ru:"Нитьянанда-трайодаши",en:"Nityananda Trayodashi",mo:10,ti:13,pv:"sunrise"},
+ {id:"gaura",ru:"Гаура-пурнима",en:"Gaura Purnima",mo:11,ti:15,pv:"sunset"}];
+function localYMD(ms,tz){const f=new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms)).split("-");return[+f[0],+f[1],+f[2]]}
+function festivals(startMs,endMs,g){
+ const out=[];let [y,m,d]=localYMD(startMs-86400000,g.tz);let key=Date.UTC(y,m-1,d);const lim=endMs+86400000;const days=[];
+ while(key<=lim){const dt=new Date(key);const yy=dt.getUTCFullYear(),mm=dt.getUTCMonth()+1,dd=dt.getUTCDate();
+  const sr=Jy.sunrise(yy,mm,dd,g.lat,g.lon);const noon=Date.UTC(yy,mm-1,dd,12)-g.lon/15*3600000;
+  days.push({y:yy,m:mm,d:dd,sr,pv:{sunrise:sr+60000,noon:noon,sunset:2*noon-sr-60000,midnight:noon+12*3600000}});key+=86400000}
+ days.forEach(dd=>{dd.nm=Jy.prevNewMoon(dd.pv.sunrise);dd.mon=(Jy.sidSign(dd.nm+60000)+1)%12;dd.win=Math.round(dd.nm/86400000)});
+ FEST.forEach(f=>{const wins={};days.forEach(dd=>{if(dd.mon===f.mo)(wins[dd.win]=wins[dd.win]||[]).push(dd)});
+  Object.keys(wins).forEach(w=>{const ds=wins[w];let hit=ds.find(dd=>Jy.tithiNum(dd.pv[f.pv])===f.ti)||ds.find(dd=>Jy.tithiNum(dd.pv.sunrise)===f.ti);
+   if(hit)out.push({id:f.id,ru:f.ru,en:f.en,y:hit.y,m:hit.m,d:hit.d})})});
+ /* Nandotsava / Prabhupada Vyasa-puja is the day after Janmashtami */
+ out.filter(e=>e.id==="janma").forEach(e=>{const n=new Date(Date.UTC(e.y,e.m-1,e.d+1));out.push({id:"nandotsava",ru:"Нандотсава (день явления Шрилы Прабхупады)",en:"Nandotsava (Srila Prabhupada's appearance)",y:n.getUTCFullYear(),m:n.getUTCMonth()+1,d:n.getUTCDate()})});
+ return out.filter(e=>Date.UTC(e.y,e.m-1,e.d)>=startMs-86400000&&Date.UTC(e.y,e.m-1,e.d)<=endMs).sort((a,b)=>Date.UTC(a.y,a.m-1,a.d)-Date.UTC(b.y,b.m-1,b.d))}
+let calCache={key:"",ek:[],fe:[]};
+function calc(){if(!S.geo)return{ek:[],fe:[]};const g=S.geo;const key=g.lat+","+g.lon+","+g.tz+","+curDay;if(calCache.key===key)return calCache;
+ const t0=Date.now()-86400000,t1=Date.now()+400*86400000;let ek=[],fe=[];
+ try{ek=Jy.ekadashis(t0,t1,g.lat,g.lon,g.tz)}catch(e){}try{fe=festivals(t0,t1,g)}catch(e){}
+ calCache={key,ek,fe};return calCache}
+function ymdKey(o){return o.y+"-"+String(o.m).padStart(2,"0")+"-"+String(o.d).padStart(2,"0")}
+function daysUntil(o){const n=lnow();const a=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((Date.UTC(o.y,o.m-1,o.d)-a)/86400000)}
+function fmtD(o){return new Date(Date.UTC(o.y,o.m-1,o.d,12)).toLocaleDateString(S.lang==="ru"?"ru-RU":"en-GB",{weekday:"short",day:"numeric",month:"long",timeZone:"UTC"})}
+function fmtT(ms){return new Intl.DateTimeFormat(S.lang==="ru"?"ru-RU":"en-GB",{hour:"2-digit",minute:"2-digit",timeZone:S.geo.tz}).format(new Date(ms))}
+const EKRU={"Kamada":"Камада","Varuthini":"Варутхини","Mohini":"Мохини","Apara":"Апара","Pandava Nirjala":"Пандава-ниржала","Yogini":"Йогини","Sayana":"Шаяна","Kamika":"Камика","Pavitropana":"Павитропана","Annada":"Аннада","Parshva":"Паршва","Indira":"Индира","Pashankusha":"Пашанкуша","Rama":"Рама","Utthana":"Уттхана","Utpanna":"Утпанна","Mokshada":"Мокшада","Saphala":"Сапхала","Putrada":"Путрада","Shat Tila":"Шат-тила","Bhaimi":"Бхаими","Vijaya":"Виджая","Amalaki":"Амалаки","Papamochani":"Папамочани","Padmini":"Падмини","Parama":"Парама"};
+const ekName=e=>S.lang==="ru"?(EKRU[e.name]||e.name):e.name;
+function calToday(){/* what is today / tomorrow in the user's region */
+ const c=calc(),k0=today(),n=lnow(),t1=dkey(new Date(n.getTime()+86400000));const r=[];
+ c.ek.forEach(e=>{const k=ymdKey(e);if(k===k0)r.push({day:0,kind:"ek",e});else if(k===t1)r.push({day:1,kind:"ek",e})});
+ c.fe.forEach(e=>{const k=ymdKey(e);if(k===k0)r.push({day:0,kind:"fe",e});else if(k===t1)r.push({day:1,kind:"fe",e})});return r}
+function vBanner(){if(!S.geo)return"";const r=calToday();if(!r.length)return"";
+ return r.map(o=>{const nm=o.kind==="ek"?(L("Экадаши","Ekadashi")+" · "+ekName(o.e)):(S.lang==="ru"?o.e.ru:o.e.en);
+  const when=o.day===0?L("Сегодня","Today"):L("Завтра","Tomorrow");
+  const tip=o.kind==="ek"?(o.day===0?L("Хороший день, чтобы прочитать дополнительные круги.","A good day to chant extra rounds."):L("Завтра можно прочитать дополнительные круги.","Tomorrow you can chant extra rounds.")):L("Хари бол!","Hari bol!");
+  return `<div class="note" style="border-left-color:var(--accent)"><b>${when}: ${esc(nm)}.</b> ${tip}${o.kind==="ek"&&o.day===0?`<br><span class="small">${L("Парана","Parana")}: ${fmtT(o.e.paranStart)}–${fmtT(o.e.paranEnd)}</span>`:""}</div>`}).join("")}
+/* ---------- reminders: .ics file + best-effort in-app notifications ---------- */
+function icsEsc(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function icsDate(o,add){const d=new Date(Date.UTC(o.y,o.m-1,o.d+(add||0)));return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")}
+function buildIcs(){const c=calc();const ev=[];const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+ const alarm=(trig,txt)=>["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(txt),"TRIGGER:"+trig,"END:VALARM"];
+ if(S.rem.ek)c.ek.forEach(e=>{const nm="Экадаши · "+(EKRU[e.name]||e.name);
+  ev.push(["BEGIN:VEVENT","UID:ek-"+ymdKey(e)+"@japasakhi","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+icsDate(e),"DTEND;VALUE=DATE:"+icsDate(e,1),"SUMMARY:"+icsEsc(nm),
+   "DESCRIPTION:"+icsEsc("Парана: "+fmtT(e.paranStart)+"–"+fmtT(e.paranEnd)+" ("+S.geo.tz+"). Можно прочитать дополнительные круги."),...alarm("-PT5H","Завтра экадаши: "+(EKRU[e.name]||e.name)),...alarm("PT6H","Сегодня экадаши. Хари бол!"),"END:VEVENT"].join("\r\n"))});
+ if(S.rem.fest)c.fe.forEach(e=>{ev.push(["BEGIN:VEVENT","UID:fe-"+e.id+ymdKey(e)+"@japasakhi","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+icsDate(e),"DTEND;VALUE=DATE:"+icsDate(e,1),"SUMMARY:"+icsEsc(e.ru),"DESCRIPTION:"+icsEsc("Дата рассчитана приложением, сверьте с календарём вашего храма."),...alarm("-PT3H",e.ru+" завтра"),"END:VEVENT"].join("\r\n"))});
+ if(S.rem.japa){const [h,mi]=S.rem.jt.split(":");const t0=lnow();const ds=t0.getFullYear()+String(t0.getMonth()+1).padStart(2,"0")+String(t0.getDate()).padStart(2,"0");
+  ev.push(["BEGIN:VEVENT","UID:japa-daily@japasakhi","DTSTAMP:"+stamp,"DTSTART:"+ds+"T"+h+mi+"00","DTEND:"+ds+"T"+h+mi+"00","RRULE:FREQ=DAILY","SUMMARY:"+icsEsc("Время джапы"),"DESCRIPTION:"+icsEsc(pickK("remind")),...alarm("PT0M","Время джапы. "+pickK("remind")),"END:VEVENT"].join("\r\n"))}
+ return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Japa Sakhi//RU\r\nCALSCALE:GREGORIAN\r\n"+ev.join("\r\n")+"\r\nEND:VCALENDAR\r\n"}
+function saveFile(name,text,mime){try{const b=new Blob([text],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500);return true}catch(e){return false}}
+function exportIcs(){if(!S.geo){toast(L("Сначала выберите регион","Choose a region first"));return}if(!(S.rem.japa||S.rem.ek||S.rem.fest)){toast(L("Включите хотя бы одно напоминание","Turn on at least one reminder"));return}
+ if(saveFile("japa-sakhi-reminders.ics",buildIcs(),"text/calendar"))toast(L("Файл готов: откройте его, и календарь добавит события","File ready: open it to add the events"));else toast(L("Не удалось сохранить файл","Could not save the file"))}
+async function askNotify(){try{if(!("Notification" in window)){toast(L("Браузер не поддерживает уведомления","Notifications are not supported"));return}const p=await Notification.requestPermission();S.rem.perm=p;save();render()}catch(e){}}
+function notify(title,body,tag){try{if(!("Notification" in window)||Notification.permission!=="granted")return;
+ navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.showNotification)r.showNotification(title,{body,tag,icon:"icon-192.png",badge:"icon-192.png"});else new Notification(title,{body,tag,icon:"icon-192.png"})}).catch(()=>{})}catch(e){}}
+function tickReminders(){let sent={};try{sent=JSON.parse(localStorage.getItem("jp-sent")||"{}")}catch(e){}
+ const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),dk=dkey(n);let ch=false;
+ const once=(k,fn)=>{if(!sent[k]){sent[k]=Date.now();ch=true;fn()}};
+ if(S.rem.japa&&hm>=S.rem.jt&&hm<hhmm(parseInt(S.rem.jt.slice(0,2))*60+parseInt(S.rem.jt.slice(3))+30))once("j"+dk,()=>notify("Japa Sakhi",pickK("remind"),"japa"));
+ if(S.geo&&S.rem.ek&&hm>="19:00"&&hm<"20:00"){const t1=dkey(new Date(n.getTime()+86400000));const e=calc().ek.find(e=>ymdKey(e)===t1);if(e)once("e"+t1,()=>notify(L("Завтра экадаши","Ekadashi tomorrow"),ekName(e)+". "+pickK("ek"),"ek"))}
+ if(S.geo&&S.rem.fest&&hm>="19:00"&&hm<"20:00"){const t1=dkey(new Date(n.getTime()+86400000));const e=calc().fe.find(e=>ymdKey(e)===t1);if(e)once("f"+t1,()=>notify(S.lang==="ru"?e.ru:e.en,L("Завтра. Хари бол!","Tomorrow. Hari bol!"),"fest"))}
+ if(ch){const ks=Object.keys(sent).sort().slice(-60),o={};ks.forEach(k=>o[k]=sent[k]);try{localStorage.setItem("jp-sent",JSON.stringify(o))}catch(e){}}}
+/* ---------- microphones (headset / bluetooth) ---------- */
+S.devs=[];
+async function refreshDevs(){try{const l=await navigator.mediaDevices.enumerateDevices();S.devs=l.filter(d=>d.kind==="audioinput").map(d=>({id:d.deviceId,label:d.label||""}))}catch(e){S.devs=[]}render()}
+/* ---------- cloud (Google Sheets via your own Apps Script) ---------- */
+function cloudRows(){const keys=new Set([...Object.keys(S.hist),...Object.keys(S.sad.log),curDay]);const rows=[];
+ keys.forEach(k=>{const v=k===curDay?{a:S.rounds,b:S.beads,c:S.cnt,m:S.mind}:Object.assign(Z(),S.hist[k]||{});const s=Object.keys(S.sad.log[k]||{}).filter(i=>S.sad.log[k][i]);
+  if(v.a||v.b||v.c||v.m||s.length)rows.push({d:k,a:v.a||0,b:v.b||0,c:v.c||0,m:v.m||0,s})});return rows.sort((p,q)=>p.d<q.d?-1:1)}
+async function cloudPush(silent){const c=S.cloud;if(!c.url||!c.email){if(!silent)toast(L("Укажите адрес скрипта и e-mail","Enter script URL and e-mail"));return}
+ try{await fetch(c.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({email:c.email.trim().toLowerCase(),rows:cloudRows()})});c.last=new Date().toISOString();save();if(!silent){toast(L("Отправлено в таблицу","Sent to the sheet"));render()}}
+ catch(e){if(!silent)toast(L("Нет сети","No network"))}}
+async function cloudPull(){const c=S.cloud;if(!c.url||!c.email){toast(L("Укажите адрес скрипта и e-mail","Enter script URL and e-mail"));return}
+ try{const r=await fetch(c.url+(c.url.includes("?")?"&":"?")+"email="+encodeURIComponent(c.email.trim().toLowerCase())+"&t="+Date.now());const j=await r.json();let n=0;
+  (j.rows||[]).forEach(w=>{if(!w.d)return;const cur=Object.assign(Z(),S.hist[w.d]||{});if(w.d===curDay){S.rounds=Math.max(S.rounds,+w.a||0);S.beads=Math.max(S.beads,+w.b||0);S.cnt=Math.max(S.cnt,+w.c||0);S.mind=Math.max(S.mind,+w.m||0)}
+   else S.hist[w.d]={a:Math.max(cur.a,+w.a||0),b:Math.max(cur.b,+w.b||0),c:Math.max(cur.c,+w.c||0),m:Math.max(cur.m,+w.m||0)};
+   if(w.s&&w.s.length){S.sad.log[w.d]=S.sad.log[w.d]||{};(Array.isArray(w.s)?w.s:String(w.s).split(",")).forEach(i=>{if(i)S.sad.log[w.d][i]=1})}n++});
+  save();toast(L("Загружено дней: ","Days loaded: ")+n);render()}catch(e){toast(L("Не удалось загрузить","Could not load"))}}
+
+/* ---------- Little Krishna: phrases ---------- */
+const K={
+hello:["Ты пришёл! Я так ждал.","Хари бол! Рад тебя видеть.","Ты ещё не читал мои имена, а я так жду твоего служения.","Начнём с имени? Я здесь."],
+back:["Я скучал. Ничего страшного, начни с одного круга.","Ты вернулся! Я никуда не уходил.","Не переживай. Возвращайся тихонько, я рад."],
+start:["Как я люблю, когда ты мне поёшь!","Где моё имя, там и я.","Когда ты читаешь мои имена внимательно, я откликаюсь."],
+round:["Какой молодец!","Ещё один круг. Я слышал каждое имя.","Мне так приятно, когда ты поёшь."],
+mind:["Внимательный круг. Я откликаюсь, когда ты слушаешь моё имя.","Вот это внимание! Спасибо."],
+goal:["Цель дня выполнена! Спасибо, твои усилия уже приняты.","Твоё старание — моя радость.","Сегодня ты порадовал меня."],
+over:["Больше плана! Я так люблю, когда ты поёшь.","Ты превзошёл свою планку. Мне очень приятно."],
+miss:["Что-то не получилось? Ничего страшного, завтра новый день.","Я люблю тебя просто так, даже если сегодня круги не сложились.","Твоё старание — моя радость. Даже один круг принят."],
+level:["Действуй со своего уровня. Будь собой, я так это люблю!","Я дорожу твоей свободной волей.","Я люблю тебя просто так.","Помни: мы с Радхой любим тебя."],
+offer:["Делай всё как подношение Мне. Это и есть совершенство.","Спасибо за твои усилия, они уже приняты."],
+japa:["Когда ты читаешь мои имена внимательно, я откликаюсь.","Где моё имя, там и я.","Мне так приятно, когда ты поёшь."],
+arati:["Мангала-арати! Делай всё как подношение Мне, и это совершенство.","Ты встал ради Меня. Я так это ценю."],
+tilaka:["Твоя тилака радует меня.","Как я люблю, когда чисто!"],
+bath:["Тёплая вода, чистое тело, спокойный ум. Просто продолжай."],
+prasad:["Бурфи хочешь?","Только прасад. Я так это ценю.","Как будет возможность, приготовь мне что-то вкусное."],
+books:["Как хорошо, что ты читаешь книги Прабхупады!","Читай не торопясь, я слушаю вместе с тобой."],
+lecture:["Слушать о Моих играх так хорошо!"],
+kirtan:["Спой для меня киртан!","Какая красота! Я танцую."],
+deity:["Спасибо, что позаботился о Божествах."],
+seva:["Я очень ценю служение вайшнавам.","Служа вайшнавам, ты радуешь меня.","Не критикуй вайшнавов, они мне так дороги."],
+rise:["Ранний подъём ради Меня. Спасибо!"],
+ekadashi:["Сегодня экадаши. Можно прочитать больше кругов!","Завтра экадаши. Приготовься порадовать Меня именами."],
+ek:["Экадаши рядом. Это хороший день для лишних кругов."],
+remind:["Ты ещё не читал мои имена, а я так жду твоего служения.","Я жду твою джапу. Хоть один круг?","Время имён. Я здесь."],
+idle:["Тсс… я подкрался.","Бурфи хочешь?","Помни: я люблю тебя просто так.","Ку-ку!","Где моё имя, там и я."],
+fed:["Ммм, бурфи!","Вкусно! Спасибо.","Ещё кусочек?"],
+full:["Больше не буду, у меня уже животик!","Ой, всё. Я теперь как шарик!"],
+garland:["Какая красивая гирлянда! Спасибо.","Ты надел на меня гирлянду, и я танцую!"],
+sleep:["Спокойной ночи. Пусть тебе приснится Вриндаван."]};
+const KW={japa:"japa",arati:"arati",tilaka:"tilaka",bath:"bath",prasad:"prasad",books:"books",lecture:"lecture",kirtan:"kirtan",deity:"deity",seva:"seva",rise:"rise",ekadashi:"ekadashi",mind:"mind"};
+function pickK(ev){const a=K[ev]||K.hello;return a[Math.floor(Math.random()*a.length)]}
+const KSCN={start:"flute",round:"wave",goal:"dance",over:"dance",mind:"wave",hello:"wave",back:"wave",idle:null,arati:"flute",prasad:"burfi",fed:"burfi",offer:"wave",level:"wave",miss:"care",garland:"dance"};
+const KMOOD={start:"smile",round:"joy",goal:"joy",over:"joy",mind:"love",hello:"joy",back:"love",miss:"care",fed:"joy",full:"full",garland:"love",sleep:"sleepy",idle:"wink"};
+function kSvg(o){o=o||{};const sc=o.scene||"idle",mo=o.mood||"smile",bl=Math.min(16,o.belly||0),gar=o.gar,crop=o.crop;
+ const B="#3F6FB5",Y="#F2C230",PK="#F28FA9",INK="#1b1b2f";
+ const eo=(x,r)=>`<g class="k-eye"><ellipse cx="${x}" cy="80" rx="${r||7.5}" ry="${(r||7.5)+1.5}" fill="#fff"/><circle cx="${x+1}" cy="81" r="4.6" fill="${INK}"/><circle cx="${x+2.6}" cy="79" r="1.6" fill="#fff"/></g>`;
+ const eh=x=>`<path d="M${x-8} 82q8-11 16 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+ const ec=x=>`<path d="M${x-8} 80q8 7 16 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const heart=x=>`<path d="M${x} 90c-10-7-10-15-4-15 3 0 4 2 4 3 0-1 1-3 4-3 6 0 6 8-4 15z" fill="#E0457B"/>`;
+ let eyes,mouth;
+ switch(mo){case"joy":eyes=eh(94)+eh(126);mouth=`<path d="M92 99q18 24 36 0z" fill="#7a1f3d"/><path d="M100 111q10 7 20 0" fill="#F28FA9"/>`;break;
+  case"wink":eyes=eo(94)+eh(126);mouth=`<path d="M94 100q16 14 32 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;break;
+  case"wow":eyes=eo(94,9)+eo(126,9);mouth=`<ellipse cx="110" cy="107" rx="7" ry="9" fill="#7a1f3d"/>`;break;
+  case"sleepy":eyes=ec(94)+ec(126);mouth=`<path d="M100 104q10 6 20 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><text x="150" y="52" font-size="20" fill="#93B0AE" font-family="sans-serif">z z</text>`;break;
+  case"love":eyes=heart(94)+heart(126);mouth=`<path d="M94 100q16 16 32 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;break;
+  case"full":eyes=eh(94)+eh(126);mouth=`<path d="M100 104q10 6 20 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;break;
+  case"care":eyes=eo(94)+eo(126);mouth=`<path d="M98 102q12 10 24 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M84 66q10-6 20-2M136 66q-10-6-20-2" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;break;
+  default:eyes=eo(94)+eo(126);mouth=`<path d="M94 100q16 15 32 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`}
+ const cheek=(mo==="full"?14:9);
+ const limb=d=>`<path d="${d}" stroke="${B}" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+ let arms="",props="",front="";
+ switch(sc){
+  case"flute":arms=limb("M80 146Q78 124 100 112")+limb("M140 146Q142 124 122 110");props=`<g class="fl"><rect x="62" y="104" width="104" height="8" rx="4" fill="#8B5A2B" transform="rotate(-6 110 108)"/><circle cx="118" cy="105" r="1.6" fill="#3b2410"/><circle cx="130" cy="104" r="1.6" fill="#3b2410"/><circle cx="142" cy="103" r="1.6" fill="#3b2410"/></g>`;break;
+  case"wave":arms=limb("M80 150Q70 176 76 196")+limb("M140 146Q170 130 176 94")+`<g class="wv"><circle cx="177" cy="88" r="9" fill="${B}"/></g>`;break;
+  case"burfi":arms=limb("M80 150Q70 176 76 196")+limb("M140 148Q160 130 146 108");props=`<g><rect x="136" y="96" width="22" height="16" rx="3" fill="#F6D48A" stroke="#D9A520" stroke-width="1.5"/><circle cx="142" cy="102" r="1.3" fill="#C0C0C0"/><circle cx="150" cy="106" r="1.3" fill="#C0C0C0"/></g>`;break;
+  case"pot":arms=limb("M82 146Q86 176 100 182")+limb("M138 146Q134 176 120 182");props=`<g><ellipse cx="110" cy="190" rx="26" ry="20" fill="#B5651D"/><ellipse cx="110" cy="176" rx="20" ry="7" fill="#F8F4E6"/><circle cx="104" cy="171" r="6" fill="#fff"/></g>`;break;
+  case"hill":arms=limb("M80 150Q70 176 76 196")+limb("M140 146Q170 110 166 56");props=`<path d="M118 52L168 -8L222 52Z" fill="#8B6B4A"/><path d="M146 18L168 -8L192 22Q168 12 146 18Z" fill="#6FAE57"/><circle cx="166" cy="54" r="9" fill="${B}"/>`;break;
+  case"tsss":arms=limb("M80 150Q70 176 76 196")+limb("M140 148Q150 124 122 108");props=`<rect x="117" y="98" width="6" height="18" rx="3" fill="${B}" stroke="#2F5A9A" stroke-width="1"/>`;break;
+  case"boo":arms=limb("M80 146Q52 130 58 92")+limb("M140 146Q168 130 162 92");props=`<g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M50 86l-4-10M58 84v-12M66 86l4-10M154 86l-4-10M162 84v-12M170 86l4-10"/></g>`;break;
+  case"care":arms=limb("M82 148Q100 176 106 168")+limb("M138 148Q120 176 114 168");break;
+  case"peek":arms=limb("M82 150Q76 160 82 172")+limb("M138 150Q144 160 138 172");front=`<g fill="#4E9A51"><ellipse cx="60" cy="190" rx="46" ry="34"/><ellipse cx="110" cy="200" rx="52" ry="38"/><ellipse cx="160" cy="190" rx="46" ry="34"/></g><g fill="#6FBF6B"><ellipse cx="80" cy="176" rx="22" ry="14"/><ellipse cx="140" cy="176" rx="22" ry="14"/></g>`;break;
+  case"dance":arms=limb("M80 146Q52 130 56 98")+limb("M140 146Q170 140 176 176");break;
+  default:arms=limb("M80 150Q70 176 76 198")+limb("M140 150Q150 176 144 198")}
+ const dh=`<path d="M${72-bl} 176Q110 164 ${148+bl} 176L158 238Q110 252 62 238Z" fill="${Y}"/><path d="M96 190Q110 214 124 190M88 210q22 18 44 0" stroke="#D9A520" stroke-width="2" fill="none"/>`;
+ const feet=`<ellipse cx="90" cy="246" rx="15" ry="8" fill="${B}"/><ellipse cx="130" cy="246" rx="15" ry="8" fill="${B}"/><path d="M78 240h24M118 240h24" stroke="#E3B04B" stroke-width="3" stroke-linecap="round"/>`;
+ const body=`<ellipse cx="110" cy="152" rx="${36+bl}" ry="${38+bl/2}" fill="${B}"/>${dh}${feet}`;
+ const gl=gar?`<path d="M80 124Q110 196 140 124" stroke="#3E8F4A" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M80 124Q110 196 140 124" stroke="#F28FA9" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M80 124Q110 196 140 124" stroke="#FFD86B" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 24" stroke-dashoffset="6"/>`:`<path d="M90 124Q110 140 130 124" stroke="#E3B04B" stroke-width="3" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+ const head=`<g class="k-head"><circle cx="66" cy="86" r="9" fill="${B}"/><circle cx="154" cy="86" r="9" fill="${B}"/><circle cx="66" cy="96" r="3.5" fill="#E3B04B"/><circle cx="154" cy="96" r="3.5" fill="#E3B04B"/>
+  <circle cx="110" cy="82" r="46" fill="${B}"/>
+  <path d="M63 78Q62 34 110 33Q158 34 157 78Q142 54 110 54Q78 54 63 78Z" fill="#1d1d3a"/><circle cx="62" cy="90" r="9" fill="#1d1d3a"/><circle cx="158" cy="90" r="9" fill="#1d1d3a"/>
+  <path d="M82 48L88 30L99 43L110 24L121 43L132 30L138 48Z" fill="#E3B04B"/>
+  <path d="M110 30Q112 14 120 6" stroke="#2E7D5B" stroke-width="3" fill="none"/><ellipse cx="121" cy="-2" rx="9.5" ry="15" fill="#1FA08C" transform="rotate(14 121 -2)"/><ellipse cx="121" cy="-3" rx="5" ry="8" fill="#1d3f8a" transform="rotate(14 121 -3)"/><ellipse cx="121" cy="-4" rx="2" ry="3.4" fill="#E3B04B" transform="rotate(14 121 -4)"/>
+  <path d="M104 57v8a6 6 0 0 0 12 0v-8" stroke="#FFF3C4" stroke-width="3" fill="none" stroke-linecap="round"/>
+  ${eyes}<circle cx="82" cy="98" r="${cheek}" fill="${PK}" opacity=".55"/><circle cx="138" cy="98" r="${cheek}" fill="${PK}" opacity=".55"/>${mouth}</g>`;
+ const vb=crop?"52 -22 116 132":"0 -22 220 290";
+ const cls="kr k-"+sc+(o.dance?" k-dance":"");
+ return `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${L("Маленький Кришна","Little Krishna")}"><ellipse cx="110" cy="254" rx="62" ry="8" fill="#000" opacity=".12"/><g class="k-body">${crop?"":body+arms+gl}${crop?"":props}${head}${crop?"":front}</g></svg>`}
+/* floating little Krishna + speech bubble */
+let kTimer=0;
+function kSay(ev,opt){opt=opt||{};if(S.kr.lvl==="off"&&!opt.force)return;if(S.kr.lvl==="work"&&!opt.force&&!["goal","over","miss","arati","ekadashi","back","fed"].includes(ev)&&!KW[ev])return;
+ const txt=opt.text||pickK(ev);const scn=opt.scene!==undefined?opt.scene:(KSCN[ev]===undefined?["flute","wave","peek","tsss","hill","pot","boo"][Math.floor(Math.random()*7)]:KSCN[ev]);
+ let el=document.getElementById("kpop");if(!el){el=document.createElement("div");el.id="kpop";el.className="kpop";const a=document.getElementById("app");if(!a)return;a.appendChild(el)}
+ el.innerHTML=`<button class="kx" data-a="kopen" aria-label="${L("Открыть Кришну","Open Krishna")}">${kSvg({scene:scn||"idle",mood:opt.mood||KMOOD[ev]||"smile"})}</button><div class="kbub">${esc(txt)}</div>`;
+ el.classList.remove("out");void el.offsetWidth;el.classList.add("in");clearTimeout(kTimer);kTimer=setTimeout(()=>{el.classList.remove("in");el.classList.add("out");setTimeout(()=>{if(el.classList.contains("out"))el.remove()},500)},opt.ms||7000)}
+function kFab(){if(S.kr.lvl==="off")return"";return `<button class="kfab" data-a="kopen" aria-label="${L("Маленький Кришна","Little Krishna")}">${kSvg({crop:true,mood:"smile"})}</button>`}
+/* panel */
+function kBelly(){const now=Date.now();S.kr.fed=(S.kr.fed||[]).filter(x=>now-x<3*3600e3);return Math.min(16,S.kr.fed.length*3)}
+function vKrishna(){const b=kBelly();
+ return `<div class="sheet" data-a="closesheet"><div data-stop="1" style="text-align:center"><div class="row between"><h2 style="font-size:26px;margin:0">${L("Маленький Кришна","Little Krishna")}</h2><button class="iconbtn" data-a="closesheet" aria-label="${L("Закрыть","Close")}">×</button></div>
+ <div id="kbig" class="kbig" data-a="ktap" role="button" aria-label="${L("Нажми на Кришну","Tap Krishna")}">${kSvg({scene:"idle",mood:b>=12?"full":"joy",belly:b,gar:S.kv.gar})}</div>
+ <div id="kline" class="kline small">${esc(S.kv.line||pickK("hello"))}</div>
+ <div class="kbtns"><button class="btn sm" data-a="kdo" data-v="burfi">🍬 ${L("Бурфи","Burfi")}</button><button class="btn sm" data-a="kdo" data-v="garland">🌼 ${L("Гирлянда","Garland")}</button><button class="btn sm" data-a="kdo" data-v="kirtan">🎶 ${L("Киртан","Kirtan")}</button><button class="btn sm ghost" data-a="kdo" data-v="flute">🪈 ${L("Флейта","Flute")}</button><button class="btn sm ghost" data-a="kdo" data-v="peek">🌿 ${L("Кусты","Bushes")}</button><button class="btn sm ghost" data-a="kdo" data-v="pot">🏺 ${L("Масло","Butter")}</button><button class="btn sm ghost" data-a="kdo" data-v="hill">⛰ ${L("Холм","Hill")}</button><button class="btn sm ghost" data-a="kdo" data-v="boo">👻 ${L("Бу!","Boo!")}</button></div>
+ <div class="small muted" style="margin-top:8px">${L("Нажмите на Кришну. Активность можно изменить в настройках.","Tap Krishna. Activity level is in Settings.")}</div></div></div>`}
+function kSet(scene,mood,line,ms){const el=document.getElementById("kbig");if(!el)return;const b=kBelly();el.innerHTML=kSvg({scene,mood,belly:b,gar:S.kv.gar,dance:scene==="dance"});
+ if(line){S.kv.line=line;const l=document.getElementById("kline");if(l)l.textContent=line}
+ clearTimeout(kSet.t);kSet.t=setTimeout(()=>{const e=document.getElementById("kbig");if(e&&!S.kirt)e.innerHTML=kSvg({scene:"idle",mood:kBelly()>=12?"full":"smile",belly:kBelly(),gar:S.kv.gar})},ms||4500)}
+function kDo(v){
+ if(v==="burfi"){const b=kBelly();if(b>=15){kSet("idle","full",pickK("full"));return}S.kr.fed.push(Date.now());save();kSet("burfi","joy",pickK("fed"))}
+ else if(v==="garland"){S.kv.gar=true;kSet("dance","love",pickK("garland"),6000);setTimeout(()=>{S.kv.gar=false},9000)}
+ else if(v==="kirtan")kirtanToggle();
+ else if(v==="flute")kSet("flute","smile",L("Слушай мою флейту…","Listen to my flute…"));
+ else if(v==="peek")kSet("peek","wink",L("Тсс… ты меня не видишь!","Shh… you cannot see me!"));
+ else if(v==="pot")kSet("pot","wink",L("Это я не масло взял, это я его охраняю.","I did not take the butter, I am guarding it."));
+ else if(v==="hill")kSet("hill","joy",L("Говардхан на одном пальчике! Не бойся, дождь не страшен.","Govardhana on one little finger! No rain can harm you."));
+ else if(v==="boo")kSet("boo","wow",L("Р-р-р! Не бойся, это я!","Grr! Don't be afraid, it's me!"))}
+function ktap(){const r=["wave","flute","tsss","boo","peek","care"];const s=r[Math.floor(Math.random()*r.length)];const mo={wave:"joy",flute:"smile",tsss:"wink",boo:"wow",peek:"wink",care:"love"}[s];kSet(s,mo,pickK(["level","idle","offer","japa"][Math.floor(Math.random()*4)]))}
+/* kirtan: Krishna dances while he hears you (loudness only, nothing is recorded) */
+S.kirt=false;let kir={st:null,tm:null};
+async function kirtanToggle(){if(S.kirt){kirtanStop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true}});const c=ac();const src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=1024;src.connect(an);const buf=new Float32Array(an.fftSize);
+  S.kirt=true;kir.st=st;kir.src=src;let fl=null,quiet=0,loud=0;kSet("idle","smile",pickK("kirtan"),60000);
+  kir.tm=setInterval(()=>{an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];const db=10*Math.log10(s/buf.length+1e-12);if(fl===null||db<fl)fl=db;const on=db>fl+12;
+   const el=document.getElementById("kbig");if(!el){kirtanStop();return}
+   if(on){loud++;quiet=0;if(loud===3)kSet("dance","joy",pickK("kirtan"),60000)}else{quiet++;if(quiet===25){loud=0;kSet("idle","smile",L("Спой для меня киртан…","Sing kirtan for me…"),60000)}}},150)}
+ catch(e){kSet("care","care",L("Микрофон недоступен. Разреши его в браузере.","Microphone unavailable. Allow it in the browser."))}}
+function kirtanStop(){S.kirt=false;clearInterval(kir.tm);try{if(kir.src)kir.src.disconnect();if(kir.st)kir.st.getTracks().forEach(x=>x.stop())}catch(e){}kir={st:null,tm:null};if(document.getElementById("kbig"))kSet("idle","smile",L("Спасибо за киртан!","Thank you for the kirtan!"))}
+/* ---------- sadhana ---------- */
+const sic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const SAD=[
+ {id:"japa",ru:"Джапа",en:"Japa",ic:I.beads,auto:true},
+ {id:"arati",ru:"Мангала-арати",en:"Mangala-arati",ic:sic('<path d="M12 3c2 3 4 4.500 4 7.500a4 4 0 0 1-8 0C8 8 10 7 12 3z"/><path d="M6 21h12M8 21l1-4h6l1 4"/>')},
+ {id:"tilaka",ru:"Тилака",en:"Tilaka",ic:sic('<path d="M8 4v8a4 4 0 0 0 8 0V4"/><path d="M12 7v7"/><path d="M9 20h6"/>')},
+ {id:"bath",ru:"Омовение",en:"Bathing",ic:sic('<path d="M5 12a7 7 0 0 1 14 0z"/><path d="M8 16v2M12 16v3M16 16v2"/>')},
+ {id:"prasad",ru:"Только прасад",en:"Only prasad",ic:sic('<path d="M12 8c-2.500-2-7-1-7 4.500 0 4 3 8 7 8s7-4 7-8c0-2-1-3.500-2.500-4"/><path d="M12 8c0-2.500 1.500-4 4-4"/>')},
+ {id:"books",ru:"Книги Прабхупады",en:"Prabhupada's books",ic:I.book},
+ {id:"lecture",ru:"Лекция",en:"Lecture",ic:sic('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/>')},
+ {id:"kirtan",ru:"Киртан",en:"Kirtan",ic:sic('<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>')},
+ {id:"deity",ru:"Служение Божествам",en:"Deity service",ic:sic('<path d="M8 21v-5l-3-4 2-2 3 3V8a1.500 1.500 0 0 1 3 0v6l3-3 2 2-3 4v5"/>')},
+ {id:"seva",ru:"Служение вайшнавам",en:"Serving Vaishnavas",ic:I.heart},
+ {id:"rise",ru:"Ранний подъём",en:"Early rise",ic:sic('<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4.500 9l2 2M19.500 9l-2 2M2 20h20"/>')},
+ {id:"ekadashi",ru:"Пост на экадаши",en:"Ekadashi fast",ic:I.moon}];
+const sadById=id=>SAD.find(s=>s.id===id);
+function sadDone(id,k){if(id==="japa"){const v=dv(new Date(k+"T12:00:00"));return v.a+v.b+v.c>=S.goal}return !!((S.sad.log[k]||{})[id])}
+function sadStreak(id){let n=0;const d=lnow();for(let i=0;i<4000;i++){const k=dkey(d);if(sadDone(id,k))n++;else if(i>0)break;d.setDate(d.getDate()-1)}return n}
+function vSadhana(){const items=S.sad.items.map(sadById).filter(Boolean);const k=curDay;const done=items.filter(s=>sadDone(s.id,k)).length;
+ return `<div class="stack"><div><h2 style="font-size:30px">${L("Садхана","Sadhana")}</h2><div class="muted small">${L("Отмечайте то, что вы делаете сегодня. Данные хранятся на телефоне много лет.","Mark what you did today. Data is kept on the phone for years.")}</div></div>
+ ${S.geo?vBanner():""}
+ <div class="card"><div class="row between"><div class="eyebrow">${L("Сегодня","Today")}</div><span class="pill">${done} ${L("из","of")} ${items.length}</span></div>
+ <div class="bar" style="margin:8px 0 12px"><i style="width:${items.length?done/items.length*100:0}%;background:var(--accent)"></i></div>
+ ${items.length?`<div class="sgrid">${items.map(s=>{const on=sadDone(s.id,k);return `<button class="sit" aria-pressed="${on}" data-a="sad" data-v="${s.id}" ${s.auto?'aria-describedby="sauto"':""}>${s.ic}<b>${S.lang==="ru"?s.ru:s.en}</b>${s.auto?`<small>${tot()} / ${S.goal}</small>`:`<small>${sadStreak(s.id)} ${L("дн.","d")}</small>`}</button>`}).join("")}</div><div id="sauto" class="small muted" style="margin-top:8px">${L("Джапа отмечается сама, когда выполнена цель дня.","Japa is ticked automatically when the daily goal is reached.")}</div>`
+ :`<div class="small muted">${L("Выберите, что войдёт в вашу садхану.","Choose what goes into your sadhana.")}</div>`}
+ <button class="btn ghost block" style="margin-top:12px" data-a="sadcfg">${L("Выбрать элементы садханы","Choose sadhana items")}</button></div>
+ ${items.length?`<div class="card"><div class="eyebrow">${L("Последние 28 дней","Last 28 days")}</div>${items.map(s=>{let cells="";const d=lnow();d.setDate(d.getDate()-27);let ok=0;for(let i=0;i<28;i++){const kk=dkey(d);const on=sadDone(s.id,kk);if(on)ok++;cells+=`<i class="${on?"on":""}" title="${kk}"></i>`;d.setDate(d.getDate()+1)}
+  return `<div class="srow"><span class="sic">${s.ic}</span><div class="sbody"><div class="row between"><b class="small">${S.lang==="ru"?s.ru:s.en}</b><span class="small muted">${Math.round(ok/28*100)}% · ${L("серия","streak")} ${sadStreak(s.id)}</span></div><div class="heat">${cells}</div></div></div>`}).join("")}</div>`:""}
+ <button class="btn ghost block" data-a="arati">${L("Мангала-арати: песни и перевод","Mangala-arati: songs and translation")}</button></div>`}
+function vSadCfg(){return `<div class="sheet" data-a="closesheet"><div data-stop="1"><h2 style="font-size:26px">${L("Моя садхана","My sadhana")}</h2><p class="muted small">${L("Отметьте, что вы хотите вести. Позже можно изменить, история сохранится.","Tick what you want to track. You can change it later; history is kept.")}</p>
+ <div class="stack">${SAD.map(s=>{const on=S.sad.items.includes(s.id);return `<button class="card row between" style="text-align:left" data-a="sadpick" data-v="${s.id}"><span class="row" style="gap:12px"><span class="sic">${s.ic}</span><b>${S.lang==="ru"?s.ru:s.en}</b></span><span class="pill ${on?"good":""}">${on?"✓":"+"}</span></button>`}).join("")}<button class="btn block" data-a="closesheet">${L("Готово","Done")}</button></div></div></div>`}
+/* ---------- inspiration: ten offenses, mangala-arati, texts ---------- */
+const OFF=[
+ ["Хулить преданных, посвятивших жизнь распространению святого имени.","To blaspheme devotees who dedicate their lives to spreading the holy name."],
+ ["Считать, что имена полубогов (например Шивы или Брахмы) независимы от Господа Вишну или равны Его именам.","To consider the names of demigods, such as Shiva or Brahma, independent of or equal to the names of Lord Vishnu."],
+ ["Пренебрегать наставлениями духовного учителя.","To disregard the instructions of the spiritual master."],
+ ["Хулить Веды и ведические писания.","To blaspheme the Vedas and Vedic scriptures."],
+ ["Считать славу святого имени преувеличением.","To consider the glories of the holy name exaggeration."],
+ ["Давать святому имени вымышленные толкования.","To give imaginary interpretations of the holy name."],
+ ["Совершать грехи, надеясь на силу святого имени.","To commit sins on the strength of the holy name."],
+ ["Приравнивать воспевание имени к обычным благочестивым делам: ритуалам, обетам, аскезам.","To equate chanting with ordinary pious activities such as rituals, vows or austerities."],
+ ["Наставлять в славе имени того, у кого нет веры и желания слушать.","To instruct the faithless about the glories of the name."],
+ ["Слышав о славе имени, не иметь полной веры и сохранять привязанность к «я» и «моё».","Even after hearing the glories of the name, to lack full faith and remain attached to 'I' and 'mine'."]];
+const GA=[
+ [[["jaya jaya","слава, слава"],["gorācāndera","Гауранчандры"],["ārotika","арати"],["śobhā","великолепие"]],[["jāhnavī","Джахнави (Ганги)"],["taṭa","берега"],["vane","в лесу"],["jaga-jana","мирян"],["mano","сердца"],["lobhā","пленяющее"]],"Слава, слава великолепной арати Гауранчандры! На лесном берегу Джахнави она пленяет сердца всех живых существ."],
+ [[["dakṣiṇe","справа"],["nitāicāṅda","Нитайчанда"],["vāme","слева"],["gadādhara","Гададхара"]],[["nikaṭe","рядом"],["advaita","Адвайта"],["śrīnivāsa","Шриваса"],["chatra-dhara","держит зонт"]],"Справа Нитайчанда, слева Гададхара, рядом Адвайта, а Шриваса держит над Ним зонт."],
+ [[["bosiyāche","восседает"],["gorācāṅda","Гауранчандра"],["ratna-siṁhāsane","на драгоценном троне"]],[["āroti korena","совершают арати"],["brahmā-ādi","Брахма и другие"],["deva-gaṇe","сонмы полубогов"]],"Гауранчандра восседает на драгоценном троне, а Брахма и сонмы полубогов совершают Ему арати."],
+ [[["narahari-ādi","Нарахари и другие"],["kori'","делая"],["cāmara ḍhulāya","овевают чамарой"]],[["sañjaya","Санджая"],["mukunda","Мукунда"],["vāsu-ghoṣa-ādi","Васу Гхош и другие"],["gāya","поют"]],"Нарахари и другие овевают Его чамарами, а Санджая, Мукунда, Васу Гхош и другие поют."],
+ [[["śaṅkha","раковина"],["bāje","звучит"],["ghaṇṭā","колокол"],["karatāla","караталы"]],[["madhura","сладко"],["mṛdaṅga","мриданга"],["parama","высшая"],["rasāla","услада (расала)"]],"Звучат раковины, колокола и караталы, сладко играет мриданга, и всё это высшее наслаждение."],
+ [[["bahu-koṭi","многих миллионов"],["candra","лун"],["jini'","побеждающий"],["vadana ujjvala","сияющий лик"]],[["gala-deśe","на шее"],["vana-mālā","лесная гирлянда"],["jhalamala","сверкает"]],"Его лик сияет ярче многих миллионов лун, а на шее переливается лесная гирлянда."],
+ [[["śiva-śuka-nārada","Шива, Шука и Нарада"],["preme","в любви"],["gada-gada","с дрожью в голосе"]],[["bhakativinoda","Бхактивинода"],["dekhe","видит"],["gorāra","Гауры"],["sampada","богатство и славу"]],"Шива, Шука и Нарада в любви захлёбываются слезами, а Бхактивинода созерцает величие Гауры."]];
+let INS_EXT={items:[],offTr:{},araticSongs:[]};
+fetch("inspiration.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{INS_EXT=Object.assign(INS_EXT,j||{});if(S.tab===2)render()}).catch(()=>{});
+function audioTag(u){return u?`<audio controls preload="none" src="${esc(u)}" style="width:100%;margin-top:8px"></audio>`:""}
+function vOffenses(){const x=t();
+ return `<div class="note"><b>${L("Десять оскорблений святого имени","Ten offenses against the holy name")}.</b> ${L("Здесь краткие формулировки своими словами. Литературный перевод Шрилы Прабхупады с санскритом вставляется в файл inspiration.json (поле offTr), так как это текст издательства.","Short wordings in my own words. Srila Prabhupada's literary translation with Sanskrit is inserted via inspiration.json (offTr) because it is the publisher's text.")}</div>
+ ${OFF.map((o,i)=>{const tr=INS_EXT.offTr&&INS_EXT.offTr[String(i+1)];return `<article class="card"><div class="eyebrow">${L("Оскорбление","Offense")} ${i+1}</div><div style="margin:4px 0 6px">${esc(S.lang==="ru"?o[0]:o[1])}</div>${tr&&tr.sa?`<div class="verse">${esc(tr.sa).replace(/\n/g,"<br>")}</div>`:""}${tr&&(tr.ru||tr.en)?`<div class="small">${esc(S.lang==="ru"?(tr.ru||tr.en):(tr.en||tr.ru))}</div>`:""}${audioTag(tr&&tr.audio)}<div class="ref small" style="margin-top:8px"><a href="https://vedabase.io/en/library/cc/adi/8/24/" target="_blank" rel="noopener">ЧЧ Ади 8.24 · ${x.open}</a></div></article>`}).join("")}`}
+function vArati(){return `<div class="sheet" data-a="closesheet"><div data-stop="1"><div class="row between"><h2 style="font-size:26px;margin:0">${L("Гаура-арати","Gaura-arati")}</h2><button class="iconbtn" data-a="closesheet" aria-label="${L("Закрыть","Close")}">×</button></div>
+ <p class="muted small">${L("Песня Бхактивиноды Тхакура, поётся во время мангала-арати. Над каждым словом дан пословный перевод, под строфой литературный. Перевод мой, это черновик: сверьте с вашим бхаджан-сборником.","Song by Bhaktivinoda Thakura, sung during mangala-arati. Word-for-word above, literary below. The translation is my own draft: please check it against your bhajan book.")}</p>
+ ${GA.map(st=>`<div class="card" style="margin-bottom:10px">${[st[0],st[1]].map(line=>`<div class="wline">${line.map(w=>`<span class="wd"><i>${esc(w[1])}</i><b>${esc(w[0])}</b></span>`).join("")}</div>`).join("")}<div class="small" style="margin-top:6px">${esc(st[2])}</div></div>`).join("")}
+ ${(INS_EXT.araticSongs||[]).map(s=>`<div class="card" style="margin-bottom:10px"><b>${esc(s.title||"")}</b><div class="small">${esc(s.text||"")}</div>${audioTag(s.audio)}</div>`).join("")}
+ <div class="note"><b>${L("Полная последовательность","Full sequence")}:</b> ${L("гуру-пранама, Нрисимха-пранама, Гаура-арати, Гаурангера, Харе Кришна, Тулази. Остальные тексты добавим по мере проверки; их можно вписать в inspiration.json (araticSongs).","guru pranama, Nrisimha pranama, Gaura-arati, Gauranga, Hare Krishna, Tulasi. The remaining texts will be added as they are checked; put them into inspiration.json (araticSongs).")}</div>
+ <button class="btn block" data-a="closesheet">${L("Закрыть","Close")}</button></div></div>`}
+
+/* ---------- stats ---------- */
+function updateLive(){const n=document.getElementById("lv-n");if(!n)return;const T=tot();n.textContent=T;
+ const g=S.goal;document.getElementById("lv-t").textContent=L("из ","of ")+g+" · "+(T>=g?(T>g?L("плана перевыполнено на ","over plan by ")+(T-g):L("цель выполнена","goal reached")):L("осталось ","left ")+(g-T));
+ const w=v=>Math.min(100,v/Math.max(g,T)*100)+"%";document.getElementById("lv-a").style.width=w(T);document.getElementById("lv-b").style.width=w(S.beads+S.cnt);document.getElementById("lv-c").style.width=w(S.cnt);
+ document.getElementById("lv-d").innerHTML=`<span><i class="dot" style="background:var(--accent)"></i>${L("приложение","app")} ${S.rounds}</span> <span><i class="dot" style="background:var(--gold)"></i>${L("чётки","beads")} ${S.beads}</span> <span><i class="dot" style="background:var(--plum)"></i>${L("счётчик","counter")} ${S.cnt}</span> <span>✦ ${L("внимательных","mindful")} ${S.mind}</span>`}
+function statData(){rollover();const r=S.range,x=t();const now=lnow();const o={labels:[],a:[],b:[],c:[],m:[],g:[],now:0};
+ const push=(l,v,g)=>{o.labels.push(l);o.a.push(v.a);o.b.push(v.b);o.c.push(v.c);o.m.push(v.m);o.g.push(g)};
+ if(r==="week"){const dow=(now.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);push(x.days[i],i>dow?Z():dv(d),i>dow?0:S.goal)}o.now=dow}
+ else if(r==="month"){for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);push(i%5===0?String(d.getDate()):"",dv(d),S.goal)}o.now=29}
+ else{const y=now.getFullYear();for(let m=0;m<12;m++){const s=Z();for(const k in S.hist){if(+k.slice(0,4)===y&&+k.slice(5,7)===m+1){const v=k===curDay?{a:S.rounds,b:S.beads,c:S.cnt,m:S.mind}:S.hist[k];s.a+=v.a||0;s.b+=v.b||0;s.c+=v.c||0;s.m+=v.m||0}}
+  const dim=new Date(y,m+1,0).getDate();const el=m<now.getMonth()?dim:m===now.getMonth()?now.getDate():0;push(x.months[m],s,S.goal*el)}o.now=now.getMonth()}
+ return o}
+function streak(){rollover();let n=0,first=true;const d=lnow();for(let i=0;i<4000;i++){const v=dv(d);if(v.a+v.b+v.c>=S.goal)n++;else if(!first)break;first=false;d.setDate(d.getDate()-1)}return n}
+function vCal(){if(!S.geo)return `<div class="card"><div class="eyebrow">${L("Экадаши и праздники","Ekadashi and festivals")}</div><p class="small muted" style="margin:6px 0 10px">${L("Выберите регион, и приложение рассчитает экадаши по джйотиш и вайшнавские праздники для вашего места.","Choose your region and the app will calculate ekadashi and Vaishnava festivals for your place.")}</p><button class="btn block" data-a="geo">${L("Выбрать регион","Choose region")}</button></div>`;
+ const c=calc();const nE=S.ekAll?c.ek.length:6;const ek=c.ek.filter(e=>daysUntil(e)>=0).slice(0,nE),fe=c.fe.filter(e=>daysUntil(e)>=0).slice(0,S.ekAll?40:5);
+ const row=(d,nm,sub,e)=>{const n=daysUntil(e);return `<div class="set"><div><b>${esc(nm)}</b><small>${esc(d)}${sub?" · "+sub:""}</small></div><span class="pill ${n<=1?"good":""}">${n===0?L("сегодня","today"):n===1?L("завтра","tomorrow"):n+" "+L("дн.","d")}</span></div>`};
+ return `<div class="card"><div class="row between"><div class="eyebrow">${L("Экадаши","Ekadashi")} · ${esc(geoName(S.geo))}</div><button class="chip" data-a="geo">${L("Регион","Region")}</button></div>
+ ${ek.map(e=>row(fmtD(e),ekName(e)+(e.krishna?"":""),L("парана ","parana ")+fmtT(e.paranStart)+"–"+fmtT(e.paranEnd),e)).join("")||`<div class="small muted">—</div>`}
+ <div class="small muted" style="margin-top:8px">${L("Расчёт по солнечным и лунным формулам на устройстве, по правилам вайшнавского поста (арунодая, випхула). Для вашего региона сверяйте с календарём храма.","Computed on the device with Vaishnava fasting rules. Please compare with your temple calendar.")}</div></div>
+ <div class="card"><div class="eyebrow">${L("Вайшнавские праздники","Vaishnava festivals")}</div>${fe.map(e=>row(fmtD(e),S.lang==="ru"?e.ru:e.en,"",e)).join("")||`<div class="small muted">—</div>`}
+ <button class="btn ghost block" style="margin-top:10px" data-a="ekall">${S.ekAll?L("Свернуть","Collapse"):L("Показать больше","Show more")}</button><div class="small muted" style="margin-top:8px">${L("Даты праздников ориентировочные (возможен сдвиг на день). Перед праздником сверьтесь с календарём вашего храма.","Festival dates are approximate (a one-day shift is possible). Check your temple calendar.")}</div></div>`}
+function vStats(){const x=t();const d=statData();const S3=i=>d.a[i]+d.b[i]+d.c[i];
+ const tb=d.b.reduce((p,c)=>p+c,0),ta=d.a.reduce((p,c)=>p+c,0),tc=d.c.reduce((p,c)=>p+c,0),tm=d.m.reduce((p,c)=>p+c,0),tt=tb+ta+tc;const gsum=d.g.reduce((p,c)=>p+c,0);
+ const mx=Math.max(1,...d.labels.map((_,i)=>Math.max(S3(i),d.g[i])));let met=0,days=0;
+ d.labels.forEach((_,i)=>{if(S.range!=="year"){if(S.range==="week"&&i>d.now)return;days++;if(S3(i)>=d.g[i])met++}});
+ return `<div class="stack"><h2 style="font-size:30px">${x.stats}</h2>
+ <div class="card live"><div class="row between"><div class="eyebrow">${L("Сегодня в прямом эфире","Today, live")}</div><span class="pill good">● live</span></div>
+  <div class="row" style="align-items:flex-end;gap:12px;margin:6px 0"><b id="lv-n" class="lvn">0</b><div class="small muted" id="lv-t"></div></div>
+  <div class="bar" aria-hidden="true"><i id="lv-a" style="background:var(--accent)"></i><i id="lv-b" style="background:var(--gold)"></i><i id="lv-c" style="background:var(--plum)"></i></div>
+  <div class="small" id="lv-d" style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap"></div>
+  <div class="small muted" style="margin-top:6px">${L("День фиксируется в ","The day closes at ")}${hhmm(S.rm)}${L(" по времени телефона. Можно изменить в настройках.", " by the phone clock. Change it in Settings.")}</div></div>
+ <div class="seg" role="group">${["week","month","year"].map(k=>`<button data-a="range" data-v="${k}" aria-pressed="${S.range===k}">${x.range[k]}</button>`).join("")}</div>
+ <div class="kpis"><div class="card"><b>${tt}</b><span class="small muted">${x.roundsWord}${gsum?` · ${L("план","plan")} ${gsum}`:""}</span></div><div class="card"><b>${streak()}</b><span class="small muted">${x.streak}</span></div>
+ <div class="card"><b style="color:var(--gold)">${tb}</b><span class="small muted">${x.beads}</span></div><div class="card"><b style="color:var(--accent)">${ta}</b><span class="small muted">${x.app}</span></div>
+ <div class="card"><b style="color:var(--plum)">${tc}</b><span class="small muted">${L("На счётчике","Counter")}</span></div><div class="card"><b>${tm}</b><span class="small muted">${L("Внимательных","Mindful")}${tt?` · ${Math.round(tm/tt*100)}%`:""}</span></div></div>
+ <div class="card"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><div class="eyebrow">${x.range[S.range]}</div><div class="small muted"><i class="dot" style="background:var(--gold)"></i>${x.beads} <i class="dot" style="background:var(--accent);margin-left:6px"></i>${x.app} <i class="dot" style="background:var(--plum);margin-left:6px"></i>${L("счётчик","counter")}</div></div>
+ <div class="chart2 ${d.labels.length>12?"dense":""}">${d.labels.map((l,i)=>{const hit=d.g[i]>0&&S3(i)>=d.g[i];return `<div class="c ${i===d.now?"now":""}"><div class="stkw"><div class="stk ${hit?"hit":""}" style="height:${S3(i)/mx*100}%"><b class="bd" style="flex:${d.b[i]}"></b><b class="ap" style="flex:${d.a[i]}"></b><b class="cn" style="flex:${d.c[i]}"></b></div>${d.g[i]>0?`<i class="gm" style="bottom:${Math.min(100,d.g[i]/mx*100)}%"></i>`:""}</div><span>${l}</span></div>`}).join("")}</div>
+ <div class="small muted" style="margin-top:8px"><i class="gmk"></i> ${L("планка (ваша цель дня). Столбец с обводкой цвета акцента значит, что план выполнен или перевыполнен.","your daily goal line. A highlighted bar means the plan was met or exceeded.")}${S.range!=="year"?` <b>${L("Дней с планом","Days on plan")}: ${met} ${L("из","of")} ${days}</b>`:""}</div></div>
+ <div class="card"><div class="eyebrow">${L("Внимательные круги","Mindful rounds")}</div><div class="chart3">${d.labels.map((l,i)=>`<div class="c"><div class="m" style="height:${d.m[i]/Math.max(1,...d.m)*100}%"></div></div>`).join("")}</div><div class="small muted" style="margin-top:6px">${L("Круги, прочитанные с полным вниманием. Цель: чтобы их доля росла.","Rounds chanted with full attention. The goal is a growing share.")}</div></div>
+ ${vCal()}</div>`}
+/* ---------- inspiration (with ten offenses and arati) ---------- */
+function vInspire(){const x=t();const cats=["all","off","gita","sb","cc","pr"];const lab={off:L("10 оскорблений","10 offenses")};
+ const ext=(INS_EXT.items||[]).filter(i=>i&&i.cat);const list=V.concat(ext.map(i=>({c:i.cat,ref:i.ref,url:i.url,sa:i.sa,ru:i.ru,en:i.en,audio:i.audio}))).filter(v=>S.inspCat==="all"||v.c===S.inspCat);
+ return `<div class="stack"><div><h2 style="font-size:30px">${x.inspire}</h2><div class="muted small">${x.inspireSub}</div></div>
+ <div class="chips">${cats.map(c=>`<button class="chip" data-a="icat" data-v="${c}" aria-pressed="${S.inspCat===c}">${c==="all"?x.all:(lab[c]||x.cats[c])}</button>`).join("")}<button class="chip" data-a="arati">${L("Арати","Arati")}</button></div>
+ ${S.inspCat==="off"?vOffenses():list.map(v=>`<article class="card ${v.ph?"placeholder":""}"><div class="eyebrow">${x.cats[v.c]||v.c}</div>${v.sa?`<div class="verse">${esc(v.sa).replace(/\n/g,"<br>")}</div>`:""}<div class="small"><span class="muted">${v.ph?"":x.para+": "}</span>${esc(v[S.lang]||v.ru||"")}</div>${audioTag(v.audio)}<div class="ref small" style="margin-top:8px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.ref)} · ${x.open}</a></div></article>`).join("")}</div>`}
+/* ---------- settings ---------- */
+function swb(on,a,v,l,d){return `<div class="set"><div><b>${l}</b><small>${d||""}</small></div><button class="sw" role="switch" aria-checked="${!!on}" aria-label="${l}" data-a="${a}" data-v="${v}"></button></div>`}
+function vSet(){const x=t();const rm=[["hybrid",L("Гибрид","Hybrid")],["rhythm",L("Ритм","Rhythm")],["phonetic",L("Фонетика","Phonetic")]];
+ const rdesc={hybrid:L("Слова по вашим образцам и ритм вместе. Самый точный и устойчивый к разговору.","Your samples plus rhythm together. Most accurate and robust to talking."),rhythm:L("Считает слоги и паузы. Нужны только образцы темпа. Легче ошибается на разговоре.","Counts syllables and pauses. Easier to fool with speech."),phonetic:L("Считает только если звучание совпало с вашими образцами. Самый строгий.","Counts only when the sound matches your samples. Strictest.")};
+ const dev=S.devs.length?`<select id="devSel" data-a="dev" aria-label="mic">${`<option value="">${L("По умолчанию","Default")}</option>`+S.devs.map((d,i)=>`<option value="${esc(d.id)}" ${S.dev===d.id?"selected":""}>${esc(d.label||("Mic "+(i+1)))}</option>`).join("")}</select>`:`<button class="btn sm ghost" data-a="devs">${L("Показать","Show")}</button>`;
+ return `<div class="stack"><h2 style="font-size:30px">${x.set}</h2>
+ <div class="card"><div class="set"><b>${x.lang}</b><div class="seg" style="min-width:150px"><button data-a="lang" data-v="ru" aria-pressed="${S.lang==="ru"}">RU</button><button data-a="lang" data-v="en" aria-pressed="${S.lang==="en"}">EN</button></div></div>
+ <div class="set"><b>${x.theme}</b><div class="seg" style="min-width:210px">${x.themes.map((n,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${S.theme===i}">${n}</button>`).join("")}</div></div>
+ <div class="set"><div><b>${x.goalTitle}</b><small>${x.goalD}</small></div><div class="levels">${[4,8,16].map(n=>`<button class="chip" data-a="goal" data-v="${n}" aria-pressed="${S.goal===n}">${n}</button>`).join("")}<input id="goalIn" type="number" min="1" max="108" value="${S.goal}" aria-label="${x.goalTitle}" data-a="goalin"></div></div>
+ <div class="set"><div><b>${L("Фиксация дня","Day closes at")}</b><small>${L("В это время по часам телефона день уходит в статистику, а счётчик «Сегодня» начинается заново. По умолчанию 01:00.","At this time on the phone clock the day goes to statistics and Today starts again. Default 01:00.")}</small></div><input id="rmIn" type="time" value="${hhmm(S.rm)}" data-a="rmin" aria-label="${L("Фиксация дня","Day closes at")}"></div></div>
+ <div class="card"><div class="eyebrow">${L("Распознавание","Recognition")}</div>
+ <div class="seg" style="margin:8px 0">${rm.map(r=>`<button data-a="rmode" data-v="${r[0]}" aria-pressed="${S.rmode===r[0]}">${r[1]}</button>`).join("")}</div><div class="small muted">${rdesc[S.rmode]}</div>
+ <div class="set"><div><b>${L("Защита от разговора","Talk protection")}</b><small>${L("Отсекает речь, кашель, чихание, вздохи, зевоту. Строже значит меньше ложных кругов, но чуть выше риск пропустить круг.","Filters speech, coughs, sneezes, sighs, yawns. Stricter means fewer false rounds but a slightly higher chance to miss one.")}</small></div><div class="seg" style="min-width:150px">${[[0,L("Выкл","Off")],[1,L("Норма","Normal")],[2,L("Строго","Strict")]].map(s=>`<button data-a="strict" data-v="${s[0]}" aria-pressed="${S.strict===s[0]}">${s[1]}</button>`).join("")}</div></div>
+ <div class="set"><div><b>${L("Микрофон","Microphone")}</b><small>${L("Для наушников или Bluetooth-гарнитуры выберите её здесь. Образцы голоса записывайте тем же микрофоном, которым будете читать.","Pick your headset here. Record your voice samples with the same microphone you will chant with.")}</small></div>${dev}</div>
+ <button class="btn ghost block" data-a="voices" style="margin-top:8px">${x.voiceSamples}</button></div>
+ <div class="card"><div class="eyebrow">${L("Регион и напоминания","Region and reminders")}</div>
+ <div class="set"><div><b>${L("Регион","Region")}</b><small>${S.geo?esc(geoName(S.geo))+" · "+S.geo.tz:L("Нужен для экадаши и праздников","Needed for ekadashi and festivals")}</small></div><button class="btn sm" data-a="geo">${L("Выбрать","Choose")}</button></div>
+ ${swb(S.rem.japa,"rem","japa",L("Напоминание о джапе","Japa reminder"),L("Каждый день в выбранное время","Every day at the chosen time"))}
+ ${S.rem.japa?`<div class="set"><b>${L("Время","Time")}</b><input id="jtIn" type="time" value="${S.rem.jt}" data-a="jtin"></div>`:""}
+ ${swb(S.rem.ek,"rem","ek",L("Экадаши","Ekadashi"),L("Накануне вечером и утром в день экадаши","The evening before and the morning of"))}
+ ${swb(S.rem.fest,"rem","fest",L("Вайшнавские праздники","Vaishnava festivals"),"")}
+ <button class="btn block" data-a="ics" style="margin-top:8px">${L("Скачать календарь с напоминаниями (.ics)","Download calendar with reminders (.ics)")}</button>
+ <div class="small muted" style="margin:8px 0">${L("Это самый надёжный способ: календарь телефона присылает напоминания сам, даже если приложение закрыто. Откройте скачанный файл, чтобы добавить события. Когда я обновляю даты (раз в год), скачайте файл заново.","This is the most reliable way: your phone's calendar sends the reminders even when the app is closed. Open the downloaded file to add the events. Download it again when dates are refreshed (yearly).")}</div>
+ <div class="set"><div><b>${L("Уведомления в приложении","In-app notifications")}</b><small>${L("Работают, пока приложение открыто или недавно было открыто. Настоящие push при закрытом приложении возможны только в версии для магазинов.","Work while the app is open or recently opened. True push with the app closed needs the store version.")}</small></div>${("Notification" in window)&&Notification.permission==="granted"?`<span class="pill good">✓</span>`:`<button class="btn sm ghost" data-a="notif">${L("Разрешить","Allow")}</button>`}</div></div>
+ <div class="card"><div class="eyebrow">${L("Маленький Кришна","Little Krishna")}</div><div class="seg" style="margin:8px 0">${[["active",L("Активный","Active")],["work",L("По делу","Only essentials")],["off",L("Выключен","Off")]].map(s=>`<button data-a="klvl" data-v="${s[0]}" aria-pressed="${S.kr.lvl===s[0]}">${s[1]}</button>`).join("")}</div><div class="small muted">${L("Активный: выглядывает, шутит, подбадривает. По делу: говорит только о важном (цель, арати, экадаши). Выключен: не показывается.","Active: peeks out, jokes, encourages. Essentials: speaks only about key events. Off: hidden.")}</div></div>
+ <div class="card"><div class="eyebrow">${L("Копия в Google Таблице (необязательно)","Google Sheet backup (optional)")}</div>
+ <p class="small muted" style="margin:6px 0">${L("Данные можно дублировать в вашу таблицу через скрипт Google (файл google-apps-script.gs в архиве). Укажите адрес скрипта и e-mail, под которым хранятся записи. Это не защищённый вход: не используйте чужие e-mail.","You can mirror data into your own sheet through a Google script (google-apps-script.gs in the package). Enter the script URL and an e-mail used as a key. This is not secure login: do not use someone else's e-mail.")}</p>
+ <input class="txt" id="cUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(S.cloud.url)}" aria-label="URL"><input class="txt" id="cMail" type="email" placeholder="e-mail" value="${esc(S.cloud.email)}" aria-label="e-mail" style="margin-top:8px">
+ <div class="row" style="margin-top:8px"><button class="btn sm" data-a="cpush">${L("Отправить","Send")}</button><button class="btn sm ghost" data-a="cpull">${L("Загрузить","Load")}</button></div>${S.cloud.last?`<div class="small muted" style="margin-top:6px">${L("Последняя отправка","Last sent")}: ${new Date(S.cloud.last).toLocaleString()}</div>`:""}</div>
+ <div class="card"><div class="eyebrow">${x.sounds}</div>${sw("tick",x.tick,x.tickD)}${sw("round",x.roundS,x.roundD)}${sw("goal",x.goalS,x.goalD2)}${sw("vib",x.vib,x.vibD)}</div>
+ <div class="card"><div class="eyebrow">${x.support}</div>
+ <div class="set"><div><b>${x.donate}</b><small>${x.donateD}</small></div><button class="btn sm gold" data-a="donate">${I.heart.replace("<svg","<svg width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.8'")}</button></div>
+ <div class="set"><div><b>${x.updates}</b><small>${S.upd||("v"+CONFIG.VERSION)}</small></div>${S.newVer?`<button class="btn sm" data-a="doupd">${x.updNow}</button>`:`<button class="btn sm ghost" data-a="upd">${L("Проверить","Check")}</button>`}</div>
+ <div class="set"><div><b>${L("Принудительное обновление","Force refresh")}</b><small>${L("Очищает кэш приложения и загружает свежие файлы. Ваши круги и настройки не удаляются.","Clears the app cache and loads fresh files. Your rounds and settings are kept.")}</small></div><button class="btn sm ghost" data-a="doupd">${L("Обновить","Refresh")}</button></div></div>
+ <div class="card"><div class="eyebrow">${x.tgTitle}</div><p class="small" style="margin:6px 0 10px">${x.tgTxt}</p><a class="btn block" href="https://t.me/${CONFIG.TELEGRAM}" target="_blank" rel="noopener">@${CONFIG.TELEGRAM}</a></div>
+ <button class="btn ghost block" data-a="guide">${x.guide}</button>
+ <div class="note"><b>${x.privacy}.</b> ${x.privTxt}</div></div>`}
+/* ---------- extra sheets ---------- */
+function vGeo(){const filt=(S.geoQ||"").toLowerCase();const list=REG.filter(r=>!filt||r[0].toLowerCase().includes(filt)||r[1].toLowerCase().includes(filt));
+ return `<div class="sheet" data-a="closesheet"><div data-stop="1"><div class="row between"><h2 style="font-size:26px;margin:0">${L("Регион","Region")}</h2><button class="iconbtn" data-a="closesheet" aria-label="${L("Закрыть","Close")}">×</button></div>
+ <p class="muted small">${L("Нужен для расчёта восхода солнца, экадаши и праздников. Данные остаются на телефоне.","Used for sunrise, ekadashi and festival times. Data stays on the phone.")}</p>
+ <button class="btn block" data-a="geoauto">${L("Определить по телефону","Use my location")}</button>
+ <input class="txt" id="geoQ" placeholder="${L("Поиск города","Search city")}" value="${esc(S.geoQ||"")}" style="margin:10px 0" aria-label="${L("Поиск города","Search city")}">
+ <div class="stack" style="gap:6px;max-height:36vh;overflow:auto">${list.map(r=>`<button class="card row between" style="text-align:left;padding:10px 14px" data-a="geopick" data-v="${REG.indexOf(r)}"><b>${esc(S.lang==="ru"?r[0]:r[1])}</b><span class="small muted">${r[4]}</span></button>`).join("")}</div>
+ <details style="margin-top:10px"><summary class="small">${L("Ввести координаты вручную","Enter coordinates")}</summary><div class="row" style="margin:8px 0;flex-wrap:wrap"><input class="txt" id="mLat" placeholder="lat 55.75" style="flex:1;min-width:90px"><input class="txt" id="mLon" placeholder="lon 37.62" style="flex:1;min-width:90px"></div><button class="btn sm" data-a="geoman">OK</button></details></div></div>`}
+function vSheet2(){if(S.sheet==="geo")return vGeo();if(S.sheet==="sadcfg")return vSadCfg();if(S.sheet==="arati")return vArati();if(S.sheet==="krishna")return vKrishna();return""}
+function applyGeo(g){S.geo=g;calCache.key="";S.sheet=null;save();toast(L("Регион: ","Region: ")+geoName(g));render()}
+function extraClick(a,v,el){switch(a){
+ case"sad":{if(v==="japa")break;const k=curDay;S.sad.log[k]=S.sad.log[k]||{};const on=!S.sad.log[k][v];S.sad.log[k][v]=on?1:0;save();if(on){sRound&&0;kSay(KW[v]||"offer",{scene:null})}render();break}
+ case"sadcfg":S.sheet="sadcfg";render();break;
+ case"sadpick":{const i=S.sad.items.indexOf(v);if(i>=0)S.sad.items.splice(i,1);else S.sad.items.push(v);S.sad.items.sort((p,q)=>SAD.findIndex(s=>s.id===p)-SAD.findIndex(s=>s.id===q));save();render();break}
+ case"arati":S.sheet="arati";render();break;
+ case"geo":S.sheet="geo";S.geoQ="";render();break;
+ case"geopick":{const r=REG[+v];applyGeo({name:S.lang==="ru"?r[0]:r[1],lat:r[2],lon:r[3],tz:r[4]});break}
+ case"geoauto":if(!navigator.geolocation){toast(L("Геолокация недоступна","Geolocation unavailable"));break}navigator.geolocation.getCurrentPosition(p=>{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"UTC";applyGeo({name:"",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),tz})},()=>toast(L("Нет доступа к местоположению","Location denied")),{timeout:10000});break;
+ case"geoman":{const la=parseFloat(($("#mLat")||{}).value),lo=parseFloat(($("#mLon")||{}).value);if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=66&&Math.abs(lo)<=180)applyGeo({name:"",lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"});else toast(L("Проверьте координаты (широта до 66°)","Check coordinates (latitude up to 66°)"));break}
+ case"ekall":S.ekAll=!S.ekAll;render();break;
+ case"subround":if(S.rounds>0){S.rounds--;updateJapa();toast(L("Круг убран","Round removed"))}break;
+ case"mind":S.mind=Math.max(0,S.mind+ +v);if(+v>0){sRound();kSay("mind")}render();break;
+ case"cnt":S.cnt=Math.max(0,S.cnt+ +v);render();break;
+ case"cntadd":{const n=Math.max(1,Math.min(108,+($("#cIn").value)||1));const b=tot();S.cnt+=n;if(b<S.goal&&tot()>=S.goal){sGoal();toast(t().goalDone);kSay("goal")}else{sRound();toast(L("Счётчик +","Counter +")+n)}render();break}
+ case"rmode":S.rmode=v;save();render();break;
+ case"strict":S.strict=+v;save();render();break;
+ case"devs":(async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(x=>x.stop())}catch(e){}refreshDevs()})();break;
+ case"rem":{S.rem[v]=!S.rem[v];save();render();break}
+ case"ics":exportIcs();break;
+ case"notif":askNotify();break;
+ case"klvl":S.kr.lvl=v;save();if(v==="off"){const p=document.getElementById("kpop");if(p)p.remove()}render();if(v!=="off")kSay("hello",{force:true});break;
+ case"kopen":S.sheet="krishna";S.kv=S.kv||{};render();break;
+ case"ktap":ktap();break;
+ case"kdo":kDo(v);break;
+ case"cpush":S.cloud.url=($("#cUrl")||{}).value||S.cloud.url;S.cloud.email=($("#cMail")||{}).value||S.cloud.email;save();cloudPush(false);break;
+ case"cpull":S.cloud.url=($("#cUrl")||{}).value||S.cloud.url;S.cloud.email=($("#cMail")||{}).value||S.cloud.email;save();cloudPull();break}}
+document.addEventListener("change",e=>{const id=e.target.id;
+ if(id==="rmIn"){const m=/^(\d\d):(\d\d)$/.exec(e.target.value);if(m){S.rm=(+m[1])*60+(+m[2]);save();rollover();render()}}
+ if(id==="jtIn"&&/^\d\d:\d\d$/.test(e.target.value)){S.rem.jt=e.target.value;save()}
+ if(id==="devSel"){S.dev=e.target.value;save()}
+ if(id==="cUrl"){S.cloud.url=e.target.value.trim();save()}if(id==="cMail"){S.cloud.email=e.target.value.trim();save()}});
+document.addEventListener("input",e=>{if(e.target.id==="geoQ"){S.geoQ=e.target.value;const sh=document.querySelector(".sheet");const pos=e.target.selectionStart;render();const q=document.getElementById("geoQ");if(q){q.focus();q.setSelectionRange(pos,pos)}}});
+/* ---------- updates (network-first service worker, hard refresh) ---------- */
+async function checkUpdate(silent){if(!silent){S.upd=t().checking;render()}
+ try{const r=await fetch(CONFIG.UPDATE_URL+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();
+  if(j&&j.version&&j.version!==CONFIG.VERSION){S.newVer=j.version;S.upd=t().newVer+" "+j.version;
+   if(silent&&!S.listening&&!S.rec&&!S.driving&&Date.now()-bootT<20000&&!sessionStorage.getItem("jp-auto")){try{sessionStorage.setItem("jp-auto","1")}catch(e){}applyUpdate();return}}
+  else if(!silent){S.newVer="";S.upd=t().upToDate+" (v"+CONFIG.VERSION+")"}}
+ catch(e){if(!silent)S.upd=t().noNet}
+ if(!silent||S.tab===5)render();else if(S.newVer)render()}
+async function applyUpdate(){try{save();if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister()}if(window.caches){const ks=await caches.keys();for(const k of ks)await caches.delete(k)}}catch(e){}
+ location.replace(location.pathname+"?v="+Date.now())}
+const bootT=Date.now();
+if(/[?&]reset=1/.test(location.search)){applyUpdate()}
+function updBanner(){return S.newVer?`<div class="updbar"><span>${L("Доступна новая версия ","New version ")}${esc(S.newVer)}</span><button class="btn sm" data-a="doupd">${L("Обновить","Update")}</button></div>`:""}
+setInterval(()=>{if(rollover()){render()}else updateLive();tickReminders()},30000);
+setInterval(()=>{checkUpdate(true)},30*60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(rollover())render();checkUpdate(true);tickReminders()}});
+setInterval(()=>{if(S.kr.lvl==="active"&&document.visibilityState==="visible"&&!S.sheet&&!S.onboard&&!S.listening&&!S.driving&&Math.random()<0.5)kSay("idle")},150000);
+setTimeout(()=>{if(S.onboard||S.kr.lvl==="off")return;const gap=(Date.now()-(S.kr.last||0))/86400000;const cal=S.geo?calToday():[];
+ if(cal.some(o=>o.kind==="ek"))kSay("ekadashi",{scene:"wave"});else if(gap>=2&&S.kr.last)kSay("back");else if(S.kr.lvl==="active")kSay("hello");S.kr.last=Date.now();save()},2500);
+setTimeout(()=>{if(S.cloud.url&&S.cloud.email&&(!S.cloud.last||Date.now()-new Date(S.cloud.last)>6*3600e3))cloudPush(true)},8000);
+
+T.ru.ob.splice(T.ru.ob.length-1,0,{h:"Как можно пользоваться",p:["1. Только счёт джапы. Читаете, приложение слушает и считает без нажатий, всё идёт в статистику.","2. Только учёт. Микрофон можно не включать вовсе: вписывайте круги на чётках, на электронном счётчике и отмечайте внимательные круги. Статистика покажет, сколько вы читаете каждый день.","3. Дневник садханы. Выберите, что входит в вашу садхану (джапа, арати, тилака, прасад, книги…), и отмечайте по дням. Копию можно вести в вашей Google Таблице.","4. Маленький Кришна. Он вдохновляет, напоминает, радуется вашим успехам, с ним можно играть и кормить его бурфи. Активность настраивается, его можно отключить."]});
+T.en.ob.splice(T.en.ob.length-1,0,{h:"Ways to use the app",p:["1. Japa counting only. Chant and the app listens and counts without taps; it all goes into statistics.","2. Log only. You may never switch the microphone on: enter rounds on beads and on an electronic counter and mark mindful rounds. Statistics show how much you chant each day.","3. Sadhana diary. Choose what belongs to your sadhana (japa, arati, tilaka, prasad, books…) and mark it daily. A copy can be kept in your Google Sheet.","4. Little Krishna. He inspires, reminds, rejoices in your progress, you can play with him and feed him burfi. His activity is adjustable and he can be switched off."]});
+
+function buildTpl(r,P){const segs=[];let lo=r.peaks[0];
+ r.taps.forEach(tt=>{const seg=[];for(let i=0;i<r.peaks.length;i++){if(r.peaks[i]>=lo&&r.peaks[i]<tt&&r.pv[i])seg.push(r.pv[i])}segs.push(seg);lo=tt});
+ const Ln=Math.round(P);const good=segs.filter(q=>q.length>=8&&Math.abs(q.length-Ln)<=2);
+ if(good.length<3)return null;
+ good.sort((p,q)=>Math.abs(p.length-Ln)-Math.abs(q.length-Ln));const use=good.slice(0,5);
+ const costs=use.map((q,i)=>{let b=1e9;use.forEach((w,j)=>{if(i!==j){const c=dtwCost(q,w);if(c<b)b=c}});return b});
+ const thr=Math.max(0.45,Math.min(1.0,Math.max.apply(null,costs)*1.25+0.08));
+ return{tpl:use.map(q=>q.map(v=>v.map(x=>+x.toFixed(1)))),thr:+thr.toFixed(2)}}
 
 applyTheme();
 render();
