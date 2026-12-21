@@ -150,6 +150,13 @@ h1,h2,h3{font-family:var(--font-d);font-weight:600;margin:0;text-wrap:balance}
 .chip{flex:none;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:13px}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .placeholder{border:1px dashed var(--gold)}
+#scr,.sheet>div{touch-action:pan-y}
+#zw{width:100%}
+#zw h1,#zw h2,#zw h3{overflow-wrap:anywhere}
+#zw.zoomed .chips{flex-wrap:wrap;overflow:visible}
+#zw.zoomed .chip{max-width:100%;white-space:normal;text-align:center}
+.zbar{display:flex;align-items:center;gap:8px}
+.zbar button{min-width:44px}
 .vtr{font-size:14px;line-height:1.45;color:var(--muted);margin:2px 0 8px;font-style:italic}
 details.vd{margin-top:8px;border-top:1px solid var(--line,rgba(128,128,128,.25));padding-top:6px}
 details.vd summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0;list-style:none}
@@ -367,25 +374,37 @@ const A=[
 ];
 
 /* ---------- state ---------- */
-const CONFIG={VERSION:"0.3.1",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
+const CONFIG={VERSION:"0.3.3",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
 const S={lang:"ru",tab:0,mode:"voice",listening:false,rep:0,rounds:0,beads:0,goal:16,extra:2,
  snd:{tick:true,round:true,goal:true,vib:false},driving:false,sheet:null,profiles:{},hist:{},
  fav:new Set(),affCat:"all",affIdx:0,inspCat:"all",theme:0,toast:"",upd:"",
- onboard:true,step:0,range:"week",rec:null,micErr:"",newVer:"",
+ onboard:true,zoom:1,step:0,range:"week",rec:null,micErr:"",newVer:"",
  cnt:0,mind:0,rm:60,rmode:"hybrid",strict:1,geo:null,dev:"",devs:[],ekAll:false,geoQ:"",
  sad:{items:["japa","arati","tilaka","prasad"],log:{}},kr:{lvl:"active",fed:[],last:0},kv:{gar:false,line:""},rem:{japa:false,jt:"05:00",ek:true,fest:true},cloud:{url:"",email:"",last:""}};
 const LS="jp-state-v1";
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 let curDay=dkey();
-function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep","rm","rmode","strict","geo","sad","kr","rem","cloud","dev"].forEach(k=>{if(j[k]!==undefined)S[k]=(S[k]&&typeof S[k]==="object"&&!Array.isArray(S[k])&&j[k]&&typeof j[k]==="object")?Object.assign(S[k],j[k]):j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
+/* damaged or old saved data must never stop the app from opening */
+function sanitize(){try{
+ const ob=v=>v&&typeof v==="object"&&!Array.isArray(v);
+ if(!ob(S.profiles))S.profiles={};else Object.keys(S.profiles).forEach(k=>{const p=S.profiles[k];if(!ob(p)||!(p.P>0))delete S.profiles[k];else if(p.tpl&&!Array.isArray(p.tpl))delete p.tpl});
+ if(!ob(S.hist))S.hist={};else Object.keys(S.hist).forEach(k=>{if(!ob(S.hist[k]))delete S.hist[k]});
+ if(!ob(S.sad))S.sad={items:["japa","arati","tilaka","prasad"],log:{}};if(!Array.isArray(S.sad.items))S.sad.items=["japa","arati","tilaka","prasad"];if(!ob(S.sad.log))S.sad.log={};
+ if(S.geo&&(!ob(S.geo)||!isFinite(S.geo.lat)||!isFinite(S.geo.lon)))S.geo=null;
+ if(S.neg&&!ob(S.neg))S.neg=null;
+ if(!(S.zoom>=1&&S.zoom<=2.2))S.zoom=1;
+ if(!(S.goal>=1))S.goal=16;
+}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep","rm","rmode","strict","geo","sad","kr","rem","cloud","dev","zoom","neg"].forEach(k=>{if(j[k]!==undefined)S[k]=(S[k]&&typeof S[k]==="object"&&!Array.isArray(S[k])&&j[k]&&typeof j[k]==="object")?Object.assign(S[k],j[k]):j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
+ sanitize();
  curDay=dkey(new Date(Date.now()-S.rm*60000));const h=S.hist[curDay]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0}
-function save(){S.hist[curDay]={a:S.rounds,b:S.beads,c:S.cnt,m:S.mind};try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard,rm:S.rm,rmode:S.rmode,strict:S.strict,geo:S.geo,sad:S.sad,kr:S.kr,rem:S.rem,cloud:S.cloud,dev:S.dev}))}catch(e){}}
+function save(){S.hist[curDay]={a:S.rounds,b:S.beads,c:S.cnt,m:S.mind};try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard,rm:S.rm,rmode:S.rmode,strict:S.strict,geo:S.geo,sad:S.sad,kr:S.kr,rem:S.rem,cloud:S.cloud,dev:S.dev,zoom:S.zoom,neg:S.neg}))}catch(e){}}
 function rollover(){const k=dkey(new Date(Date.now()-S.rm*60000));if(k!==curDay){save();curDay=k;const h=S.hist[k]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0;S.rep=0;return true}return false}
 load();
 const t=()=>T[S.lang];
 const target=()=>108+S.extra;const REC_N=10;
 /* ---------- on-device syllable counter (no network, audio is never stored) ---------- */
-const MA={ins:0.9,del:0.9,thr:0.6,minCov:0.85};
+const MA={ins:0.9,del:0.9,thr:0.6,minCov:0.9};
 function vdist(a,b){let s=0;for(let i=0;i<a.length;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s/a.length)/8}
 function Matcher(tpls,thr){this.thr=thr||MA.thr;this.tpls=tpls.map(t=>({t:t,L:t.length}));this.reset()}
 Matcher.prototype.reset=function(){this.q=1e9;this.tpls.forEach(o=>{o.col=new Float32Array(o.L+1).fill(1e9);o.col[0]=0;o.len=new Int16Array(o.L+1)})};
@@ -414,7 +433,7 @@ Core.prototype.gate=function(){ /* is the sound since the last repetition japa-l
   const mean=iv.reduce((a,b)=>a+b,0)/iv.length,sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)*(b-mean),0)/iv.length);
   if(sd/mean>(st>1?0.75:1.0))return false;
   if(c.ioi&&(m<c.ioi*0.45||m>c.ioi*2.2))return false}
- if(this.mt){const lim=this.mt.thr*(st>1?0.85:1.0);if(this.mt.q>lim)return false}
+ if(this.mt){const lim=this.mt.thr*(st>1?0.5:0.6);if(this.mt.q>lim)return false}
  return true};
 Core.prototype.onSyl=function(ct,t,vec,lv,flat){
  const c=this.cfg,st=c.strict==null?1:c.strict;
@@ -462,7 +481,8 @@ Core.prototype.frame=function(db,t,vec,flat){
 
 const Mic={stream:null,timer:null,core:null,src:null,an:null};
 function profList(){return Object.keys(S.profiles).map(k=>S.profiles[k])}
-function curCfg(){const l=profList();const p=l.length?l[0]:{P:32,pauseMs:800};const tpl=[];let thr=0;l.forEach(q=>{if(q.tpl)q.tpl.forEach(x=>tpl.push(x));if(q.thr)thr=Math.max(thr,q.thr)});return{P:p.P,pauseMs:p.pauseMs,tpl:tpl.length?tpl:null,thr:thr||0.6,ioi:p.ioi,mode:S.rmode,strict:S.strict}}
+function curCfg(){const l=profList();const p=l.length?l[0]:{P:32,pauseMs:800};const tpl=[];let thr=0;l.forEach(q=>{if(q.tpl)q.tpl.forEach(x=>tpl.push(x));if(q.thr)thr=Math.max(thr,q.thr)});return{P:p.P,pauseMs:p.pauseMs,tpl:tpl.length?tpl:null,thr:Math.min(thr||0.6,S.neg&&S.neg.thr?S.neg.thr:9),ioi:p.ioi,mode:S.rmode,strict:S.strict}}
+function rawThr(){let th=0;profList().forEach(q=>{if(q.thr)th=Math.max(th,q.thr)});return th||0.6}
 const hasTpl=()=>profList().some(p=>p.tpl&&p.tpl.length);
 let lastPick=0;
 function autoPick(core){const l=profList();if(l.length<2)return;const now=performance.now();if(now-lastPick<4000)return;lastPick=now;
@@ -642,6 +662,11 @@ function vSet(){const x=t();
  <div class="note"><b>${x.privacy}.</b> ${x.privTxt}</div></div>`}
 
 function vSheet(){const x=t();const s2=vSheet2();if(s2)return s2;
+ if(S.negRec){const r=S.negRec;return `<div class="sheet"><div data-stop="1"><div class="eyebrow">${L("Защита от болтовни","Babble protection")}</div><h2 style="font-size:27px;margin:4px 0 10px">${L("Запишите «ерунду»","Record some nonsense")}</h2>
+  <div class="card" style="border-color:var(--gold)"><div class="small">${L("Говорите 30 секунд что угодно, только не мантру: рассказывайте о своём дне, бормочите, напевайте, издавайте странные звуки, кашляйте. Приложение запомнит, какие звуки не нужно считать джапой.","Speak for 30 seconds about anything except the mantra: tell about your day, mumble, hum, make odd sounds, cough. The app will remember which sounds must not count as japa.")}</div></div>
+  ${r.on?`<div class="row between" style="margin:14px 0 6px"><b>${L("Идёт запись","Recording")}</b><span class="pill" id="negt">${r.left} ${L("сек","s")}</span></div><div class="bar" aria-hidden="true"><i id="lvl2" style="background:var(--good);width:0%"></i></div><button class="btn ghost block" data-a="negcancel" style="margin-top:14px">${L("Отмена","Cancel")}</button>`
+  :`<button class="btn block" data-a="negbegin" style="margin-top:14px">${L("Начать запись (30 секунд)","Start (30 seconds)")}</button><button class="btn ghost block" data-a="negcancel" style="margin-top:8px">${L("Закрыть","Close")}</button>`}
+  ${r.msg?`<div class="note" style="margin-top:12px"><b>${esc(r.msg)}</b></div>`:""}</div></div>`}
  if(S.rec){const r=S.rec;
   return `<div class="sheet"><div data-stop="1"><div class="eyebrow">${x.styles[r.k]}</div><h2 style="font-size:27px;margin:4px 0 10px">${x.recIntro}</h2>
   <div class="card" style="border-color:var(--gold)"><div class="small muted">${x.recOne}</div><div class="verse" style="font-size:23px;font-style:normal">${x.mantraFull}</div></div>
@@ -668,15 +693,24 @@ function vDrive(){return S.driving?`<div class="drive"><div class="r">${t().driv
 
 /* ---------- render ---------- */
 function applyTheme(){const r=document.documentElement;if(S.theme===0)r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme===1?"light":"dark")}
-function render(){
+/* safety net: a render error must never leave a blank app that cannot be opened again */
+let crashN=0;
+function render(){try{render0();crashN=0}catch(e){crashN++;try{console.error(e)}catch(_){}
+  if(crashN<=2){S.sheet=null;S.rec=null;S.negRec=null;S.tab=crashN===1?S.tab:0;try{render0();return}catch(e2){e=e2}}
+  const app=document.getElementById("app")||document.body;const msg=String(e&&e.message||e).slice(0,300).replace(/[<>&]/g,"");
+  app.innerHTML=`<div style="padding:24px;font-family:-apple-system,system-ui,sans-serif;max-width:520px;margin:0 auto;color:#0E2428"><h2 style="font-size:24px">Japa Sakhi: что-то пошло не так</h2><p>Ваши данные на телефоне целы. Нажмите «Обновить», это чаще всего помогает.</p><p style="font-size:12px;opacity:.7;word-break:break-all">${msg}</p>
+  <button style="width:100%;padding:16px;font-size:17px;border-radius:14px;border:0;background:#0E7C7B;color:#fff;margin:6px 0" onclick="location.href='?reset=1'">Обновить приложение</button>
+  <button style="width:100%;padding:16px;font-size:17px;border-radius:14px;border:1px solid #0E7C7B;background:#fff;color:#0E2428;margin:6px 0" onclick="try{var d=localStorage.getItem('jp-state-v1');var b=new Blob([d||''],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='japa-sakhi-backup.json';document.body.appendChild(a);a.click()}catch(e){alert('Не получилось')}">Сохранить копию данных в файл</button>
+  <button style="width:100%;padding:16px;font-size:17px;border-radius:14px;border:1px solid #B33;background:#fff;color:#B33;margin:6px 0" onclick="if(confirm('Стереть все данные приложения на этом телефоне?')){try{localStorage.removeItem('jp-state-v1')}catch(e){}location.href='?reset=1'}">Стереть данные и начать заново</button></div>`}}
+function render0(){
  save();
  const x=t();const scr=$(".screen");const st=scr?scr.scrollTop:0;
  rollover();const views=[vJapa,vSadhana,vInspire,vAff,vStats,vSet];
  const tabIcons=[I.beads,SAD[1].ic,I.book,I.feather,I.chart,I.gear];
  $("#app").innerHTML=`<header class="top"><div class="brand">${logo}<span>Japa Sakhi</span></div><div class="row" style="gap:8px"><span class="pill good">${L("офлайн","offline")}</span>${S.onboard?"":kFab()}</div></header>${updBanner()}
- <main class="screen" id="scr">${views[S.tab]()}</main>
+ <main class="screen" id="scr"><div id="zw">${views[S.tab]()}</div></main>
  <nav class="tabs" role="tablist">${x.tabs.map((n,i)=>`<button class="tab" role="tab" aria-selected="${S.tab===i}" data-a="tab" data-v="${i}">${tabIcons[i]}<span>${n}</span></button>`).join("")}</nav>${vSheet()}${vDrive()}${vOnboard()}`;
- $(".screen").scrollTop=st;updateJapa();
+ applyZoom();$(".screen").scrollTop=st;updateJapa();
  document.documentElement.lang=S.lang;
 }
 
@@ -732,6 +766,24 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{if(e.target.id==="goalIn"){S.goal=Math.max(1,Math.min(108,+e.target.value||16));render()}});
 document.addEventListener("keydown",e=>{if(e.key===" "&&S.tab===0&&S.mode==="tap"&&e.target===document.body){e.preventDefault();addRep(1)}});
+/* ---------- babble protection: the person records 30 s of nonsense; the threshold is tightened below the closest false match ---------- */
+function buildNeg(pv,P,tpls,thr){const V=pv.filter(Boolean);const Ln=Math.round(P);
+ if(V.length<Ln+8||!tpls||!tpls.length)return{err:1};
+ let m=1e9,n=0;
+ [Ln-2,Ln,Ln+2].forEach(w=>{for(let i=0;i+w<=V.length;i+=3){const win=V.slice(i,i+w);n++;for(const tp of tpls){const c=dtwCost(win,tp);if(c<m)m=c}}});
+ const posMax=Math.max(0.3,(thr-0.08)/1.25),want=m*0.9,lo=posMax*1.02,nt=Math.max(lo,Math.min(thr,want));
+ return{thr:+nt.toFixed(2),m:+m.toFixed(2),n:n,warn:want<lo,ts:Date.now()}}
+let negTimer=null;
+function negStop(){if(negTimer){clearInterval(negTimer);negTimer=null}micStop()}
+async function negBegin(){const r=S.negRec;r.msg="";r.peaks=[];r.pv=[];
+ try{await micStart({cfg:{P:1e9,pauseMs:1e9,strict:0,mode:"rhythm"},onPeak:(tm,v)=>{r.peaks.push(tm);r.pv.push(v)}});r.on=true;r.left=30;render();
+  negTimer=setInterval(()=>{r.left--;const e=document.getElementById("negt");if(e)e.textContent=r.left+" "+L("сек","s");if(r.left<=0)negFinish()},1000)}
+ catch(e){r.msg=micMsg(e);render()}}
+function negFinish(){const r=S.negRec;negStop();const c=curCfg();
+ if(!r||!c.tpl){S.negRec=null;render();return}
+ const res=buildNeg(r.pv,c.P,c.tpl,rawThr());
+ if(res.err){r.on=false;r.msg=L("Слишком мало звуков. Говорите непрерывно все 30 секунд и чуть громче.","Too few sounds. Speak continuously for all 30 seconds, a little louder.");render();return}
+ S.neg=res;S.negRec=null;save();toast(res.warn?L("Сохранено. Но ваша болтовня близка к мантре: перезапишите образцы мантры чётче","Saved, but your talk is close to the mantra: re-record the mantra samples more clearly"):L("Защита настроена","Protection set"));render()}
 /* ---------- voice sample recording ---------- */
 async function recBegin(){const r=S.rec;r.msg="";
  try{await micStart({cfg:{P:1e9,pauseMs:1e9,strict:0,mode:"rhythm"},onPeak:(tm,v)=>{r.peaks.push(tm);r.pv.push(v)}});r.on=true;render()}catch(e){r.msg=micMsg(e);render()}}
@@ -749,7 +801,7 @@ function computeProfile(pk,tp){
  return{p:{P:+P.toFixed(2),pauseMs:Math.round(Math.max(450,Math.min(1400,m*2.6))),rate:+(inr.length/((te-t0)/1000)).toFixed(2),cv:+cv.toFixed(2),ioi:Math.round(m)},warn:cv>0.25}}
 function recFinish(){const r=S.rec;micStop();const res=computeProfile(r.peaks,r.taps);
  if(res.err){r.on=false;r.taps=[];r.peaks=[];r.pv=[];r.n=0;r.msg=t()[res.err];render();return}
- try{const bt=buildTpl(r,res.p.P);if(bt){res.p.tpl=bt.tpl;res.p.thr=bt.thr}}catch(e){}S.profiles[r.k]=res.p;S.rec=null;save();toast(t().saved+(res.warn?" · "+t().recWarn:""));render()}
+ try{const bt=buildTpl(r,res.p.P);if(bt){res.p.tpl=bt.tpl;res.p.thr=bt.thr}}catch(e){}S.profiles[r.k]=res.p;S.neg=null;S.rec=null;save();toast(t().saved+(res.warn?" · "+t().recWarn:""));render()}
 /* ---------- updates ---------- */
 async function checkUpdate(silent){if(!silent){S.upd=t().checking;render()}
  try{const r=await fetch(CONFIG.UPDATE_URL+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();
@@ -1108,9 +1160,13 @@ const GA=[
 let INS_EXT={items:[],offTr:{},araticSongs:[]};
 fetch("inspiration.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{INS_EXT=Object.assign(INS_EXT,j||{});if(S.tab===2)render()}).catch(()=>{});
 function audioTag(u){return u?`<audio controls preload="none" src="${esc(u)}" style="width:100%;margin-top:8px"></audio>`:""}
-function vOffenses(){const x=t();
- return `<div class="note"><b>${L("Десять оскорблений святого имени","Ten offenses against the holy name")}.</b> ${L("Здесь краткие формулировки своими словами. Литературный перевод Шрилы Прабхупады с санскритом вставляется в файл inspiration.json (поле offTr), так как это текст издательства.","Short wordings in my own words. Srila Prabhupada's literary translation with Sanskrit is inserted via inspiration.json (offTr) because it is the publisher's text.")}</div>
- ${OFF.map((o,i)=>{const tr=INS_EXT.offTr&&INS_EXT.offTr[String(i+1)];return `<article class="card"><div class="eyebrow">${L("Оскорбление","Offense")} ${i+1}</div><div style="margin:4px 0 6px">${esc(S.lang==="ru"?o[0]:o[1])}</div>${tr&&tr.sa?`<div class="verse">${esc(tr.sa).replace(/\n/g,"<br>")}</div>`:""}${tr&&(tr.ru||tr.en)?`<div class="small">${esc(S.lang==="ru"?(tr.ru||tr.en):(tr.en||tr.ru))}</div>`:""}${audioTag(tr&&tr.audio)}<div class="ref small" style="margin-top:8px"><a href="https://vedabase.io/en/library/cc/adi/8/24/" target="_blank" rel="noopener">ЧЧ Ади 8.24 · ${x.open}</a></div></article>`}).join("")}`}
+function vOffenses(){const x=t();const of=INS_EXT.offenses;
+ if(Array.isArray(of)&&of.length){return `<div class="note"><b>${L("Десять оскорблений святого имени","Ten offenses against the holy name")}.</b> ${L("Дословно из комментария Шрилы Прабхупады к «Чайтанья-чаритамрите» (Ади 8.24), русский перевод ББТ.","Verbatim from Srila Prabhupada's purport to Caitanya-caritamrta (Adi 8.24).")}</div>
+ ${of.map(o=>{const txt=S.lang==="en"?(o.en||o.ru):(o.ru||o.en);return `<article class="card"><div class="eyebrow">${L("Оскорбление","Offense")} ${o.n}</div><div style="margin:4px 0 2px">${esc(txt)}</div></article>`}).join("")}
+ <div class="ref small"><a href="${esc(S.lang==="en"?"https://vedabase.io/en/library/cc/adi/8/24/":(INS_EXT.offensesUrl||"https://gitabase.com/rus/CC/1/8/24"))}" target="_blank" rel="noopener">${L("ЧЧ Ади 8.24 · открыть","CC Adi 8.24 · open")}</a></div>`}
+ return `<div class="note"><b>${L("Десять оскорблений святого имени","Ten offenses against the holy name")}.</b> ${L("Здесь краткие формулировки своими словами. Дословный текст из комментария Шрилы Прабхупады (ЧЧ Ади 8.24) подставляется из файла inspiration.json, который вы собираете скриптом (команда offenses).","Short wordings in my own words. The verbatim text from Srila Prabhupada's purport (CC Adi 8.24) comes from inspiration.json built by the script (offenses command).")}</div>
+ ${OFF.map((o,i)=>`<article class="card"><div class="eyebrow">${L("Оскорбление","Offense")} ${i+1}</div><div style="margin:4px 0 6px">${esc(S.lang==="ru"?o[0]:o[1])}</div></article>`).join("")}
+ <div class="ref small"><a href="https://vedabase.io/en/library/cc/adi/8/24/" target="_blank" rel="noopener">ЧЧ Ади 8.24 · ${x.open}</a></div>`}
 function vArati(){return `<div class="sheet" data-a="closesheet"><div data-stop="1"><div class="row between"><h2 style="font-size:26px;margin:0">${L("Гаура-арати","Gaura-arati")}</h2><button class="iconbtn" data-a="closesheet" aria-label="${L("Закрыть","Close")}">×</button></div>
  <p class="muted small">${L("Песня Бхактивиноды Тхакура, поётся во время мангала-арати. Над каждым словом дан пословный перевод, под строфой литературный. Перевод мой, это черновик: сверьте с вашим бхаджан-сборником.","Song by Bhaktivinoda Thakura, sung during mangala-arati. Word-for-word above, literary below. The translation is my own draft: please check it against your bhajan book.")}</p>
  ${GA.map(st=>`<div class="card" style="margin-bottom:10px">${[st[0],st[1]].map(line=>`<div class="wline">${line.map(w=>`<span class="wd"><i>${esc(w[1])}</i><b>${esc(w[0])}</b></span>`).join("")}</div>`).join("")}<div class="small" style="margin-top:6px">${esc(st[2])}</div></div>`).join("")}
@@ -1158,11 +1214,38 @@ function vStats(){const x=t();const d=statData();const S3=i=>d.a[i]+d.b[i]+d.c[i
  <div class="small muted" style="margin-top:8px"><i class="gmk"></i> ${L("планка (ваша цель дня). Столбец с обводкой цвета акцента значит, что план выполнен или перевыполнен.","your daily goal line. A highlighted bar means the plan was met or exceeded.")}${S.range!=="year"?` <b>${L("Дней с планом","Days on plan")}: ${met} ${L("из","of")} ${days}</b>`:""}</div></div>
  <div class="card"><div class="eyebrow">${L("Внимательные круги","Mindful rounds")}</div><div class="chart3">${d.labels.map((l,i)=>`<div class="c"><div class="m" style="height:${d.m[i]/Math.max(1,...d.m)*100}%"></div></div>`).join("")}</div><div class="small muted" style="margin-top:6px">${L("Круги, прочитанные с полным вниманием. Цель: чтобы их доля росла.","Rounds chanted with full attention. The goal is a growing share.")}</div></div>
  ${vCal()}</div>`}
+/* ---------- text zoom: pinch with two fingers or A-/A+ in settings. Text reflows, the place in the text is kept ---------- */
+const ZMIN=1,ZMAX=2.2;
+function zOn(){return S.sheet?(S.sheet==="arati"||S.sheet==="ekglory"):(S.tab===2||S.tab===3)}
+function applyZoom(){const z=zOn()?(S.zoom||1):1;const w=document.getElementById("zw");if(w){w.style.zoom=z;w.classList.toggle("zoomed",z>1.05)}const sh=document.querySelector(".sheet>div");if(sh)sh.style.zoom=(S.sheet==="arati"||S.sheet==="ekglory")?(S.zoom||1):1}
+(function(){let g=null,tm=null;
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ document.addEventListener("touchstart",e=>{if(e.touches.length!==2)return;
+  const my=(e.touches[0].clientY+e.touches[1].clientY)/2,mx=(e.touches[0].clientX+e.touches[1].clientX)/2;
+  const tg=document.elementFromPoint(mx,my);if(!tg||!zOn()){g=null;return}
+  const sh=tg.closest(".sheet>div"),sc=sh||tg.closest("#scr");if(!sc){g=null;return}
+  const r=tg.getBoundingClientRect();
+  g={d0:dist(e.touches),z0:S.zoom||1,my,scroller:sc,a:tg,off:(my-r.top)/(r.height||1)};
+ },{passive:true});
+ document.addEventListener("touchmove",e=>{if(!g||e.touches.length!==2)return;e.preventDefault();
+  const z=Math.max(ZMIN,Math.min(ZMAX,g.z0*dist(e.touches)/g.d0));if(Math.abs(z-(S.zoom||1))<0.01)return;
+  S.zoom=z;applyZoom();
+  const r=g.a.getBoundingClientRect();g.scroller.scrollTop+=(r.top+g.off*r.height)-g.my;
+ },{passive:false});
+ const end=e=>{if(g&&e.touches.length<2){g=null;clearTimeout(tm);tm=setTimeout(save,300)}};
+ document.addEventListener("touchend",end);document.addEventListener("touchcancel",end);
+ ["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+})();
+function zoomBy(d){const z=Math.round(Math.max(ZMIN,Math.min(ZMAX,(S.zoom||1)+d))*100)/100;S.zoom=z;save();render()}
 /* ---------- inspiration (with ten offenses and arati) ---------- */
 function vInspire(){const x=t();const ext=(INS_EXT.items||[]).filter(i=>i&&i.cat);const hasIso=ext.some(i=>i.cat==="iso");const cats=["all","off","gita","sb","cc"].concat(hasIso?["iso"]:[]).concat(["pr"]);const lab={off:L("10 оскорблений","10 offenses"),iso:L("Ишопанишада","Sri Isopanisad")};
- const base=ext.length?V.filter(v=>v.c==="pr"):V;const list=base.concat(ext.map(i=>({c:i.cat,ref:i.ref,url:i.url,sa:i.sa,tr:i.tr,syn:i.syn,purport:i.purport,ru:i.ru,en:i.en,audio:i.audio}))).filter(v=>S.inspCat==="all"||v.c===S.inspCat);
+ const hasLet=ext.some(i=>i.cat==="pr");const base=ext.length?V.filter(v=>v.c==="pr"&&!hasLet):V;const list=base.concat(ext.map(i=>({c:i.cat,ref:i.ref,url:i.url,sa:i.sa,tr:i.tr,syn:i.syn,purport:i.purport,ru:i.ru,en:i.en,enTr:i.enTr,enSyn:i.enSyn,enPurport:i.enPurport,enUrl:i.enUrl,audio:i.audio}))).filter(v=>S.inspCat==="all"||v.c===S.inspCat);
  const br=z=>esc(z).replace(/\n\n/g,"<br><br>").replace(/\n/g,"<br>");
- const card=v=>{const txt=v[S.lang]||v.ru||"";const en=S.lang==="en"&&!v.en&&v.ru;return `<article class="card ${v.ph?"placeholder":""}"><div class="eyebrow">${esc(x.cats[v.c]||lab[v.c]||v.c)}${v.ref&&!v.ph?" · "+esc(v.ref):""}</div>${v.sa?`<div class="verse">${br(v.sa)}</div>`:""}${v.tr&&v.tr!==v.sa?`<div class="vtr">${br(v.tr)}</div>`:""}${v.syn?`<details class="vd"><summary>${L("Пословный перевод","Word for word")}</summary><div class="vbody">${br(v.syn)}</div></details>`:""}<div class="small" style="margin-top:6px"><span class="muted">${v.ph?"":x.para+": "}</span>${esc(txt)}</div>${en?`<div class="muted small" style="margin-top:4px">${L("","English translation is not added yet; showing Russian.")}</div>`:""}${v.purport?`<details class="vd"><summary>${L("Комментарий","Purport")}</summary><div class="vbody">${br(v.purport)}</div></details>`:""}${audioTag(v.audio)}<div class="ref small" style="margin-top:8px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.ref)} · ${x.open}</a></div></article>`};
+ const card=v=>{const isEn=S.lang==="en";const letter=v.c==="pr"&&!v.ph;
+  if(letter){const body=v.en||v.ru||"";return `<article class="card"><div class="eyebrow">${L("Письмо Прабхупады","Prabhupada's letter")}</div><div style="margin:4px 0"><b>${esc(v.ref)}</b></div><details class="vd"><summary>${L("Читать письмо (текст на английском)","Read the letter")}</summary><div class="vbody">${br(body)}</div></details><div class="ref small" style="margin-top:8px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${L("Открыть на Ведабазе","Open on Vedabase")}</a></div></article>`}
+  const tr=isEn&&v.enTr?v.enTr:v.tr,syn=isEn&&v.enSyn?v.enSyn:v.syn,pur=isEn&&v.enPurport?v.enPurport:v.purport,url=isEn&&v.enUrl?v.enUrl:v.url;
+  const txt=isEn?(v.en||v.ru||""):(v.ru||v.en||"");const fb=isEn&&!v.en&&v.ru;
+  return `<article class="card ${v.ph?"placeholder":""}"><div class="eyebrow">${esc(x.cats[v.c]||lab[v.c]||v.c)}${v.ref&&!v.ph?" · "+esc(v.ref):""}</div>${v.sa?`<div class="verse">${br(v.sa)}</div>`:""}${tr&&tr!==v.sa?`<div class="vtr">${br(tr)}</div>`:""}${syn?`<details class="vd"><summary>${isEn?"Word for word":"Пословный перевод"}</summary><div class="vbody">${br(syn)}</div></details>`:""}<div class="small" style="margin-top:6px"><span class="muted">${v.ph?"":x.para+": "}</span>${esc(txt)}</div>${fb?`<div class="muted small" style="margin-top:4px">English translation is not added yet; showing Russian.</div>`:""}${pur?`<details class="vd"><summary>${isEn?"Purport":"Комментарий"}</summary><div class="vbody">${br(pur)}</div></details>`:""}${audioTag(v.audio)}<div class="ref small" style="margin-top:8px"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(v.ref)} · ${x.open}</a></div></article>`};
  return `<div class="stack"><div><h2 style="font-size:30px">${x.inspire}</h2><div class="muted small">${x.inspireSub}</div></div>
  <div class="chips">${cats.map(c=>`<button class="chip" data-a="icat" data-v="${c}" aria-pressed="${S.inspCat===c}">${c==="all"?x.all:(lab[c]||x.cats[c])}</button>`).join("")}<button class="chip" data-a="arati">${L("Арати","Arati")}</button></div>
  ${S.inspCat==="off"?vOffenses():list.map(card).join("")}</div>`}
@@ -1173,12 +1256,14 @@ function vSet(){const x=t();const rm=[["hybrid",L("Гибрид","Hybrid")],["rh
  const dev=S.devs.length?`<select id="devSel" data-a="dev" aria-label="mic">${`<option value="">${L("По умолчанию","Default")}</option>`+S.devs.map((d,i)=>`<option value="${esc(d.id)}" ${S.dev===d.id?"selected":""}>${esc(d.label||("Mic "+(i+1)))}</option>`).join("")}</select>`:`<button class="btn sm ghost" data-a="devs">${L("Показать","Show")}</button>`;
  return `<div class="stack"><h2 style="font-size:30px">${x.set}</h2>
  <div class="card"><div class="set"><b>${x.lang}</b><div class="seg" style="min-width:150px"><button data-a="lang" data-v="ru" aria-pressed="${S.lang==="ru"}">RU</button><button data-a="lang" data-v="en" aria-pressed="${S.lang==="en"}">EN</button></div></div>
+ <div class="set"><div><b>${L("Размер текста","Text size")}</b><small>${L("Работает в разделах «Вдохновение», «Аффирмации» и в арати. Можно раздвинуть два пальца прямо на тексте","Works in Inspiration, Affirmations and Arati. You can also spread two fingers right on the text")}</small></div><div class="zbar"><button class="chip" data-a="zoomdn" aria-label="${L("Меньше","Smaller")}">А−</button><span class="small muted" style="min-width:42px;text-align:center">${Math.round((S.zoom||1)*100)}%</span><button class="chip" data-a="zoomup" aria-label="${L("Больше","Larger")}">А+</button></div></div>
  <div class="set"><b>${x.theme}</b><div class="seg" style="min-width:210px">${x.themes.map((n,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${S.theme===i}">${n}</button>`).join("")}</div></div>
  <div class="set"><div><b>${x.goalTitle}</b><small>${x.goalD}</small></div><div class="levels">${[4,8,16].map(n=>`<button class="chip" data-a="goal" data-v="${n}" aria-pressed="${S.goal===n}">${n}</button>`).join("")}<input id="goalIn" type="number" min="1" max="108" value="${S.goal}" aria-label="${x.goalTitle}" data-a="goalin"></div></div>
  <div class="set"><div><b>${L("Фиксация дня","Day closes at")}</b><small>${L("В это время по часам телефона день уходит в статистику, а счётчик «Сегодня» начинается заново. По умолчанию 01:00.","At this time on the phone clock the day goes to statistics and Today starts again. Default 01:00.")}</small></div><input id="rmIn" type="time" value="${hhmm(S.rm)}" data-a="rmin" aria-label="${L("Фиксация дня","Day closes at")}"></div></div>
  <div class="card"><div class="eyebrow">${L("Распознавание","Recognition")}</div>
  <div class="seg" style="margin:8px 0">${rm.map(r=>`<button data-a="rmode" data-v="${r[0]}" aria-pressed="${S.rmode===r[0]}">${r[1]}</button>`).join("")}</div><div class="small muted">${rdesc[S.rmode]}</div>
  <div class="set"><div><b>${L("Защита от разговора","Talk protection")}</b><small>${L("Отсекает речь, кашель, чихание, вздохи, зевоту. Строже значит меньше ложных кругов, но чуть выше риск пропустить круг.","Filters speech, coughs, sneezes, sighs, yawns. Stricter means fewer false rounds but a slightly higher chance to miss one.")}</small></div><div class="seg" style="min-width:150px">${[[0,L("Выкл","Off")],[1,L("Норма","Normal")],[2,L("Строго","Strict")]].map(s=>`<button data-a="strict" data-v="${s[0]}" aria-pressed="${S.strict===s[0]}">${s[1]}</button>`).join("")}</div></div>
+ <div class="set"><div><b>${L("Защита от болтовни","Babble protection")}</b><small>${!hasTpl()?L("Сначала запишите образцы голоса (кнопка ниже).","First record your voice samples (button below)."):S.neg?(S.neg.warn?L("Настроено, но ваша речь близка к мантре. Лучше перезаписать образцы мантры чётче.","Set, but your speech is close to the mantra. Better re-record the mantra samples more clearly."):L("Настроено. Строгость подобрана по вашей болтовне.","Set. Strictness tuned on your talk.")):L("Запишите 30 секунд болтовни и непонятных звуков, чтобы приложение не принимало их за джапу.","Record 30 seconds of talk and odd sounds so the app does not take them for japa.")}</small></div><div class="seg" style="min-width:120px;flex-direction:column;gap:6px"><button class="btn sm" data-a="negopen" ${hasTpl()?"":"disabled"}>${S.neg?L("Записать заново","Record again"):L("Записать","Record")}</button>${S.neg?`<button class="btn sm ghost" data-a="negreset">${L("Сбросить","Reset")}</button>`:""}</div></div>
  <div class="set"><div><b>${L("Микрофон","Microphone")}</b><small>${L("Для наушников или Bluetooth-гарнитуры выберите её здесь. Образцы голоса записывайте тем же микрофоном, которым будете читать.","Pick your headset here. Record your voice samples with the same microphone you will chant with.")}</small></div>${dev}</div>
  <button class="btn ghost block" data-a="voices" style="margin-top:8px">${x.voiceSamples}</button></div>
  <div class="card"><div class="eyebrow">${L("Регион и напоминания","Region and reminders")}</div>
@@ -1231,6 +1316,12 @@ function extraClick(a,v,el){switch(a){
  case"geopick":{const r=REG[+v];applyGeo({name:S.lang==="ru"?r[0]:r[1],lat:r[2],lon:r[3],tz:r[4]});break}
  case"geoauto":if(!navigator.geolocation){toast(L("Геолокация недоступна","Geolocation unavailable"));break}navigator.geolocation.getCurrentPosition(p=>{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"UTC";applyGeo({name:"",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),tz})},()=>toast(L("Нет доступа к местоположению","Location denied")),{timeout:10000});break;
  case"geoman":{const la=parseFloat(($("#mLat")||{}).value),lo=parseFloat(($("#mLon")||{}).value);if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=66&&Math.abs(lo)<=180)applyGeo({name:"",lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"});else toast(L("Проверьте координаты (широта до 66°)","Check coordinates (latitude up to 66°)"));break}
+ case"negopen":micStop();wakeOff();S.listening=false;S.negRec={on:false,left:30,peaks:[],pv:[],msg:""};render();break;
+ case"negbegin":negBegin();break;
+ case"negcancel":negStop();S.negRec=null;render();break;
+ case"negreset":S.neg=null;save();toast(L("Сброшено","Reset"));render();break;
+ case"zoomdn":zoomBy(-0.2);break;
+ case"zoomup":zoomBy(0.2);break;
  case"ekglory":S.sheet="ekglory";render();break;
  case"ekall":S.ekAll=!S.ekAll;render();break;
  case"subround":if(S.rounds>0){S.rounds--;updateJapa();toast(L("Круг убран","Round removed"))}break;
