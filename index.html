@@ -150,6 +150,13 @@ h1,h2,h3{font-family:var(--font-d);font-weight:600;margin:0;text-wrap:balance}
 .chip{flex:none;padding:7px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:13px}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .placeholder{border:1px dashed var(--gold)}
+.vtr{font-size:14px;line-height:1.45;color:var(--muted);margin:2px 0 8px;font-style:italic}
+details.vd{margin-top:8px;border-top:1px solid var(--line,rgba(128,128,128,.25));padding-top:6px}
+details.vd summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0;list-style:none}
+details.vd summary::-webkit-details-marker{display:none}
+details.vd summary::before{content:"▸ ";opacity:.7}
+details.vd[open] summary::before{content:"▾ "}
+details.vd .vbody{font-size:14px;line-height:1.55;padding-bottom:6px}
 /* affirmation */
 .aff{background:linear-gradient(160deg,var(--surface2),var(--surface));padding:24px 20px;border-radius:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden;border:1px solid var(--line)}
 .aff p{font-family:var(--font-d);font-size:27px;line-height:1.2;font-weight:600;margin:0;text-wrap:balance;position:relative}
@@ -360,7 +367,7 @@ const A=[
 ];
 
 /* ---------- state ---------- */
-const CONFIG={VERSION:"0.3.0",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
+const CONFIG={VERSION:"0.3.1",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
 const S={lang:"ru",tab:0,mode:"voice",listening:false,rep:0,rounds:0,beads:0,goal:16,extra:2,
  snd:{tick:true,round:true,goal:true,vib:false},driving:false,sheet:null,profiles:{},hist:{},
  fav:new Set(),affCat:"all",affIdx:0,inspCat:"all",theme:0,toast:"",upd:"",
@@ -1129,7 +1136,7 @@ function vCal(){if(!S.geo)return `<div class="card"><div class="eyebrow">${L("Э
  const row=(d,nm,sub,e)=>{const n=daysUntil(e);return `<div class="set"><div><b>${esc(nm)}</b><small>${esc(d)}${sub?" · "+sub:""}</small></div><span class="pill ${n<=1?"good":""}">${n===0?L("сегодня","today"):n===1?L("завтра","tomorrow"):n+" "+L("дн.","d")}</span></div>`};
  return `<div class="card"><div class="row between"><div class="eyebrow">${L("Экадаши","Ekadashi")} · ${esc(geoName(S.geo))}</div><button class="chip" data-a="geo">${L("Регион","Region")}</button></div>
  ${ek.map(e=>row(fmtD(e),ekName(e)+(e.krishna?"":""),L("парана ","parana ")+fmtT(e.paranStart)+"–"+fmtT(e.paranEnd),e)).join("")||`<div class="small muted">—</div>`}
- <div class="small muted" style="margin-top:8px">${L("Расчёт по солнечным и лунным формулам на устройстве, по правилам вайшнавского поста (арунодая, випхула). Для вашего региона сверяйте с календарём храма.","Computed on the device with Vaishnava fasting rules. Please compare with your temple calendar.")}</div></div>
+ <button class="btn ghost block" style="margin-top:10px" data-a="ekglory">${L("Слава экадаши","The glory of Ekadashi")}</button><div class="small muted" style="margin-top:8px">${L("Расчёт по солнечным и лунным формулам на устройстве, по правилам вайшнавского поста (арунодая, випхула). Для вашего региона сверяйте с календарём храма.","Computed on the device with Vaishnava fasting rules. Please compare with your temple calendar.")}</div></div>
  <div class="card"><div class="eyebrow">${L("Вайшнавские праздники","Vaishnava festivals")}</div>${fe.map(e=>row(fmtD(e),S.lang==="ru"?e.ru:e.en,"",e)).join("")||`<div class="small muted">—</div>`}
  <button class="btn ghost block" style="margin-top:10px" data-a="ekall">${S.ekAll?L("Свернуть","Collapse"):L("Показать больше","Show more")}</button><div class="small muted" style="margin-top:8px">${L("Даты праздников ориентировочные (возможен сдвиг на день). Перед праздником сверьтесь с календарём вашего храма.","Festival dates are approximate (a one-day shift is possible). Check your temple calendar.")}</div></div>`}
 function vStats(){const x=t();const d=statData();const S3=i=>d.a[i]+d.b[i]+d.c[i];
@@ -1152,11 +1159,13 @@ function vStats(){const x=t();const d=statData();const S3=i=>d.a[i]+d.b[i]+d.c[i
  <div class="card"><div class="eyebrow">${L("Внимательные круги","Mindful rounds")}</div><div class="chart3">${d.labels.map((l,i)=>`<div class="c"><div class="m" style="height:${d.m[i]/Math.max(1,...d.m)*100}%"></div></div>`).join("")}</div><div class="small muted" style="margin-top:6px">${L("Круги, прочитанные с полным вниманием. Цель: чтобы их доля росла.","Rounds chanted with full attention. The goal is a growing share.")}</div></div>
  ${vCal()}</div>`}
 /* ---------- inspiration (with ten offenses and arati) ---------- */
-function vInspire(){const x=t();const cats=["all","off","gita","sb","cc","pr"];const lab={off:L("10 оскорблений","10 offenses")};
- const ext=(INS_EXT.items||[]).filter(i=>i&&i.cat);const list=V.concat(ext.map(i=>({c:i.cat,ref:i.ref,url:i.url,sa:i.sa,ru:i.ru,en:i.en,audio:i.audio}))).filter(v=>S.inspCat==="all"||v.c===S.inspCat);
+function vInspire(){const x=t();const ext=(INS_EXT.items||[]).filter(i=>i&&i.cat);const hasIso=ext.some(i=>i.cat==="iso");const cats=["all","off","gita","sb","cc"].concat(hasIso?["iso"]:[]).concat(["pr"]);const lab={off:L("10 оскорблений","10 offenses"),iso:L("Ишопанишада","Sri Isopanisad")};
+ const base=ext.length?V.filter(v=>v.c==="pr"):V;const list=base.concat(ext.map(i=>({c:i.cat,ref:i.ref,url:i.url,sa:i.sa,tr:i.tr,syn:i.syn,purport:i.purport,ru:i.ru,en:i.en,audio:i.audio}))).filter(v=>S.inspCat==="all"||v.c===S.inspCat);
+ const br=z=>esc(z).replace(/\n\n/g,"<br><br>").replace(/\n/g,"<br>");
+ const card=v=>{const txt=v[S.lang]||v.ru||"";const en=S.lang==="en"&&!v.en&&v.ru;return `<article class="card ${v.ph?"placeholder":""}"><div class="eyebrow">${esc(x.cats[v.c]||lab[v.c]||v.c)}${v.ref&&!v.ph?" · "+esc(v.ref):""}</div>${v.sa?`<div class="verse">${br(v.sa)}</div>`:""}${v.tr&&v.tr!==v.sa?`<div class="vtr">${br(v.tr)}</div>`:""}${v.syn?`<details class="vd"><summary>${L("Пословный перевод","Word for word")}</summary><div class="vbody">${br(v.syn)}</div></details>`:""}<div class="small" style="margin-top:6px"><span class="muted">${v.ph?"":x.para+": "}</span>${esc(txt)}</div>${en?`<div class="muted small" style="margin-top:4px">${L("","English translation is not added yet; showing Russian.")}</div>`:""}${v.purport?`<details class="vd"><summary>${L("Комментарий","Purport")}</summary><div class="vbody">${br(v.purport)}</div></details>`:""}${audioTag(v.audio)}<div class="ref small" style="margin-top:8px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.ref)} · ${x.open}</a></div></article>`};
  return `<div class="stack"><div><h2 style="font-size:30px">${x.inspire}</h2><div class="muted small">${x.inspireSub}</div></div>
  <div class="chips">${cats.map(c=>`<button class="chip" data-a="icat" data-v="${c}" aria-pressed="${S.inspCat===c}">${c==="all"?x.all:(lab[c]||x.cats[c])}</button>`).join("")}<button class="chip" data-a="arati">${L("Арати","Arati")}</button></div>
- ${S.inspCat==="off"?vOffenses():list.map(v=>`<article class="card ${v.ph?"placeholder":""}"><div class="eyebrow">${x.cats[v.c]||v.c}</div>${v.sa?`<div class="verse">${esc(v.sa).replace(/\n/g,"<br>")}</div>`:""}<div class="small"><span class="muted">${v.ph?"":x.para+": "}</span>${esc(v[S.lang]||v.ru||"")}</div>${audioTag(v.audio)}<div class="ref small" style="margin-top:8px"><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.ref)} · ${x.open}</a></div></article>`).join("")}</div>`}
+ ${S.inspCat==="off"?vOffenses():list.map(card).join("")}</div>`}
 /* ---------- settings ---------- */
 function swb(on,a,v,l,d){return `<div class="set"><div><b>${l}</b><small>${d||""}</small></div><button class="sw" role="switch" aria-checked="${!!on}" aria-label="${l}" data-a="${a}" data-v="${v}"></button></div>`}
 function vSet(){const x=t();const rm=[["hybrid",L("Гибрид","Hybrid")],["rhythm",L("Ритм","Rhythm")],["phonetic",L("Фонетика","Phonetic")]];
@@ -1202,7 +1211,16 @@ function vGeo(){const filt=(S.geoQ||"").toLowerCase();const list=REG.filter(r=>!
  <input class="txt" id="geoQ" placeholder="${L("Поиск города","Search city")}" value="${esc(S.geoQ||"")}" style="margin:10px 0" aria-label="${L("Поиск города","Search city")}">
  <div class="stack" style="gap:6px;max-height:36vh;overflow:auto">${list.map(r=>`<button class="card row between" style="text-align:left;padding:10px 14px" data-a="geopick" data-v="${REG.indexOf(r)}"><b>${esc(S.lang==="ru"?r[0]:r[1])}</b><span class="small muted">${r[4]}</span></button>`).join("")}</div>
  <details style="margin-top:10px"><summary class="small">${L("Ввести координаты вручную","Enter coordinates")}</summary><div class="row" style="margin:8px 0;flex-wrap:wrap"><input class="txt" id="mLat" placeholder="lat 55.75" style="flex:1;min-width:90px"><input class="txt" id="mLon" placeholder="lon 37.62" style="flex:1;min-width:90px"></div><button class="btn sm" data-a="geoman">OK</button></details></div></div>`}
-function vSheet2(){if(S.sheet==="geo")return vGeo();if(S.sheet==="sadcfg")return vSadCfg();if(S.sheet==="arati")return vArati();if(S.sheet==="krishna")return vKrishna();return""}
+function vEkGlory(){const ex=INS_EXT.ekGlory;const P=[
+[L("Что это за день","What this day is"),L("Экадаши — одиннадцатый лунный день каждой половины месяца, то есть два раза в месяц, около 24 раз в год. Это день Господа Хари: вайшнавы называют его Хари-васара.","Ekadashi is the eleventh lunar day of each fortnight, about 24 times a year. Vaishnavas call it Hari-vasara, the day of Lord Hari.")],
+[L("Зачем он нужен","Why we observe it"),L("Цель не в голоде, а в том, чтобы освободить день от обычных забот тела и отдать его памяти о Кришне: больше слушать, больше повторять святое имя, читать книги Шрилы Прабхупады, петь киртан. Многие читают в этот день дополнительные круги.","The point is not hunger but freeing the day from ordinary bodily concerns and giving it to remembrance of Krishna: more hearing, more chanting, reading Srila Prabhupada's books, kirtan. Many chant extra rounds.")],
+[L("Как соблюдают","How it is observed"),L("Традиционно не едят зерновые и бобовые (и продукты из них), а многие соблюдают и более строгий пост. Утром следующего дня пост прерывают в окне «парана», время которого приложение показывает рядом с датой. Если по здоровью нельзя поститься строго, лучше посоветоваться со своим духовным наставником.","Traditionally grains and beans (and their products) are avoided, and many keep a stricter fast. The fast is broken the next morning within the parana window shown next to the date. If your health does not allow a strict fast, consult your spiritual teacher.")],
+[L("Предание","The tradition"),L("В Падма-пуране и в Хари-бхакти-виласе рассказывается о богине Экадаши: она явилась из тела Господа Вишну и победила демона Муру, а затем была благословлена: кто соблюдает этот день, тот получает чистую преданность и освобождается от последствий грехов. Это краткий пересказ своими словами, не цитата.","The Padma Purana and Hari-bhakti-vilasa tell of the goddess Ekadashi, who appeared from the body of Lord Vishnu and defeated the demon Mura; she was then blessed so that those who keep this day receive pure devotion and freedom from sinful reactions. This is a short retelling in my own words, not a quotation.")]];
+ const tex=ex&&(ex.ru||ex.en)?`<div class="card" style="margin-top:10px"><div class="eyebrow">${L("Из книг","From the books")}</div><div class="small" style="margin-top:6px">${esc(S.lang==="ru"?(ex.ru||ex.en):(ex.en||ex.ru)).replace(/\n\n/g,"<br><br>")}</div></div>`:"";
+ return `<div class="sheet" data-a="closesheet"><div data-stop="1"><div class="row between"><h2 style="font-size:26px;margin:0">${L("Слава экадаши","The glory of Ekadashi")}</h2><button class="iconbtn" data-a="closesheet" aria-label="${L("Закрыть","Close")}">×</button></div>
+ ${P.map(p=>`<div style="margin-top:12px"><b>${p[0]}</b><div class="small" style="margin-top:4px">${p[1]}</div></div>`).join("")}${tex}
+ <div class="muted small" style="margin-top:12px">${L("Краткое описание составлено своими словами. Официальные тексты ББТ о каждом экадаши можно добавить в файл inspiration.json (поле ekGlory).","Short description in my own words. Official BBT texts about each Ekadashi can be added in inspiration.json (field ekGlory).")}</div></div></div>`}
+function vSheet2(){if(S.sheet==="geo")return vGeo();if(S.sheet==="sadcfg")return vSadCfg();if(S.sheet==="arati")return vArati();if(S.sheet==="krishna")return vKrishna();if(S.sheet==="ekglory")return vEkGlory();return""}
 function applyGeo(g){S.geo=g;calCache.key="";S.sheet=null;save();toast(L("Регион: ","Region: ")+geoName(g));render()}
 function extraClick(a,v,el){switch(a){
  case"sad":{if(v==="japa")break;const k=curDay;S.sad.log[k]=S.sad.log[k]||{};const on=!S.sad.log[k][v];S.sad.log[k][v]=on?1:0;save();if(on){sRound&&0;kSay(KW[v]||"offer",{scene:null})}render();break}
@@ -1213,6 +1231,7 @@ function extraClick(a,v,el){switch(a){
  case"geopick":{const r=REG[+v];applyGeo({name:S.lang==="ru"?r[0]:r[1],lat:r[2],lon:r[3],tz:r[4]});break}
  case"geoauto":if(!navigator.geolocation){toast(L("Геолокация недоступна","Geolocation unavailable"));break}navigator.geolocation.getCurrentPosition(p=>{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"UTC";applyGeo({name:"",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),tz})},()=>toast(L("Нет доступа к местоположению","Location denied")),{timeout:10000});break;
  case"geoman":{const la=parseFloat(($("#mLat")||{}).value),lo=parseFloat(($("#mLon")||{}).value);if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=66&&Math.abs(lo)<=180)applyGeo({name:"",lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"});else toast(L("Проверьте координаты (широта до 66°)","Check coordinates (latitude up to 66°)"));break}
+ case"ekglory":S.sheet="ekglory";render();break;
  case"ekall":S.ekAll=!S.ekAll;render();break;
  case"subround":if(S.rounds>0){S.rounds--;updateJapa();toast(L("Круг убран","Round removed"))}break;
  case"mind":S.mind=Math.max(0,S.mind+ +v);if(+v>0){sRound();kSay("mind")}render();break;
