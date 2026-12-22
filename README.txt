@@ -1,4 +1,4 @@
-Japa Sakhi 0.3.3
+Japa Sakhi 0.3.4
 ================
 Как обновить приложение на GitHub Pages
 1. Зайдите в репозиторий, нажмите Add file → Upload files.
