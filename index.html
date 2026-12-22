@@ -376,7 +376,7 @@ const A=[
 ];
 
 /* ---------- state ---------- */
-const CONFIG={VERSION:"0.3.4",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
+const CONFIG={VERSION:"0.3.5",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
 const S={lang:"ru",tab:0,mode:"voice",listening:false,rep:0,rounds:0,beads:0,goal:16,extra:2,
  snd:{tick:true,round:true,goal:true,vib:false},driving:false,sheet:null,profiles:{},hist:{},
  fav:new Set(),affCat:"all",affIdx:0,inspCat:"all",theme:0,toast:"",upd:"",
@@ -1416,7 +1416,13 @@ async function checkUpdate(silent){if(!silent){S.upd=t().checking;render()}
   else if(!silent){S.newVer="";S.upd=t().upToDate+" (v"+CONFIG.VERSION+")"}}
  catch(e){if(!silent)S.upd=t().noNet}
  if(!silent||S.tab===5)render();else if(S.newVer)render()}
-async function applyUpdate(){try{save();if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister()}if(window.caches){const ks=await caches.keys();for(const k of ks)await caches.delete(k)}}catch(e){}
+async function applyUpdate(){
+ /* 1) check what the server really holds, so the button never loops */
+ try{const r=await fetch("index.html?c="+Date.now(),{cache:"no-store"});const h=await r.text();const m=h.match(/VERSION:"([0-9.]+)"/);
+  if(m&&S.newVer&&m[1]!==S.newVer){S.upd=L("На сервере новый version.json ("+S.newVer+"), но index.html старый ("+m[1]+"). Загрузите на GitHub свежий index.html и подождите 1–2 минуты.","Server has version.json "+S.newVer+" but index.html is "+m[1]+". Upload the new index.html and wait 1-2 minutes.");S.updFail=1;toast(L("Файлы на сервере не совпадают","Files on server do not match"));render();return}}catch(e){}
+ try{save();if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister()}if(window.caches){const ks=await caches.keys();for(const k of ks)await caches.delete(k)}}catch(e){}
+ /* 2) refresh the HTTP cache of every app file, then reload on a fresh address */
+ try{await Promise.all(["index.html","songbook.js","inspiration.json","sw.js","version.json","manifest.webmanifest",location.pathname].map(f=>fetch(f,{cache:"reload"}).catch(()=>0)))}catch(e){}
  location.replace(location.pathname+"?v="+Date.now())}
 const bootT=Date.now();
 if(/[?&]reset=1/.test(location.search)){applyUpdate()}
