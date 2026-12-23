@@ -46,6 +46,7 @@ select{max-width:55%;padding:8px 10px;border-radius:10px;border:1px solid var(--
 .kfab svg,.kx svg{width:100%;height:100%;display:block}
 .kpop{position:absolute;right:10px;bottom:calc(132px + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;gap:8px;z-index:25;max-width:92%;opacity:0;transform:translateY(20px)}
 .kpop.in{opacity:1;transform:none;transition:.35s}.kpop.out{opacity:0;transform:translateY(20px);transition:.4s}
+.kpop{pointer-events:none}.kpop .kx{pointer-events:auto}.kbub{pointer-events:none}
 .kx{width:84px;flex:none;order:2}
 .kbub{order:1;background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:13.5px;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:210px}
 .kbig{width:min(260px,70vw);margin:6px auto;cursor:pointer}.kbig svg{width:100%;display:block;overflow:visible}
@@ -113,6 +114,7 @@ h1,h2,h3{font-family:var(--font-d);font-weight:600;margin:0;text-wrap:balance}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--surface2);color:var(--fg)}
 .pill.good{color:var(--good)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:4px}
+.seg.six button{padding:9px 1px;font-size:12px}
 .seg button{padding:9px 6px;border-radius:10px;font-weight:600;font-size:13.5px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:700;background:var(--accent);color:var(--accent-fg)}
@@ -232,7 +234,7 @@ ru:{tabs:["Джапа","Садхана","Вдохновение","Аффирма
  sim:"Имитировать мантру",auto:"Авто-демо",autoStop:"Стоп демо",
  offline:"Всё на устройстве · без интернета",
  extra:"Запас на круг",extraD:"Добавочные повторения к каждому кругу, чтобы быть уверенным, что прочитано не меньше 108",
- plus:"+1",minus:"−1",setCount:"Задать число",addRounds:"Добавить круги",drive:"Вождение",voiceSamples:"Мои образцы голоса",
+ plus:"+1 повторение",minus:"−1",setCount:"Задать число повторений",addRounds:"Добавить круги",drive:"Вождение",voiceSamples:"Мои образцы голоса",
  values:"Для чего это приложение",
  valuesTxt:"Лучшая джапа — на чётках, внимательно, без других дел. Мы искренне рекомендуем именно так. Но когда руки заняты, вы за рулём, кормите малыша, ведёте дом, меняете подгузник или болеете, а также когда это дополнительные круги, приложение послушает и посчитает. Оно существует, чтобы поднимать ваш уровень, а не опускать его.",
  headset:"Для точности лучше наушники или bluetooth-гарнитура. Это не обязательно.",
@@ -258,7 +260,7 @@ ru:{tabs:["Джапа","Садхана","Вдохновение","Аффирма
  updates:"Проверить обновления",updD:"Версия 0.1 · проверяет только файл версии",checking:"Проверяю…",upToDate:"У вас последняя версия",
  privacy:"Конфиденциальность",privTxt:"Голос не покидает телефон. Анализ полностью на устройстве. Сеть нужна только для проверки обновлений и открытия ссылок.",
  roundDone:"Круг завершён",goalDone:"Норма дня выполнена. Харибол!",driveExit:"Выйти",
- volNote:"Кнопки громкости заработают в приложении для телефона.",
+ volNote:"Блютуз-кнопка (селфи-пульт) и клавиши тоже считают: Настройки → Кнопки.",
  beadsAdd:"Читал на чётках",beadsHint:"Внимательная джапа на чётках лучше всего. Впишите сюда круги, прочитанные на чётках: они попадут в статистику и в норму дня.",beadsRounds:"кругов на чётках",addBeads:"Добавить",
  beads:"На чётках",app:"В приложении",range:{week:"Неделя",month:"Месяц",year:"Год"},months:["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"],
  share:"Доля чёток",legend:"Золотым выделены круги на чётках",
@@ -289,7 +291,7 @@ en:{tabs:["Japa","Sadhana","Inspire","Affirm","Stats","Settings"],
  sim:"Simulate a mantra",auto:"Auto demo",autoStop:"Stop demo",
  offline:"All on device · no internet",
  extra:"Buffer per round",extraD:"Extra repetitions added to every round, so you can be sure at least 108 were said",
- plus:"+1",minus:"−1",setCount:"Set number",addRounds:"Add rounds",drive:"Driving",voiceSamples:"My voice samples",
+ plus:"+1 repetition",minus:"−1",setCount:"Set repetitions",addRounds:"Add rounds",drive:"Driving",voiceSamples:"My voice samples",
  values:"What this app is for",
  valuesTxt:"The best japa is on beads, attentively, with no other activity. We sincerely recommend that. But when your hands are busy, you are driving, feeding a baby, running the home, changing a diaper, or unwell, and also for additional rounds, the app listens and counts. It exists to raise your standards, not lower them.",
  headset:"Earphones or a bluetooth headset help accuracy. They are optional.",
@@ -315,7 +317,7 @@ en:{tabs:["Japa","Sadhana","Inspire","Affirm","Stats","Settings"],
  updates:"Check for updates",updD:"Version 0.1 · reads a version file only",checking:"Checking…",upToDate:"You have the latest version",
  privacy:"Privacy",privTxt:"Your voice never leaves the phone. Analysis runs fully on the device. The network is used only to check for updates and open links.",
  roundDone:"Round complete",goalDone:"Daily standard done. Haribol!",driveExit:"Exit",
- volNote:"Volume buttons will work in the phone app.",
+ volNote:"A Bluetooth shutter and keys also count: Settings → Buttons.",
  beadsAdd:"Chanted on beads",beadsHint:"Attentive japa on beads is best. Enter the rounds you chanted on beads here: they count toward your daily standard and the statistics.",beadsRounds:"rounds on beads",addBeads:"Add",
  beads:"On beads",app:"In the app",range:{week:"Week",month:"Month",year:"Year"},months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
  share:"Beads share",legend:"Gold marks rounds chanted on beads",
@@ -376,12 +378,12 @@ const A=[
 ];
 
 /* ---------- state ---------- */
-const CONFIG={VERSION:"0.3.5",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
+const CONFIG={VERSION:"0.4.2",DONATE_URL:"",DONATE_QR:"",TELEGRAM:"dushapoddushem",UPDATE_URL:"version.json"};
 const S={lang:"ru",tab:0,mode:"voice",listening:false,rep:0,rounds:0,beads:0,goal:16,extra:2,
  snd:{tick:true,round:true,goal:true,vib:false},driving:false,sheet:null,profiles:{},hist:{},
  fav:new Set(),affCat:"all",affIdx:0,inspCat:"all",theme:0,toast:"",upd:"",
  onboard:true,zoom:1,step:0,range:"week",rec:null,micErr:"",newVer:"",
- cnt:0,mind:0,rm:60,rmode:"hybrid",strict:1,geo:null,dev:"",devs:[],ekAll:false,geoQ:"",
+ cnt:0,mind:0,rm:60,t1:480,t2:720,tl:{},sleep:{},bedAt:0,keysOn:true,rmode:"hybrid",strict:1,geo:null,dev:"",devs:[],ekAll:false,geoQ:"",
  sad:{items:["japa","arati","tilaka","prasad"],log:{}},kr:{lvl:"active",fed:[],last:0},kv:{gar:false,line:""},rem:{japa:false,jt:"05:00",ek:true,fest:true},cloud:{url:"",email:"",last:""}};
 const LS="jp-state-v1";
 function dkey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -396,12 +398,19 @@ function sanitize(){try{
  if(S.neg&&!ob(S.neg))S.neg=null;
  if(!(S.zoom>=1&&S.zoom<=2.2))S.zoom=1;
  if(!(S.goal>=1))S.goal=16;
+ if(!ob(S.tl))S.tl={};else Object.keys(S.tl).forEach(k=>{if(!Array.isArray(S.tl[k]))delete S.tl[k];else S.tl[k]=S.tl[k].filter(m=>m>=0&&m<1440)});
+ if(!ob(S.sleep))S.sleep={};else Object.keys(S.sleep).forEach(k=>{if(!ob(S.sleep[k]))delete S.sleep[k]});
+ if(!(S.t1>=0&&S.t1<1440))S.t1=480;if(!(S.t2>S.t1&&S.t2<=1440))S.t2=Math.max(720,S.t1+60);if(!(S.bedAt>0))S.bedAt=0;
 }catch(e){}}
-function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep","rm","rmode","strict","geo","sad","kr","rem","cloud","dev","zoom","neg"].forEach(k=>{if(j[k]!==undefined)S[k]=(S[k]&&typeof S[k]==="object"&&!Array.isArray(S[k])&&j[k]&&typeof j[k]==="object")?Object.assign(S[k],j[k]):j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j){["lang","goal","extra","theme","profiles","hist","rep","rm","rmode","strict","geo","sad","kr","rem","cloud","dev","zoom","neg","t1","t2","tl","sleep","bedAt","keysOn"].forEach(k=>{if(j[k]!==undefined)S[k]=(S[k]&&typeof S[k]==="object"&&!Array.isArray(S[k])&&j[k]&&typeof j[k]==="object")?Object.assign(S[k],j[k]):j[k]});if(j.snd)Object.assign(S.snd,j.snd);if(j.fav)S.fav=new Set(j.fav);S.onboard=!j.seen}}catch(e){}
  sanitize();
  curDay=dkey(new Date(Date.now()-S.rm*60000));const h=S.hist[curDay]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0}
-function save(){S.hist[curDay]={a:S.rounds,b:S.beads,c:S.cnt,m:S.mind};try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard,rm:S.rm,rmode:S.rmode,strict:S.strict,geo:S.geo,sad:S.sad,kr:S.kr,rem:S.rem,cloud:S.cloud,dev:S.dev,zoom:S.zoom,neg:S.neg}))}catch(e){}}
-function rollover(){const k=dkey(new Date(Date.now()-S.rm*60000));if(k!==curDay){save();curDay=k;const h=S.hist[k]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0;S.rep=0;return true}return false}
+function minNow(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function trackTimes(){try{const T=S.rounds+S.beads+S.cnt;if(S._ld!==curDay){S._ld=curDay;S._lt=T;return}
+ if(T>S._lt){const a=S.tl[curDay]||(S.tl[curDay]=[]);const m=minNow();for(let i=S._lt;i<T;i++)a.push(m)}else if(T<S._lt){const a=S.tl[curDay];if(a)a.length=Math.max(0,a.length-(S._lt-T))}
+ S._lt=T}catch(e){}}
+function save(){S.hist[curDay]={a:S.rounds,b:S.beads,c:S.cnt,m:S.mind};trackTimes();try{localStorage.setItem(LS,JSON.stringify({lang:S.lang,goal:S.goal,extra:S.extra,theme:S.theme,profiles:S.profiles,hist:S.hist,rep:S.rep,snd:S.snd,fav:[...S.fav],seen:!S.onboard,rm:S.rm,rmode:S.rmode,strict:S.strict,geo:S.geo,sad:S.sad,kr:S.kr,rem:S.rem,cloud:S.cloud,dev:S.dev,zoom:S.zoom,neg:S.neg,t1:S.t1,t2:S.t2,tl:S.tl,sleep:S.sleep,bedAt:S.bedAt,keysOn:S.keysOn}))}catch(e){}}
+function rollover(){const k=dkey(new Date(Date.now()-S.rm*60000));if(k!==curDay){save();try{localStorage.setItem(LS+'-bak',JSON.stringify({at:Date.now(),hist:S.hist}))}catch(e){}const old=curDay;S._rolled=old;curDay=k;const h=S.hist[k]||{};S.rounds=h.a||0;S.beads=h.b||0;S.cnt=h.c||0;S.mind=h.m||0;S.rep=0;return true}return false}
 load();
 const t=()=>T[S.lang];
 const target=()=>108+S.extra;const REC_N=10;
@@ -418,7 +427,7 @@ Matcher.prototype.push=function(v){let hit=false;
    nc[j]=best;nl[j]=bl}
   o.col=nc;o.len=nl;
   for(let j=Math.ceil(L*0.5);j<=L;j++){const q=nc[j]/j;if(q<this.q)this.q=q}
-  if(nc[L]/L<=this.thr&&nl[L]>=MA.minCov*L)hit=true}
+  if(nc[L]/L<=this.thr&&nl[L]>=(S.strict>1?0.9:0.8)*L)hit=true}
  if(hit)this.reset();return hit};
 function dtwCost(a,b){const n=a.length,m=b.length;let prev=new Float32Array(m+1).fill(1e9);prev[0]=0;
  for(let j=1;j<=m;j++)prev[j]=prev[j-1]+MA.del;
@@ -433,9 +442,9 @@ Core.prototype.gate=function(){ /* is the sound since the last repetition japa-l
  const iv=this.ioi.slice(-Math.max(6,Math.min(24,Math.round(this.acc))));
  if(iv.length>=6){const s=iv.slice().sort((a,b)=>a-b),m=s[s.length>>1];
   const mean=iv.reduce((a,b)=>a+b,0)/iv.length,sd=Math.sqrt(iv.reduce((a,b)=>a+(b-mean)*(b-mean),0)/iv.length);
-  if(sd/mean>(st>1?0.75:1.0))return false;
+  if(sd/mean>(st>1?0.75:1.3))return false;
   if(c.ioi&&(m<c.ioi*0.45||m>c.ioi*2.2))return false}
- if(this.mt){const lim=this.mt.thr*(st>1?0.5:0.6);if(this.mt.q>lim)return false}
+ if(this.mt){const lim=this.mt.thr*(st>1?0.5:st>0?0.8:0.95);if(this.mt.q>lim)return false}
  return true};
 Core.prototype.onSyl=function(ct,t,vec,lv,flat){
  const c=this.cfg,st=c.strict==null?1:c.strict;
@@ -572,6 +581,7 @@ function addRep(n){
  }
  updateJapa();
 }
+function ydLine(){const d=new Date(lnow());d.setDate(d.getDate()-1);const h=S.hist[dkey(d)]||{};const v=(h.a||0)+(h.b||0)+(h.c||0);return `<div class="small muted" style="text-align:center;margin-top:6px">${L("Вчера","Yesterday")}: ${v} ${L("кругов","rounds")} · <button class="btn sm ghost" data-a="yday">${L("исправить","edit")}</button></div>`}
 function updateJapa(){
  rollover();save();updateLive();const c=$("#cnt");if(!c)return;
  c.innerHTML=S.rep+'<small>/'+target()+'</small>';
@@ -597,8 +607,8 @@ function vJapa(){const x=t();
     ${S.listening?`<div class="bar" aria-hidden="true"><i id="lvl" style="background:var(--good);width:0%"></i></div>`:""}
     ${S.micErr?`<div class="note"><b>${S.micErr}</b></div>`:""}
     ${prof?"":`<div class="note">${x.noProf}<br><button class="btn sm ghost" data-a="voices" style="margin-top:8px">${x.voiceSamples}</button></div>`}
-    <div class="small muted" style="text-align:center">${x.listenTip}</div>${prof&&!hasTpl()?`<div class="note"><b>${L("Обновите образцы голоса","Re-record voice samples")}.</b> ${L("Новые режимы распознавания учатся на ваших образцах. Запишите их заново, это займёт минуту.","The new recognition modes learn from your samples. Record them again, it takes a minute.")}</div>`:""}`
- : `<button class="tapzone" data-a="plus">${x.tap}: ${x.plus}</button><div class="small muted" style="text-align:center">${x.volNote}</div>`;
+    <div class="small muted" style="text-align:center">${x.listenTip}</div>${prof&&!hasTpl()?`<div class="note"><b>${L("Обновите образцы голоса","Re-record voice samples")}.</b> ${L("Новые режимы распознавания учатся на ваших образцах. Запишите их заново, это займёт минуту.","The new recognition modes learn from your samples. Record them again, it takes a minute.")}</div>`:""}${ydLine()}`
+ : `<button class="tapzone" data-a="plus">${x.tap}: ${x.plus}</button><div class="small muted" style="text-align:center">${x.volNote}</div>${ydLine()}`;
  return `<div class="stack">${vBanner()}
  <div class="seg" role="group"><button data-a="mode" data-v="voice" aria-pressed="${S.mode==="voice"}">${x.voice}</button><button data-a="mode" data-v="tap" aria-pressed="${S.mode==="tap"}">${x.tap}</button></div>
  <div class="ring">${ringSvg()}<div class="center"><div class="big" id="cnt"></div><div class="rounds muted small" id="rd"></div></div></div>
@@ -634,21 +644,27 @@ function vAff(){const x=t();const cats=["all","focus","steady","busy","hard"];
  ${S.fav.size?[...S.fav].map(i=>`<div class="card small">${esc(A[i][S.lang])}</div>`).join(""):""}
  </div>`}
 function dayVal(d){const k=dkey(d);if(k===curDay)return{a:S.rounds,b:S.beads};return S.hist[k]||{a:0,b:0}}
-function statData(){rollover();const r=S.range,x=t();const now=new Date();let labels=[],b=[],a=[],nowI=0;
- if(r==="week"){const dow=(now.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);const fut=i>dow;const v=fut?{a:0,b:0}:dayVal(d);labels.push(x.days[i]);b.push(v.b);a.push(v.a)}nowI=dow}
- else if(r==="month"){for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const v=dayVal(d);b.push(v.b);a.push(v.a);labels.push(i%5===0?String(d.getDate()):"")}nowI=29}
- else{const y=now.getFullYear();for(let m=0;m<12;m++){let sb=0,sa=0;for(const k in S.hist){if(+k.slice(0,4)===y&&+k.slice(5,7)===m+1){const v=k===curDay?{a:S.rounds,b:S.beads}:S.hist[k];sb+=v.b;sa+=v.a}}b.push(sb);a.push(sa);labels.push(x.months[m])}nowI=now.getMonth()}
- return{n:b.length,labels,b,a,now:nowI}}
+const pad2=n=>String(n).padStart(2,"0");
+function tbk(d){const k=dkey(d);const v=dv(d);const tt=v.a+v.b+v.c;const arr=S.tl[k]||[];let e=0,md=0,l=0;for(const m of arr){if(m>=S.rm&&m<S.t1)e++;else if(m>=S.t1&&m<S.t2)md++;else l++}
+ const kn=Math.min(tt,e+md+l);if(kn<e+md+l){const f=kn/(e+md+l||1);e=Math.round(e*f);md=Math.round(md*f);l=kn-e-md}
+ return{e,md,l,u:Math.max(0,tt-kn)}}
+function aggDays(start,n){const s={a:0,b:0,c:0,m:0,e:0,md:0,l:0,u:0};const d=new Date(start);const lim=dkey(lnow());for(let i=0;i<n;i++){if(dkey(d)>lim)break;const v=dv(d),q=tbk(d);s.a+=v.a;s.b+=v.b;s.c+=v.c;s.m+=v.m;s.e+=q.e;s.md+=q.md;s.l+=q.l;s.u+=q.u;d.setDate(d.getDate()+1)}return s}
+function rangeName(k){return({week:L("Неделя","Week"),month:L("Месяц","Month"),m4:L("4 месяца","4 months"),m6:L("6 месяцев","6 months"),year:L("Год","Year"),all:L("Всё время","All time")})[k]||k}
+function rangeShort(k){return({week:L("Нед.","Wk"),month:L("Мес.","Mo"),m4:L("4 мес","4 mo"),m6:L("6 мес","6 mo"),year:L("Год","Yr"),all:L("Всё","All")})[k]||k}
+function statData(){rollover();const r=S.range,x=t();const now=lnow();const o={labels:[],a:[],b:[],c:[],m:[],g:[],e:[],md:[],l:[],u:[],now:0,daily:true};
+ const push=(l,v,g)=>{o.labels.push(l);["a","b","c","m","e","md","l","u"].forEach(k=>o[k].push(v[k]||0));o.g.push(g)};
+ const Zr=()=>({a:0,b:0,c:0,m:0,e:0,md:0,l:0,u:0});
+ if(r==="week"){const dow=(now.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);push(x.days[i],i>dow?Zr():aggDays(d,1),i>dow?0:S.goal)}o.now=dow}
+ else if(r==="month"||r==="m4"){const n=r==="month"?30:120,st=r==="month"?5:10;for(let i=n-1;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);push(i%st===0?String(d.getDate()):"",aggDays(d,1),S.goal)}o.now=n-1}
+ else if(r==="m6"){o.daily=false;for(let j=25;j>=0;j--){const st=new Date(now);st.setDate(now.getDate()-j*7-6);push(j%4===0?pad2(st.getDate())+"."+pad2(st.getMonth()+1):"",aggDays(st,7),S.goal*7)}o.now=25}
+ else if(r==="year"){o.daily=false;const y=now.getFullYear();for(let m=0;m<12;m++){const dim=new Date(y,m+1,0).getDate();const el=m<now.getMonth()?dim:m===now.getMonth()?now.getDate():0;push(x.months[m],aggDays(new Date(y,m,1),dim),S.goal*el)}o.now=now.getMonth()}
+ else{o.daily=false;const keys=Object.keys(S.hist).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort();const f=keys.length?new Date(keys[0]+"T12:00:00"):now;
+  const months=(now.getFullYear()-f.getFullYear())*12+now.getMonth()-f.getMonth()+1;
+  if(months>36){for(let y=f.getFullYear();y<=now.getFullYear();y++){const days=Math.round((new Date(y+1,0,1)-new Date(y,0,1))/864e5);const el=y<now.getFullYear()?days:Math.round((now-new Date(y,0,1))/864e5)+1;push(String(y),aggDays(new Date(y,0,1),days),S.goal*el)}}
+  else{for(let i=0;i<months;i++){const dt=new Date(f.getFullYear(),f.getMonth()+i,1);const dim=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();const last=i===months-1;const el=last?now.getDate():dim;const lab=months<=12?x.months[dt.getMonth()]:(i%Math.ceil(months/12)===0?pad2(dt.getMonth()+1)+"."+String(dt.getFullYear()).slice(2):"");push(lab,aggDays(dt,dim),S.goal*el)}}
+  o.now=o.labels.length-1}
+ return o}
 function streak(){rollover();let n=0,first=true;const d=new Date();for(let i=0;i<4000;i++){const v=dayVal(d);if(v.a+v.b>=S.goal)n++;else if(!first)break;first=false;d.setDate(d.getDate()-1)}return n}
-function vStats(){const x=t();const d=statData();
- const tb=d.b.reduce((p,c)=>p+c,0),ta=d.a.reduce((p,c)=>p+c,0),tt=tb+ta;const mx=Math.max(...d.b.map((v,i)=>v+d.a[i]),1);
- return `<div class="stack"><h2 style="font-size:30px">${x.stats}</h2>
- <div class="seg" role="group">${["week","month","year"].map(k=>`<button data-a="range" data-v="${k}" aria-pressed="${S.range===k}">${x.range[k]}</button>`).join("")}</div>
- <div class="kpis"><div class="card"><b style="color:var(--gold)">${tb}</b><span class="small muted">${x.beads}</span></div><div class="card"><b style="color:var(--accent)">${ta}</b><span class="small muted">${x.app}</span></div>
- <div class="card"><b>${tt}</b><span class="small muted">${x.roundsWord} · ${tt?Math.round(tb/tt*100):0}% ${x.beads.toLowerCase()}</span></div><div class="card"><b>${streak()}</b><span class="small muted">${x.streak}</span></div></div>
- <div class="card"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><div class="eyebrow">${x.range[S.range]}</div><div class="small muted"><i class="dot" style="background:var(--gold)"></i>${x.beads} <i class="dot" style="background:var(--accent);margin-left:8px"></i>${x.app}</div></div>
- <div class="chart ${d.n>12?"dense":""}">${d.labels.map((l,i)=>{const bb=d.b[i],aa=d.a[i];return `<div class="c ${i===d.now?"now":""}"><div class="stk" style="height:${Math.max(2,(bb+aa)/mx*100)}%"><b class="bd" style="flex:${bb}"></b><b class="ap" style="flex:${aa}"></b></div><span>${l}</span></div>`}).join("")}</div>
- <div class="small muted" style="margin-top:10px">${x.legend}</div></div></div>`}
 function sw(k,l,d){return `<div class="set"><div><b>${l}</b><small>${d}</small></div><button class="sw" role="switch" aria-checked="${S.snd[k]}" aria-label="${l}" data-a="snd" data-v="${k}"></button></div>`}
 function vSet(){const x=t();
  return `<div class="stack"><h2 style="font-size:30px">${x.set}</h2>
@@ -741,6 +757,10 @@ document.addEventListener("click",e=>{
     S.sheet="setc";const n=document.createElement("div");n.className="sheet";n.innerHTML=`<div data-stop="1"><h2 style="font-size:26px">${t().setCount}</h2><div class="row" style="margin:12px 0"><input id="scIn" type="number" min="0" max="${target()-1}" value="${S.rep}" aria-label="${t().setCount}"><button class="btn" id="scOk">OK</button></div></div>`;
     $("#app").appendChild(n);n.addEventListener("click",ev=>{if(ev.target===n){n.remove();S.sheet=null}});
     n.querySelector("#scOk").onclick=()=>{S.rep=Math.max(0,Math.min(target()-1,+n.querySelector("#scIn").value||0));n.remove();S.sheet=null;updateJapa()};break}
+  case"yday":{S.sheet="yd";const n=document.createElement("div");n.className="sheet";const d=new Date(lnow());d.setDate(d.getDate()-1);const k=dkey(d);const h=Object.assign({a:0,b:0,c:0,m:0},S.hist[k]||{});
+    n.innerHTML=`<div data-stop="1"><h2 style="font-size:24px">${L("Вчера","Yesterday")}: ${k}</h2><div class="small muted">${L("Если вчерашний счёт не записался, поправьте здесь. Это кругов в приложении.","If yesterday was not recorded, correct it here. Rounds in the app.")}</div><div class="row" style="margin:12px 0"><input id="ydIn" type="number" min="0" max="999" value="${h.a}"><button class="btn" id="ydOk">OK</button></div></div>`;
+    $("#app").appendChild(n);n.addEventListener("click",ev=>{if(ev.target===n){n.remove();S.sheet=null}});
+    n.querySelector("#ydOk").onclick=()=>{const v=Math.max(0,Math.min(999,+n.querySelector("#ydIn").value||0));S.hist[k]=Object.assign(h,{a:v});save();n.remove();S.sheet=null;toast(L("Вчера: ","Yesterday: ")+v);render()};break}
   case"addround":S.rounds++;sRound();toast(t().roundDone+" · "+S.rounds);updateJapa();break;
   case"extra":S.extra=Math.max(0,Math.min(20,S.extra+ +v));render();break;
   case"drive":S.driving=true;if(!S.listening)setListening(true);else render();break;
@@ -767,7 +787,26 @@ document.addEventListener("click",e=>{
  }
 });
 document.addEventListener("change",e=>{if(e.target.id==="goalIn"){S.goal=Math.max(1,Math.min(108,+e.target.value||16));render()}});
-document.addEventListener("keydown",e=>{if(e.key===" "&&S.tab===0&&S.mode==="tap"&&e.target===document.body){e.preventDefault();addRep(1)}});
+/* hardware keys: BT shutter, volume, media */
+const KEYS={AudioVolumeUp:1,AudioVolumeDown:1,VolumeUp:1,VolumeDown:1,Enter:1," ":1,MediaPlayPause:1,MediaTrackNext:1,MediaTrackPrevious:1,MediaPlay:1,MediaPause:1,Camera:1,ArrowUp:1,ArrowDown:1,PageUp:1,PageDown:1};
+const KCODES={24:1,25:1,13:1,32:1,175:1,174:1,176:1,177:1,179:1,38:1,40:1,33:1,34:1};
+let lastKeyAt=0;
+function keyHit(src){const now=Date.now();if(now-lastKeyAt<300)return;lastKeyAt=now;
+ if(S.tab===5){const el=$("#klast");if(el)el.textContent=L("Получено: ","Received: ")+src;return}
+ if(!S.keysOn||S.tab!==0||S.onboard||S.sheet)return;addRep(1)}
+document.addEventListener("keydown",e=>{const tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return;
+ if(KEYS[e.key]||KCODES[e.keyCode]){const bt=e.target&&e.target.tagName==="BUTTON"&&(e.key==="Enter"||e.key===" ");if(bt&&S.tab!==5)return;
+  if(S.tab===5||(S.keysOn&&S.tab===0&&!S.sheet)){e.preventDefault();keyHit((e.key||"?")+" / "+(e.code||"?")+" / "+e.keyCode)}}});
+let kAudio=null;
+function kMedia(){try{
+ if(!kAudio){const sr=8000,n=sr*2,b=new ArrayBuffer(44+n),v=new DataView(b);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+  kAudio=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));kAudio.loop=true;kAudio.volume=0.01}
+ kAudio.play().catch(()=>{});
+ if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:"Japa Sakhi",artist:L("Счёт джапы","Japa count")});
+  ["play","pause","nexttrack","previoustrack","seekforward","seekbackward","stop"].forEach(a=>{try{navigator.mediaSession.setActionHandler(a,()=>{keyHit("media:"+a);if(kAudio&&kAudio.paused)kAudio.play().catch(()=>{})})}catch(e){}});
+  navigator.mediaSession.playbackState="playing"}
+ S.kmOn=true;return true}catch(e){return false}}
 /* ---------- babble protection: the person records 30 s of nonsense; the threshold is tightened below the closest false match ---------- */
 function buildNeg(pv,P,tpls,thr){const V=pv.filter(Boolean);const Ln=Math.round(P);
  if(V.length<Ln+8||!tpls||!tpls.length)return{err:1};
@@ -1165,6 +1204,7 @@ function vSadhana(){const items=S.sad.items.map(sadById).filter(Boolean);const k
  return `<div class="stack"><div><h2 style="font-size:30px">${L("Садхана","Sadhana")}</h2><div class="muted small">${L("Отмечайте то, что вы делаете сегодня. Данные хранятся на телефоне много лет.","Mark what you did today. Data is kept on the phone for years.")}</div></div>
  ${S.geo?vBanner():""}
  <button class="btn gold block" data-a="songbook" style="padding:16px;font-size:17px">${L("Песенник: службы и баджаны","Songbook: services and bhajans")}</button>
+ ${vSleepBtns()}
  <div class="card"><div class="row between"><div class="eyebrow">${L("Сегодня","Today")}</div><span class="pill">${done} ${L("из","of")} ${items.length}</span></div>
  <div class="bar" style="margin:8px 0 12px"><i style="width:${items.length?done/items.length*100:0}%;background:var(--accent)"></i></div>
  ${items.length?`<div class="sgrid">${items.map(s=>{const on=sadDone(s.id,k);return `<button class="sit" aria-pressed="${on}" data-a="sad" data-v="${s.id}" ${s.auto?'aria-describedby="sauto"':""}>${s.ic}<b>${S.lang==="ru"?s.ru:s.en}</b>${s.auto?`<small>${tot()} / ${S.goal}</small>`:`<small>${sadStreak(s.id)} ${L("дн.","d")}</small>`}</button>`}).join("")}</div><div id="sauto" class="small muted" style="margin-top:8px">${L("Джапа отмечается сама, когда выполнена цель дня.","Japa is ticked automatically when the daily goal is reached.")}</div>`
@@ -1228,13 +1268,6 @@ function updateLive(){const n=document.getElementById("lv-n");if(!n)return;const
  const g=S.goal;document.getElementById("lv-t").textContent=L("из ","of ")+g+" · "+(T>=g?(T>g?L("плана перевыполнено на ","over plan by ")+(T-g):L("цель выполнена","goal reached")):L("осталось ","left ")+(g-T));
  const w=v=>Math.min(100,v/Math.max(g,T)*100)+"%";document.getElementById("lv-a").style.width=w(T);document.getElementById("lv-b").style.width=w(S.beads+S.cnt);document.getElementById("lv-c").style.width=w(S.cnt);
  document.getElementById("lv-d").innerHTML=`<span><i class="dot" style="background:var(--accent)"></i>${L("приложение","app")} ${S.rounds}</span> <span><i class="dot" style="background:var(--gold)"></i>${L("чётки","beads")} ${S.beads}</span> <span><i class="dot" style="background:var(--plum)"></i>${L("счётчик","counter")} ${S.cnt}</span> <span>✦ ${L("внимательных","mindful")} ${S.mind}</span>`}
-function statData(){rollover();const r=S.range,x=t();const now=lnow();const o={labels:[],a:[],b:[],c:[],m:[],g:[],now:0};
- const push=(l,v,g)=>{o.labels.push(l);o.a.push(v.a);o.b.push(v.b);o.c.push(v.c);o.m.push(v.m);o.g.push(g)};
- if(r==="week"){const dow=(now.getDay()+6)%7;for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-dow+i);push(x.days[i],i>dow?Z():dv(d),i>dow?0:S.goal)}o.now=dow}
- else if(r==="month"){for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);push(i%5===0?String(d.getDate()):"",dv(d),S.goal)}o.now=29}
- else{const y=now.getFullYear();for(let m=0;m<12;m++){const s=Z();for(const k in S.hist){if(+k.slice(0,4)===y&&+k.slice(5,7)===m+1){const v=k===curDay?{a:S.rounds,b:S.beads,c:S.cnt,m:S.mind}:S.hist[k];s.a+=v.a||0;s.b+=v.b||0;s.c+=v.c||0;s.m+=v.m||0}}
-  const dim=new Date(y,m+1,0).getDate();const el=m<now.getMonth()?dim:m===now.getMonth()?now.getDate():0;push(x.months[m],s,S.goal*el)}o.now=now.getMonth()}
- return o}
 function streak(){rollover();let n=0,first=true;const d=lnow();for(let i=0;i<4000;i++){const v=dv(d);if(v.a+v.b+v.c>=S.goal)n++;else if(!first)break;first=false;d.setDate(d.getDate()-1)}return n}
 function vCal(){if(!S.geo)return `<div class="card"><div class="eyebrow">${L("Экадаши и праздники","Ekadashi and festivals")}</div><p class="small muted" style="margin:6px 0 10px">${L("Выберите регион, и приложение рассчитает экадаши по джйотиш и вайшнавские праздники для вашего места.","Choose your region and the app will calculate ekadashi and Vaishnava festivals for your place.")}</p><button class="btn block" data-a="geo">${L("Выбрать регион","Choose region")}</button></div>`;
  const c=calc();const nE=S.ekAll?c.ek.length:6;const ek=c.ek.filter(e=>daysUntil(e)>=0).slice(0,nE),fe=c.fe.filter(e=>daysUntil(e)>=0).slice(0,S.ekAll?90:6);
@@ -1244,23 +1277,46 @@ function vCal(){if(!S.geo)return `<div class="card"><div class="eyebrow">${L("Э
  <button class="btn ghost block" style="margin-top:10px" data-a="ekglory">${L("Слава экадаши","The glory of Ekadashi")}</button><div class="small muted" style="margin-top:8px">${L("Расчёт по солнечным и лунным формулам на устройстве, по правилам вайшнавского поста (арунодая, випхула). Для вашего региона сверяйте с календарём храма.","Computed on the device with Vaishnava fasting rules. Please compare with your temple calendar.")}</div></div>
  <div class="card"><div class="eyebrow">${L("Вайшнавские праздники","Vaishnava festivals")}</div>${fe.map(e=>row(fmtD(e),S.lang==="ru"?e.ru:e.en,"",e)).join("")||`<div class="small muted">—</div>`}
  <button class="btn ghost block" style="margin-top:10px" data-a="ekall">${S.ekAll?L("Свернуть","Collapse"):L("Показать больше","Show more")}</button><div class="small muted" style="margin-top:8px">${L("Даты праздников ориентировочные (возможен сдвиг на день). Перед праздником сверьтесь с календарём вашего храма.","Festival dates are approximate (a one-day shift is possible). Check your temple calendar.")}</div></div>`}
+function vTimeCard(d){const sm=k=>d[k].reduce((p,c)=>p+c,0);const e=sm("e"),md=sm("md"),l=sm("l"),u=sm("u"),kn=e+md+l;const tt=kn+u;const T=i=>d.e[i]+d.md[i]+d.l[i]+d.u[i];const mx=Math.max(1,...d.labels.map((_,i)=>T(i)));
+ const pc=v=>kn?Math.round(v/kn*100):0;
+ return `<div class="card"><div class="eyebrow">${L("Когда вы читаете круги","When you chant")}</div>
+ <div class="small" style="margin:6px 0 10px">${kn?`<b>${pc(e)}%</b> ${L("кругов до","of rounds before")} ${hhmm(S.t1)} · <b>${pc(e+md)}%</b> ${L("до","before")} ${hhmm(S.t2)}`:L("Время кругов записывается с этой версии. Данные появятся после первых кругов.","Round times are recorded from this version. Data appears after your next rounds.")}${u&&kn?` <span class="muted">· ${u} ${L("без времени","untimed")}</span>`:""}</div>
+ <div class="chart2 ${d.labels.length>12?"dense":""}" style="height:120px">${d.labels.map((lb,i)=>`<div class="c ${i===d.now?"now":""}"><div class="stkw" style="height:98px"><div class="stk" style="height:${T(i)/mx*100}%"><b style="flex:${d.l[i]};background:var(--plum)"></b><b style="flex:${d.md[i]};background:var(--accent)"></b><b style="flex:${d.e[i]};background:var(--gold)"></b><b style="flex:${d.u[i]};background:var(--line)"></b></div></div><span>${lb}</span></div>`).join("")}</div>
+ <div class="small muted" style="margin-top:8px"><i class="dot" style="background:var(--gold)"></i>${L("до","before")} ${hhmm(S.t1)} <i class="dot" style="background:var(--accent);margin-left:6px"></i>${hhmm(S.t1)}–${hhmm(S.t2)} <i class="dot" style="background:var(--plum);margin-left:6px"></i>${L("после","after")} ${hhmm(S.t2)} <i class="dot" style="background:var(--line);margin-left:6px"></i>${L("без времени","untimed")}. ${L("Границы меняются в Настройках, статистика пересчитается сама.","Change the limits in Settings, the stats recalculate by themselves.")}</div></div>`}
+function sleepDur(m){return Math.floor(m/60)+L(" ч ","h ")+pad2(m%60)+L(" мин","m")}
+function vSleepStats(){const now=lnow();const rows=[];for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);rows.push({k:dkey(d),l:String(d.getDate()),s:S.sleep[dkey(d)]||null})}
+ const ws=rows.filter(r=>r.s&&r.s.w!=null),ds=rows.filter(r=>r.s&&r.s.d>0);
+ const avg=a=>a.length?Math.round(a.reduce((p,c)=>p+c,0)/a.length):null;const aw=avg(ws.map(r=>r.s.w)),ad=avg(ds.map(r=>r.s.d));
+ if(!ws.length)return `<div class="card"><div class="eyebrow">${L("Подъём и сон","Wake-up and sleep")}</div><div class="small muted" style="margin-top:6px">${L("Нажимайте «Проснулся» и «Лёг спать» на вкладке Садхана. Здесь появятся время подъёма и длительность сна.","Tap Woke up and Went to bed on the Sadhana tab. Wake-up times and sleep length will appear here.")}</div></div>`;
+ return `<div class="card"><div class="eyebrow">${L("Подъём и сон, 14 дней","Wake-up and sleep, 14 days")}</div>
+ <div class="small" style="margin:6px 0 10px">${L("Средний подъём","Average wake-up")} <b>${hhmm(aw)}</b>${ad?` · ${L("средний сон","average sleep")} <b>${sleepDur(ad)}</b>`:""}</div>
+ <div class="chart2 dense" style="height:110px">${rows.map(r=>{const w=r.s&&r.s.w!=null?r.s.w:null;const h=w==null?0:Math.max(6,Math.min(100,(w-180)/(660-180)*100));return `<div class="c"><div class="stkw" style="height:88px"><div class="stk" style="height:${h}%;background:${w!=null&&w<S.t1?"var(--gold)":"var(--accent)"}"></div></div><span>${r.l}</span></div>`}).join("")}</div>
+ <div class="small muted" style="margin-top:8px">${L("Высота столбца: чем позже подъём, тем выше. Золотой: подъём до","Bar height: the later you woke, the taller. Gold: woke before")} ${hhmm(S.t1)}.</div></div>`}
+function vSleepBtns(){const s=S.sleep[curDay]||{};const bd=S.bedAt?new Date(S.bedAt):null;
+ return `<div class="card"><div class="eyebrow">${L("Подъём и сон","Wake-up and sleep")}</div>
+ <div class="row" style="gap:8px;margin:8px 0"><button class="btn block" data-a="wake">☀ ${L("Проснулся","Woke up")}</button><button class="btn ghost block" data-a="bed">☾ ${L("Лёг спать","Went to bed")}</button></div>
+ <div class="small muted">${s.w!=null?`${L("Подъём сегодня","Woke up today")}: <b>${hhmm(s.w)}</b>${s.d?` · ${L("сон","sleep")} <b>${sleepDur(s.d)}</b>`:""}${s.w<S.t1&&s.w>=S.rm?` · ${L("ранний подъём","early rise")} ✓`:""}`:L("Нажмите утром «Проснулся».","Tap Woke up in the morning.")}${bd?`<br>${L("Вы легли в","You went to bed at")} ${hhmm(bd.getHours()*60+bd.getMinutes())}. ${L("Утром нажмите «Проснулся», и сон посчитается.","In the morning tap Woke up and sleep is calculated.")}`:""}</div>
+ <details style="margin-top:8px"><summary class="small muted">${L("Исправить время подъёма","Correct wake-up time")}</summary><input id="swIn" type="time" value="${s.w!=null?hhmm(s.w):""}" style="margin-top:6px" aria-label="${L("Время подъёма","Wake-up time")}"></details></div>`}
+function autoRise(){const w=(S.sleep[curDay]||{}).w;if(w!=null&&w<S.t1&&w>=S.rm&&S.sad.items.includes("rise")){S.sad.log[curDay]=S.sad.log[curDay]||{};S.sad.log[curDay].rise=true}}
 function vStats(){const x=t();const d=statData();const S3=i=>d.a[i]+d.b[i]+d.c[i];
  const tb=d.b.reduce((p,c)=>p+c,0),ta=d.a.reduce((p,c)=>p+c,0),tc=d.c.reduce((p,c)=>p+c,0),tm=d.m.reduce((p,c)=>p+c,0),tt=tb+ta+tc;const gsum=d.g.reduce((p,c)=>p+c,0);
  const mx=Math.max(1,...d.labels.map((_,i)=>Math.max(S3(i),d.g[i])));let met=0,days=0;
- d.labels.forEach((_,i)=>{if(S.range!=="year"){if(S.range==="week"&&i>d.now)return;days++;if(S3(i)>=d.g[i])met++}});
+ d.labels.forEach((_,i)=>{if(d.daily){if(S.range==="week"&&i>d.now)return;days++;if(S3(i)>=d.g[i])met++}});
  return `<div class="stack"><h2 style="font-size:30px">${x.stats}</h2>
  <div class="card live"><div class="row between"><div class="eyebrow">${L("Сегодня в прямом эфире","Today, live")}</div><span class="pill good">● live</span></div>
   <div class="row" style="align-items:flex-end;gap:12px;margin:6px 0"><b id="lv-n" class="lvn">0</b><div class="small muted" id="lv-t"></div></div>
   <div class="bar" aria-hidden="true"><i id="lv-a" style="background:var(--accent)"></i><i id="lv-b" style="background:var(--gold)"></i><i id="lv-c" style="background:var(--plum)"></i></div>
   <div class="small" id="lv-d" style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap"></div>
   <div class="small muted" style="margin-top:6px">${L("День фиксируется в ","The day closes at ")}${hhmm(S.rm)}${L(" по времени телефона. Можно изменить в настройках.", " by the phone clock. Change it in Settings.")}</div></div>
- <div class="seg" role="group">${["week","month","year"].map(k=>`<button data-a="range" data-v="${k}" aria-pressed="${S.range===k}">${x.range[k]}</button>`).join("")}</div>
+ <div class="seg six" role="group">${["week","month","m4","m6","year","all"].map(k=>`<button data-a="range" data-v="${k}" aria-pressed="${S.range===k}" aria-label="${rangeName(k)}">${rangeShort(k)}</button>`).join("")}</div>
  <div class="kpis"><div class="card"><b>${tt}</b><span class="small muted">${x.roundsWord}${gsum?` · ${L("план","plan")} ${gsum}`:""}</span></div><div class="card"><b>${streak()}</b><span class="small muted">${x.streak}</span></div>
  <div class="card"><b style="color:var(--gold)">${tb}</b><span class="small muted">${x.beads}</span></div><div class="card"><b style="color:var(--accent)">${ta}</b><span class="small muted">${x.app}</span></div>
  <div class="card"><b style="color:var(--plum)">${tc}</b><span class="small muted">${L("На счётчике","Counter")}</span></div><div class="card"><b>${tm}</b><span class="small muted">${L("Внимательных","Mindful")}${tt?` · ${Math.round(tm/tt*100)}%`:""}</span></div></div>
- <div class="card"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><div class="eyebrow">${x.range[S.range]}</div><div class="small muted"><i class="dot" style="background:var(--gold)"></i>${x.beads} <i class="dot" style="background:var(--accent);margin-left:6px"></i>${x.app} <i class="dot" style="background:var(--plum);margin-left:6px"></i>${L("счётчик","counter")}</div></div>
+ <div class="card"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><div class="eyebrow">${rangeName(S.range)}</div><div class="small muted"><i class="dot" style="background:var(--gold)"></i>${x.beads} <i class="dot" style="background:var(--accent);margin-left:6px"></i>${x.app} <i class="dot" style="background:var(--plum);margin-left:6px"></i>${L("счётчик","counter")}</div></div>
  <div class="chart2 ${d.labels.length>12?"dense":""}">${d.labels.map((l,i)=>{const hit=d.g[i]>0&&S3(i)>=d.g[i];return `<div class="c ${i===d.now?"now":""}"><div class="stkw"><div class="stk ${hit?"hit":""}" style="height:${S3(i)/mx*100}%"><b class="bd" style="flex:${d.b[i]}"></b><b class="ap" style="flex:${d.a[i]}"></b><b class="cn" style="flex:${d.c[i]}"></b></div>${d.g[i]>0?`<i class="gm" style="bottom:${Math.min(100,d.g[i]/mx*100)}%"></i>`:""}</div><span>${l}</span></div>`}).join("")}</div>
- <div class="small muted" style="margin-top:8px"><i class="gmk"></i> ${L("планка (ваша цель дня). Столбец с обводкой цвета акцента значит, что план выполнен или перевыполнен.","your daily goal line. A highlighted bar means the plan was met or exceeded.")}${S.range!=="year"?` <b>${L("Дней с планом","Days on plan")}: ${met} ${L("из","of")} ${days}</b>`:""}</div></div>
+ <div class="small muted" style="margin-top:8px"><i class="gmk"></i> ${L("планка (ваша цель дня). Столбец с обводкой цвета акцента значит, что план выполнен или перевыполнен.","your daily goal line. A highlighted bar means the plan was met or exceeded.")}${d.daily?` <b>${L("Дней с планом","Days on plan")}: ${met} ${L("из","of")} ${days}</b>`:""}</div></div>
+ ${vTimeCard(d)}
+ ${vSleepStats()}
  <div class="card"><div class="eyebrow">${L("Внимательные круги","Mindful rounds")}</div><div class="chart3">${d.labels.map((l,i)=>`<div class="c"><div class="m" style="height:${d.m[i]/Math.max(1,...d.m)*100}%"></div></div>`).join("")}</div><div class="small muted" style="margin-top:6px">${L("Круги, прочитанные с полным вниманием. Цель: чтобы их доля росла.","Rounds chanted with full attention. The goal is a growing share.")}</div></div>
  ${vCal()}</div>`}
 /* ---------- text zoom: pinch with two fingers or A-/A+ in settings. Text reflows, the place in the text is kept ---------- */
@@ -1308,7 +1364,9 @@ function vSet(){const x=t();const rm=[["hybrid",L("Гибрид","Hybrid")],["rh
  <div class="set"><div><b>${L("Размер текста","Text size")}</b><small>${L("Работает в разделах «Вдохновение», «Аффирмации» и в арати. Можно раздвинуть два пальца прямо на тексте","Works in Inspiration, Affirmations and Arati. You can also spread two fingers right on the text")}</small></div><div class="zbar"><button class="chip" data-a="zoomdn" aria-label="${L("Меньше","Smaller")}">А−</button><span class="small muted" style="min-width:42px;text-align:center">${Math.round((S.zoom||1)*100)}%</span><button class="chip" data-a="zoomup" aria-label="${L("Больше","Larger")}">А+</button></div></div>
  <div class="set"><b>${x.theme}</b><div class="seg" style="min-width:210px">${x.themes.map((n,i)=>`<button data-a="theme" data-v="${i}" aria-pressed="${S.theme===i}">${n}</button>`).join("")}</div></div>
  <div class="set"><div><b>${x.goalTitle}</b><small>${x.goalD}</small></div><div class="levels">${[4,8,16].map(n=>`<button class="chip" data-a="goal" data-v="${n}" aria-pressed="${S.goal===n}">${n}</button>`).join("")}<input id="goalIn" type="number" min="1" max="108" value="${S.goal}" aria-label="${x.goalTitle}" data-a="goalin"></div></div>
- <div class="set"><div><b>${L("Фиксация дня","Day closes at")}</b><small>${L("В это время по часам телефона день уходит в статистику, а счётчик «Сегодня» начинается заново. По умолчанию 01:00.","At this time on the phone clock the day goes to statistics and Today starts again. Default 01:00.")}</small></div><input id="rmIn" type="time" value="${hhmm(S.rm)}" data-a="rmin" aria-label="${L("Фиксация дня","Day closes at")}"></div></div>
+ <div class="set"><div><b>${L("Фиксация дня","Day closes at")}</b><small>${L("В это время по часам телефона день уходит в статистику, а счётчик «Сегодня» начинается заново. По умолчанию 01:00.","At this time on the phone clock the day goes to statistics and Today starts again. Default 01:00.")}</small></div><input id="rmIn" type="time" value="${hhmm(S.rm)}" data-a="rmin" aria-label="${L("Фиксация дня","Day closes at")}"></div>
+ <div class="set"><div><b>${L("Утренние круги: до","Morning rounds: until")}</b><small>${L("Для статистики «до 8:00». Можно менять, прошлые дни пересчитаются.","For the before-8:00 statistic. Past days are recalculated.")}</small></div><input id="t1In" type="time" value="${hhmm(S.t1)}" aria-label="${L("Утро до","Morning until")}"></div>
+ <div class="set"><div><b>${L("Дневные круги: до","Day rounds: until")}</b><small>${L("Всё, что позже, считается вечерним.","Anything later counts as evening.")}</small></div><input id="t2In" type="time" value="${hhmm(S.t2)}" aria-label="${L("День до","Day until")}"></div></div>
  <div class="card"><div class="eyebrow">${L("Распознавание","Recognition")}</div>
  <div class="seg" style="margin:8px 0">${rm.map(r=>`<button data-a="rmode" data-v="${r[0]}" aria-pressed="${S.rmode===r[0]}">${r[1]}</button>`).join("")}</div><div class="small muted">${rdesc[S.rmode]}</div>
  <div class="set"><div><b>${L("Защита от разговора","Talk protection")}</b><small>${L("Отсекает речь, кашель, чихание, вздохи, зевоту. Строже значит меньше ложных кругов, но чуть выше риск пропустить круг.","Filters speech, coughs, sneezes, sighs, yawns. Stricter means fewer false rounds but a slightly higher chance to miss one.")}</small></div><div class="seg" style="min-width:150px">${[[0,L("Выкл","Off")],[1,L("Норма","Normal")],[2,L("Строго","Strict")]].map(s=>`<button data-a="strict" data-v="${s[0]}" aria-pressed="${S.strict===s[0]}">${s[1]}</button>`).join("")}</div></div>
@@ -1332,6 +1390,10 @@ function vSet(){const x=t();const rm=[["hybrid",L("Гибрид","Hybrid")],["rh
  <div class="card"><div class="eyebrow">${x.sounds}</div>${sw("tick",x.tick,x.tickD)}${sw("round",x.roundS,x.roundD)}${sw("goal",x.goalS,x.goalD2)}${sw("vib",x.vib,x.vibD)}</div>
  <div class="card"><div class="eyebrow">${x.support}</div>
  <div class="set"><div><b>${x.donate}</b><small>${x.donateD}</small></div><button class="btn sm gold" data-a="donate">${I.heart.replace("<svg","<svg width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.8'")}</button></div>
+${swb(S.keysOn,"keyson","1",L("Кнопки считают повторения","Buttons count repetitions"),L("Блютуз-кнопка для фото, клавиши громкости (если телефон отдаёт их странице), кнопки наушников. Каждое нажатие = одно повторение мантры. Считает на экране «Джапа».","Bluetooth shutter, volume keys (if the phone passes them to the page), headset buttons. Each press = one mantra repetition. Counts on the Japa screen."))}
+ <div class="set"><div><b>${L("Проверка кнопки","Test a button")}</b><small id="klast">${L("Нажмите кнопку пульта или громкость: здесь появится, что пришло. Если пусто, телефон не отдаёт эту кнопку браузеру.","Press the shutter or a volume key: what arrives shows here. If nothing, the phone does not pass that key to the browser.")}</small></div></div>
+ <div class="set"><div><b>${L("Медиа-режим (Android)","Media mode (Android)")}</b><small>${L("Включает тихий звук, чтобы кнопки пульта работали и с выключенным экраном. Нажмите один раз после запуска приложения.","Plays a silent sound so remote buttons also work with the screen off. Tap once after starting the app.")}</small></div><button class="btn sm ghost" data-a="kmedia">${S.kmOn?L("Включено","On"):L("Включить","Turn on")}</button></div>
+ <div class="set"><div><b>${L("Поделиться приложением","Share the app")}</b><small>${L("Отправить ссылку другу","Send a link to a friend")}</small></div><button class="btn sm" data-a="share">${L("Отправить","Send")}</button></div>
  <div class="set"><div><b>${x.updates}</b><small>${S.upd||("v"+CONFIG.VERSION)}</small></div>${S.newVer?`<button class="btn sm" data-a="doupd">${x.updNow}</button>`:`<button class="btn sm ghost" data-a="upd">${L("Проверить","Check")}</button>`}</div>
  <div class="set"><div><b>${L("Принудительное обновление","Force refresh")}</b><small>${L("Очищает кэш приложения и загружает свежие файлы. Ваши круги и настройки не удаляются.","Clears the app cache and loads fresh files. Your rounds and settings are kept.")}</small></div><button class="btn sm ghost" data-a="doupd">${L("Обновить","Refresh")}</button></div></div>
  <div class="card"><div class="eyebrow">${x.tgTitle}</div><p class="small" style="margin:6px 0 10px">${x.tgTxt}</p><a class="btn block" href="https://t.me/${CONFIG.TELEGRAM}" target="_blank" rel="noopener">@${CONFIG.TELEGRAM}</a></div>
@@ -1370,6 +1432,14 @@ function extraClick(a,v,el){switch(a){
  case"sadpick":{const i=S.sad.items.indexOf(v);if(i>=0)S.sad.items.splice(i,1);else S.sad.items.push(v);S.sad.items.sort((p,q)=>SAD.findIndex(s=>s.id===p)-SAD.findIndex(s=>s.id===q));save();render();break}
  case"arati":S.sheet="songbook";S.sb="eve";render();break;
  case"songbook":S.sheet="songbook";S.sb=null;render();break;
+ case"wake":{const m=minNow();const q=S.sleep[curDay]=Object.assign(S.sleep[curDay]||{},{w:m});const dt=S.bedAt?Date.now()-S.bedAt:0;
+  if(S.bedAt&&dt>30*60000&&dt<22*3600000){q.d=Math.round(dt/60000);const b=new Date(S.bedAt);q.b=b.getHours()*60+b.getMinutes();S.bedAt=0}
+  autoRise();save();toast(L("Доброе утро! Подъём ","Good morning! Wake-up ")+hhmm(m));render();break}
+ case"bed":S.bedAt=Date.now();save();toast(L("Спокойной ночи. Утром нажмите «Проснулся»","Good night. Tap Woke up in the morning"));render();break
+ case"keyson":S.keysOn=!S.keysOn;save();render();break;
+ case"kmedia":{const ok=kMedia();toast(ok?L("Медиа-режим включён","Media mode on"):L("Не удалось включить","Could not turn on"));render();break}
+ case"share":{const url=location.origin+location.pathname.replace(/index\.html$/,"");const data={title:"Japa Sakhi",text:L("Приложение, которое считает джапу по голосу. Бесплатно, работает без интернета.","An app that counts japa by voice. Free, works offline."),url};
+  (navigator.share?navigator.share(data):navigator.clipboard.writeText(url).then(()=>toast(L("Ссылка скопирована","Link copied")))).catch(()=>{});break}
  case"sbopen":S.sb=el.dataset.v;render();break;
  case"sbback":S.sb=null;render();break;
  case"sbjump":{const n=document.getElementById("sb-"+el.dataset.v);if(n)n.scrollIntoView({behavior:"smooth",block:"start"});break}
@@ -1403,6 +1473,8 @@ function extraClick(a,v,el){switch(a){
  case"cpush":S.cloud.url=($("#cUrl")||{}).value||S.cloud.url;S.cloud.email=($("#cMail")||{}).value||S.cloud.email;save();cloudPush(false);break;
  case"cpull":S.cloud.url=($("#cUrl")||{}).value||S.cloud.url;S.cloud.email=($("#cMail")||{}).value||S.cloud.email;save();cloudPull();break}}
 document.addEventListener("change",e=>{const id=e.target.id;
+ if(id==="t1In"||id==="t2In"){const m=/^(\d\d):(\d\d)$/.exec(e.target.value);if(m){const v=(+m[1])*60+(+m[2]);if(id==="t1In")S.t1=Math.min(v,S.t2-30);else S.t2=Math.max(v,S.t1+30);save();render()}}
+ if(id==="swIn"){const m=/^(\d\d):(\d\d)$/.exec(e.target.value);if(m){S.sleep[curDay]=Object.assign(S.sleep[curDay]||{},{w:(+m[1])*60+(+m[2])});autoRise();save();render()}}
  if(id==="rmIn"){const m=/^(\d\d):(\d\d)$/.exec(e.target.value);if(m){S.rm=(+m[1])*60+(+m[2]);save();rollover();render()}}
  if(id==="jtIn"&&/^\d\d:\d\d$/.test(e.target.value)){S.rem.jt=e.target.value;save()}
  if(id==="devSel"){S.dev=e.target.value;save()}
@@ -1429,7 +1501,9 @@ if(/[?&]reset=1/.test(location.search)){applyUpdate()}
 function updBanner(){return S.newVer?`<div class="updbar"><span>${L("Доступна новая версия ","New version ")}${esc(S.newVer)}</span><button class="btn sm" data-a="doupd">${L("Обновить","Update")}</button></div>`:""}
 setInterval(()=>{if(rollover()){render()}else updateLive();tickReminders()},30000);
 setInterval(()=>{checkUpdate(true)},30*60000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(rollover())render();checkUpdate(true);tickReminders()}});
+window.addEventListener("pagehide",()=>save());
+["pageshow","focus","online"].forEach(ev=>window.addEventListener(ev,()=>{if(rollover())render()}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save();if(document.visibilityState==="visible"){if(rollover())render();checkUpdate(true);tickReminders()}});
 setInterval(()=>{if(S.kr.lvl==="active"&&document.visibilityState==="visible"&&!S.sheet&&!S.onboard&&!S.listening&&!S.driving&&Math.random()<0.5)kSay("idle")},150000);
 setTimeout(()=>{if(S.onboard||S.kr.lvl==="off")return;const gap=(Date.now()-(S.kr.last||0))/86400000;const cal=S.geo?calToday():[];
  if(cal.some(o=>o.kind==="ek"))kSay("ekadashi",{scene:"wave"});else if(gap>=2&&S.kr.last)kSay("back");else if(S.kr.lvl==="active")kSay("hello");S.kr.last=Date.now();save()},2500);
